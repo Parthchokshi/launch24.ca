@@ -1,6 +1,6 @@
 # Launch24 — Product Requirements & Source of Truth
 
-> **Last updated:** 2026-11-17
+> **Last updated:** 2026-12-15
 > This is the single source of truth for what launch24.ca is, what it does today, and why.
 > **Claude Code must read this before working, and update it in the same commit as any
 > change that affects behavior, a decision, a setting, or a removed feature.**
@@ -167,7 +167,7 @@ Newest first. Superseded entries are kept.
 
 ## 7. Open items
 - **Social pages (owner to do):** create LinkedIn, X, Instagram, Facebook and Reddit profiles with the handle `launch24ca` (check availability) and fill them in from `brand/social/README.md`; then add them to the Google Business Profile.
-- **10 previews live until 2026-11-09** (`src/previews/index.ts`); extend `expiresAt` if outreach starts later. Check the Stripe Payment Link is in CAD and collects name, phone and business name.
+- **10 previews live until 2026-12-29** (`src/previews/index.ts`; first window ran out 2026-11-09 with none sent, reopened 2026-12-15 after re-checking all 10 still have no website). The previews still show October review counts. Check the Stripe Payment Link is in CAD and collects name, phone and business name.
 - **Lead search needs a Google Places API key:** create one in Google Cloud (Places API (New) enabled, restricted to that API), add it to the Claude cloud environment as `GOOGLE_PLACES_API_KEY`.
 - **Send outreach email as hi@launch24.ca:** the connected Gmail is the owner's personal account. Add hi@launch24.ca under Gmail → Settings → Accounts → "Send mail as" (needs that mailbox's SMTP details) or connect a Google Workspace account for launch24.ca.
 - **Local builds in Claude cloud sessions** need `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt npm run build` so `next/font` can download the Google fonts; Vercel builds normally.
@@ -180,6 +180,7 @@ Newest first. Superseded entries are kept.
 - Confirm Resend sending domain `launch24.ca` is verified so lead emails deliver.
 
 ## 8. Change log
+- 2026-12-15 — Reopened the 10 previews (they had expired 2026-11-09 unsent): `expiresAt` now 2026-12-29.
 - 2026-11-17 — Headline simplified to "Website live in 24 hours, money-back guarantee." (owner wording); title, share image alt/image follow.
 - 2026-11-17 — "Money-back guarantee" wording everywhere (new guarantee sentence, headline "Website in 24 hours. Guaranteed or your money back.", guarantee card, FAQ question, title/meta/OG image); removed the lawn-sign/v2b hero variants (`hero.ts` now constants; `Hero`/`NewHome` no longer take `query`).
 - 2026-11-09 — Added `brand/social/`: logos, LinkedIn/X/Facebook/Reddit covers, three 4:5 launch posts, Instagram highlight covers, render script, and a fill-in guide for each platform with `utm_medium=social` links.
