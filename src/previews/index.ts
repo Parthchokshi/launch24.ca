@@ -5,16 +5,16 @@
 export type PreviewSite = { slug: string; business: string; createdAt: string; expiresAt: string };
 
 export const previewSites: PreviewSite[] = [
-  { slug: "hx231w-gb-hand-pulled-noodles", business: "GB Hand-Pulled Noodles", createdAt: "2026-10-26", expiresAt: "2026-11-09" },
-  { slug: "g0myuz-honest-burgers-fried-chicken", business: "The Honest Burgers & Fried Chicken", createdAt: "2026-10-26", expiresAt: "2026-11-09" },
-  { slug: "eq3ohr-btown-bakers", business: "B-Town Bakers", createdAt: "2026-10-26", expiresAt: "2026-11-09" },
-  { slug: "bxzoza-keyfades", business: "KeyFades Fresh Fades", createdAt: "2026-10-26", expiresAt: "2026-11-09" },
-  { slug: "2wzb43-unique-auto-collision", business: "Unique Auto Collision Centre", createdAt: "2026-10-26", expiresAt: "2026-11-09" },
-  { slug: "x4fukw-active-auto-repairs", business: "Active Auto Repairs & Sales", createdAt: "2026-10-26", expiresAt: "2026-11-09" },
-  { slug: "l9xv6w-eazy-auto-service", business: "EAZY Auto Service", createdAt: "2026-10-26", expiresAt: "2026-11-09" },
-  { slug: "tjr4ig-pet-spa-toronto", business: "Pet Spa Toronto", createdAt: "2026-10-26", expiresAt: "2026-11-09" },
-  { slug: "94ju9m-sobaka-grooming", business: "SOBAKA Grooming Salon", createdAt: "2026-10-26", expiresAt: "2026-11-09" },
-  { slug: "a767d1-pawny-tail-grooming", business: "Pawny Tail Pet Grooming & More", createdAt: "2026-10-26", expiresAt: "2026-11-09" },
+  { slug: "hx231w-gb-hand-pulled-noodles", business: "GB Hand-Pulled Noodles", createdAt: "2026-10-26", expiresAt: "2026-12-29" },
+  { slug: "g0myuz-honest-burgers-fried-chicken", business: "The Honest Burgers & Fried Chicken", createdAt: "2026-10-26", expiresAt: "2026-12-29" },
+  { slug: "eq3ohr-btown-bakers", business: "B-Town Bakers", createdAt: "2026-10-26", expiresAt: "2026-12-29" },
+  { slug: "bxzoza-keyfades", business: "KeyFades Fresh Fades", createdAt: "2026-10-26", expiresAt: "2026-12-29" },
+  { slug: "2wzb43-unique-auto-collision", business: "Unique Auto Collision Centre", createdAt: "2026-10-26", expiresAt: "2026-12-29" },
+  { slug: "x4fukw-active-auto-repairs", business: "Active Auto Repairs & Sales", createdAt: "2026-10-26", expiresAt: "2026-12-29" },
+  { slug: "l9xv6w-eazy-auto-service", business: "EAZY Auto Service", createdAt: "2026-10-26", expiresAt: "2026-12-29" },
+  { slug: "tjr4ig-pet-spa-toronto", business: "Pet Spa Toronto", createdAt: "2026-10-26", expiresAt: "2026-12-29" },
+  { slug: "94ju9m-sobaka-grooming", business: "SOBAKA Grooming Salon", createdAt: "2026-10-26", expiresAt: "2026-12-29" },
+  { slug: "a767d1-pawny-tail-grooming", business: "Pawny Tail Pet Grooming & More", createdAt: "2026-10-26", expiresAt: "2026-12-29" },
 ];
 
 /** The live preview for a slug, or null if unknown or expired (expiresAt is the last day it shows). */
