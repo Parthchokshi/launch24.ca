@@ -15,7 +15,7 @@ approves every message before anything is sent.
 4. **Shared Launch24 layer**: paste `docs/previews-kit/l24-layer.html` verbatim, between its
    `Launch24 preview layer` markers, with a `window.L24CFG` for the business. It holds the
    preview bar, the **Make it yours** drawer (colours, edits, $699, guarantee, Stripe Pay link,
-   WhatsApp Parth). Fix the layer once and re-paste it into every page.
+   WhatsApp us). Never put the owner's name on a preview: the note says "A note from Launch24". Fix the layer once and re-paste it into every page.
 5. **Host it** (this repo):
    - Slug = 6 random characters + name, e.g. `bxzoza-keyfades`, so links can't be guessed.
    - Image paths become absolute: `img/x.jpg` → `/p/<slug>/img/x.jpg`; photos go to `public/p/<slug>/img/`.
@@ -37,6 +37,6 @@ approves every message before anything is sent.
 - Never register their domain or publish anything in their name before they've paid and agreed.
 
 ## Tracking
-`preview_view`, `preview_changes_click` (WhatsApp Parth), `preview_claim_click` (Pay $699) go to
+`preview_view`, `preview_changes_click` (WhatsApp us), `preview_claim_click` (Pay $699) go to
 the D1 `events` table with `path = /p/<slug>` (our own test visits count too):
 `SELECT path, name, count(*) FROM events WHERE path LIKE '/p/%' GROUP BY 1, 2;`
