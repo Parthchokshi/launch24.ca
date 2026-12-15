@@ -16,7 +16,7 @@ export const faqs = [
   },
   {
     q: "How do I pay?",
-    a: "You get a free proposal first, so you see the exact price before paying anything. When you're ready, you pay a deposit (we'll confirm e-Transfer or card on the call) and we start. Nothing is charged before that.",
+    a: "You get a free proposal first, so you see the exact price before paying anything. When you're ready, you pay half as a deposit (card through a secure Stripe link, or e-Transfer) and we start. The other half is due before your site goes live. Prices are plus HST. Nothing is charged before you say go.",
   },
   {
     q: "What is your money-back guarantee?",
