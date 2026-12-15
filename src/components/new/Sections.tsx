@@ -88,7 +88,7 @@ export function PricingAndGuarantee() {
           </p>
           <p className="amt">
             {launchPackagePriceLabel}
-            <small>{pricing.currency} · one-time</small>
+            <small>{pricing.currency} + HST · one-time</small>
           </p>
           <ul className="checks">
             {launchPackageIncludes.map((item) => (

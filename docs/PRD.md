@@ -21,7 +21,7 @@ Visitors mostly arrive by scanning a QR code on a lawn sign or a printed ad, on 
 
 **One goal:** get the visitor to call, text, WhatsApp, or send a voice note within ~30 seconds. No long form above the fold.
 
-**Offer:** Launch Package, **$699 CAD one-time**. Includes responsive design, contact form, basic SEO, homepage copy, one revision round. Free proposal first, deposit only when work starts, the client owns the site. Bigger projects → custom quote.
+**Offer:** Launch Package, **$699 CAD + HST (13% in Ontario), one-time**, paid as a 50% deposit to start and 50% before go-live (Stripe Payment Links; HST added by Stripe Tax). Includes responsive design, contact form, basic SEO, homepage copy, one revision round. Free proposal first, deposit only when work starts, the client owns the site. Bigger projects → custom quote.
 
 **Guarantee (exact sentence, use verbatim wherever the guarantee is stated; the words "money-back guarantee" are deliberate, owner's rule 2026-11-17):**
 > "Money-back guarantee: if we miss the 24 hours, your deposit is refunded in full."
@@ -61,7 +61,7 @@ Dark, premium look; styles are plain CSS classes scoped to `.design-new` in `src
 
 ### 3.2a Prospect previews (`/p/<slug>`)
 Bespoke one-page sites for businesses that don't have a website, sent privately as a sales tool (see `docs/previews.md`). Each is its own design (no shared template, owner's call 2026-10-25), stored as one self-contained HTML file in `src/previews/sites/<slug>.html`, photos in `public/p/<slug>/img/`, listed in `src/previews/index.ts` (slug, business, createdAt, expiresAt). Served by the route handler `src/app/p/[slug]/route.ts` (read per request; outside the site layout, so no Launch24 header, Google Ads tag or GA on these pages).
-- **Shared Launch24 layer** (same in every preview): thin "Preview made for X by Launch24. Not live yet." bar, a **Make it yours** button opening a drawer with colour swatches (on phones < 768px the drawer closes as soon as a colour is tapped so the change is visible; on desktop it stays open), editable name/tagline, a checklist, $699 and the guarantee sentence, **Pay $699 and make it mine** (Stripe Payment Link, `client_reference_id` = business name) and **WhatsApp us** (prefilled with the chosen colour and edits, addressed to Launch24). The intro card is headed "A note from Launch24" and says "We made this…". **No owner name anywhere on a preview** (owner's rule 2026-12-15). Source: `docs/previews-kit/l24-layer.html`.
+- **Shared Launch24 layer** (same in every preview): thin "Preview made for X by Launch24. Not live yet." bar, a **Make it yours** button opening a drawer with colour swatches (on phones < 768px the drawer closes as soon as a colour is tapped so the change is visible; on desktop it stays open), editable name/tagline, a checklist, "$699 + HST, one-time" and the guarantee sentence, **Pay the $349.50 deposit and make it mine** (Stripe deposit Payment Link, `client_reference_id` = business name with non-alphanumerics as `_`) and **WhatsApp us** (prefilled with the chosen colour and edits, addressed to Launch24). The intro card is headed "A note from Launch24" and says "We made this…". **No owner name anywhere on a preview** (owner's rule 2026-12-15). Source: `docs/previews-kit/l24-layer.html`.
 - **Private:** `noindex` meta + `X-Robots-Tag` on pages and photos, `Cache-Control: private, no-store`, `/p/` disallowed in robots, not in the sitemap, not linked from the site, slugs start with 6 random characters. **404 after `expiresAt`** (end of that day, Toronto time; default 14 days after creation).
 - **Truth rules:** only the business's own public info (Google listing, Instagram); reviews quoted word for word with first name + initial; stock photos labelled "Sample photos. We'll use yours."; no invented prices, awards or claims.
 - Workflow: Claude finds leads, builds previews and drafts outreach; the owner approves every message before it is sent.
@@ -72,7 +72,7 @@ The original lavender site: Hero, Process, Pricing, FAQ, GetStarted (call/WhatsA
 ### 3.4 Tracking and attribution
 - **UTMs:** `utm_source/medium/campaign/content` saved on first load to localStorage key `l24_utm` (cookie fallback, 30 days). A URL that carries UTMs replaces stored ones; a plain visit keeps them. Code: `src/lib/tracking.ts`, mounted via `UtmCapture` in the root layout.
 - **Every event and form submission carries the four UTMs and `design_version`** (`new`, or `old` while previewing the parked design). `design_version` is read from `data-design` on the page wrapper; pages without it (terms, privacy) count as `new`.
-- **Events:** `page_view`, `cta_call_click`, `cta_text_click`, `cta_whatsapp_click`, `voice_note_start`, `form_submit`, plus `preview_view` (open), `preview_changes_click` (WhatsApp us), `preview_claim_click` (Pay $699) on `/p/<slug>`, sent to D1 only (no GA there) with `path = /p/<slug>`. Sent to GA4 via `gtag` and, as a first-party copy, to `/api/event` → D1 table `events` (with an anonymous visitor id in localStorage `l24_vid`).
+- **Events:** `page_view`, `cta_call_click`, `cta_text_click`, `cta_whatsapp_click`, `voice_note_start`, `form_submit`, plus `preview_view` (open), `preview_changes_click` (WhatsApp us), `preview_claim_click` (Pay the deposit) on `/p/<slug>`, sent to D1 only (no GA there) with `path = /p/<slug>`. Sent to GA4 via `gtag` and, as a first-party copy, to `/api/event` → D1 table `events` (with an anonymous visitor id in localStorage `l24_vid`).
 - **GA4:** loads only if `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set; its automatic page_view is turned off (we send our own). Marking events as conversions must be done in the GA4 admin UI (not in code).
 - **Google Ads:** tag `AW-18341001020` loads on every page; the lead-form conversion fires on a successful submit (plus a backup pixel). Config in `src/lib/ads.ts`.
 - **Google Business Profile links** use `utm_source=google&utm_medium=organic&utm_campaign=gbp&utm_content=gbp_<placement>` (`gbp_website`, `gbp_booking`, `gbp_product`, `gbp_post_*`), so GBP visits show as their own rows in `/report` and on leads. No code change needed. Guide and upload-ready images (Night Shift style since 2026-10-23, rendered from `source/*.html` with the bundled fonts): `brand/google-business-profile/`.
@@ -107,11 +107,13 @@ Title "Launch24: Website live in 24 hours, money-back guarantee." Meta and OG de
 | Env (not set yet): `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Vercel | Turns GA4 on; redeploy after setting (build-time value) |
 | Env (not set yet): `GOOGLE_PLACES_API_KEY` | Claude cloud environment (not Vercel) | Lets Claude search Google Maps for leads (Places API, Text Search + Place Details). Not used by the site. |
 | Preview expiry, list of live previews | `src/previews/index.ts` | Change `expiresAt` to extend a preview; delete its entry, HTML file and `public/p/<slug>/` to take it down. |
-| $699 Stripe Payment Link | `PAY` in `docs/previews-kit/l24-layer.html`, baked into each preview's HTML | Public link, not a secret. |
+| Stripe Payment Links: deposit $349.50 + HST (`buy.stripe.com/5kQaEWfXA6hcaibfLUe7m0n`) and balance $349.50 + HST (`buy.stripe.com/3cI4gyaDg20Waib9nwe7m0o`) | Stripe (Vir Ventures account, metadata `app=launch24`); deposit link is `PAY` in `docs/previews-kit/l24-layer.html`, baked into each preview's HTML. Troy's sheet builds per-business links in its Leads tab. | Public links, not secrets. Automatic tax on (Stripe Tax, Canada GST/HST registration). The old full-price $699 link (`9B65kC9…`) is no longer used. |
 | Browser storage keys | `l24_utm` (UTMs, 30d cookie fallback), `l24_vid` (visitor id) | Disclosed on `/privacy`. No design cookie. |
 
 ## 5. Decisions
 Newest first. Superseded entries are kept.
+
+- **2026-12-15 — Price is $699 + HST, paid 50/50.** Owner is over the $30k small-supplier limit, so HST is charged on top (Stripe Tax). Customers pay a $349.50 + HST deposit to start and $349.50 + HST before go-live, through two Stripe Payment Links; the salesperson sends each lead's link with the business name as `client_reference_id`. Previews' pay button now opens the deposit link. Site pricing card, FAQ, /terms and JSON-LD say plus HST.
 
 - **2026-12-15 — No owner name on previews.** The owner asked that previews say "A note from Launch24" and never show their name (a salesperson, Troy, now does outreach). Note heading, WhatsApp button ("WhatsApp us"), the prefilled WhatsApp text ("Hi Launch24!") and "We made this" changed in all 10 previews and the kit.
 
@@ -182,6 +184,7 @@ Newest first. Superseded entries are kept.
 - Confirm Resend sending domain `launch24.ca` is verified so lead emails deliver.
 
 ## 8. Change log
+- 2026-12-15 — $699 + HST, 50% deposit / 50% before go-live: previews' pay button now opens the deposit link (and use the current guarantee sentence); pricing card, FAQ "How do I pay?", /terms Pricing and JSON-LD mention HST and the split.
 - 2026-12-15 — Previews: removed the owner's name ("A note from Launch24", "WhatsApp us", "Hi Launch24!", "We made this") in all 10 previews and `docs/previews-kit/l24-layer.html`.
 - 2026-12-15 — Reopened the 10 previews (they had expired 2026-11-09 unsent): `expiresAt` now 2026-12-29.
 - 2026-11-17 — Headline simplified to "Website live in 24 hours, money-back guarantee." (owner wording); title, share image alt/image follow.

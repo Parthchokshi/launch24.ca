@@ -79,6 +79,12 @@ export function homePageJsonLd(faqs: readonly FaqItem[]) {
           availability: "https://schema.org/InStock",
           price: String(pricing.launchPackage),
           priceCurrency: pricing.currency,
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: String(pricing.launchPackage),
+            priceCurrency: pricing.currency,
+            valueAddedTaxIncluded: false,
+          },
         },
       },
       {

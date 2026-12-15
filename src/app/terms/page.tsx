@@ -50,10 +50,11 @@ export default function TermsPage() {
 
       <LegalSection title="Pricing">
         <p>
-          The Launch Package is {formatCad(pricing.launchPackage)} {pricing.currency},
-          one time. You get a free proposal first and see the exact price before
-          paying anything. A deposit is only due when we start. Bigger or custom
-          work is quoted separately.
+          The Launch Package is {formatCad(pricing.launchPackage)} {pricing.currency}
+          plus HST, one time. You get a free proposal first and see the exact
+          price before paying anything. Half is paid as a deposit when we start;
+          the other half is due before your site goes live. Bigger or custom work
+          is quoted separately.
         </p>
       </LegalSection>
 

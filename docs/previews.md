@@ -37,6 +37,6 @@ approves every message before anything is sent.
 - Never register their domain or publish anything in their name before they've paid and agreed.
 
 ## Tracking
-`preview_view`, `preview_changes_click` (WhatsApp us), `preview_claim_click` (Pay $699) go to
+`preview_view`, `preview_changes_click` (WhatsApp us), `preview_claim_click` (Pay the $349.50 deposit) go to
 the D1 `events` table with `path = /p/<slug>` (our own test visits count too):
 `SELECT path, name, count(*) FROM events WHERE path LIKE '/p/%' GROUP BY 1, 2;`
