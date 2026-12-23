@@ -1,6 +1,6 @@
 # Launch24 — Product Requirements & Source of Truth
 
-> **Last updated:** 2026-12-15
+> **Last updated:** 2026-12-23
 > This is the single source of truth for what launch24.ca is, what it does today, and why.
 > **Claude Code must read this before working, and update it in the same commit as any
 > change that affects behavior, a decision, a setting, or a removed feature.**
@@ -63,7 +63,9 @@ Dark, premium look; styles are plain CSS classes scoped to `.design-new` in `src
 Bespoke one-page sites for businesses that don't have a website, sent privately as a sales tool (see `docs/previews.md`). Each is its own design (no shared template, owner's call 2026-10-25), stored as one self-contained HTML file in `src/previews/sites/<slug>.html`, photos in `public/p/<slug>/img/`, listed in `src/previews/index.ts` (slug, business, createdAt, expiresAt). Served by the route handler `src/app/p/[slug]/route.ts` (read per request; outside the site layout, so no Launch24 header, Google Ads tag or GA on these pages).
 - **Shared Launch24 layer** (same in every preview): thin "Preview made for X by Launch24. Not live yet." bar, a **Make it yours** button opening a drawer with colour swatches (on phones < 768px the drawer closes as soon as a colour is tapped so the change is visible; on desktop it stays open), editable name/tagline, a checklist, "$699 + HST, one-time" and the guarantee sentence, **Pay $349.50 deposit** (Stripe deposit Payment Link, `client_reference_id` = business name with non-alphanumerics as `_`) and **WhatsApp us** (prefilled with the chosen colour and edits, addressed to Launch24). The intro card is headed "A note from Launch24" and says "We made this…". **No owner name anywhere on a preview** (owner's rule 2026-12-15). Source: `docs/previews-kit/l24-layer.html`.
 - **Private:** `noindex` meta + `X-Robots-Tag` on pages and photos, `Cache-Control: private, no-store`, `/p/` disallowed in robots, not in the sitemap, not linked from the site, slugs start with 6 random characters. **404 after `expiresAt`** (end of that day, Toronto time; default 14 days after creation).
-- **Truth rules:** only the business's own public info (Google listing, Instagram); reviews quoted word for word with first name + initial; stock photos labelled "Sample photos. We'll use yours."; no invented prices, awards or claims.
+- **Truth rules:** only the business's own public info (Google listing, Instagram); reviews quoted word for word with first name + initial; stock photos labelled "Sample photos. We'll use yours."; no invented prices, awards or claims. The business's own public listing/social photos may be used instead of stock when the page says where they came from (no customer faces saved in the repo).
+- **Social videos** (first used on Lumiere Loft): official Instagram (`/reel/<code>/embed/`) and TikTok (`/player/v1/<id>`) players in a pop-up, loaded only when tapped; video files are never copied. Reels with licensed music only play on Instagram, so check each one plays inline first.
+- The drawer's "we added …" line can be changed per preview with `L24CFG.added` (default: "your hours, address and Google reviews").
 - Workflow: Claude finds leads, builds previews and drafts outreach; the owner approves every message before it is sent.
 
 ### 3.3 OLD design (parked) (`src/components/old/`)
@@ -112,6 +114,8 @@ Title "Launch24: Website live in 24 hours, money-back guarantee." Meta and OG de
 
 ## 5. Decisions
 Newest first. Superseded entries are kept.
+
+- **2026-12-23 — Previews may embed the business's own social videos.** Owner asked for it on the Lumiere Loft preview. Official players only, loaded on tap, with the creator credited. Their $200/hour Tagvenue rate is left off the page because it may be out of date.
 
 - **2026-12-15 — Price is $699 + HST, paid 50/50.** Owner is over the $30k small-supplier limit, so HST is charged on top (Stripe Tax). Customers pay a $349.50 + HST deposit to start and $349.50 + HST before go-live, through two Stripe Payment Links; the salesperson sends each lead's link with the business name as `client_reference_id`. Previews' pay button now opens the deposit link. Site pricing card, FAQ, /terms and JSON-LD say plus HST.
 
@@ -171,6 +175,7 @@ Newest first. Superseded entries are kept.
 
 ## 7. Open items
 - **Social pages (owner to do):** create LinkedIn, X, Instagram, Facebook and Reddit profiles with the handle `launch24ca` (check availability) and fill them in from `brand/social/README.md`; then add them to the Google Business Profile.
+- **Lumiere Loft preview live until 2027-01-06** (`/p/5wc1xk-lumiere-loft`): play the two TikTok videos on a normal phone or laptop (TikTok rate-limits our test server, so only the three Instagram ones were confirmed playing). Confirm with them whether tables and chairs are included (Eventective says yes, Tagvenue says extra).
 - **10 previews live until 2026-12-29** (`src/previews/index.ts`; first window ran out 2026-11-09 with none sent, reopened 2026-12-15 after re-checking all 10 still have no website). The previews still show October review counts. Check the Stripe Payment Link is in CAD and collects name, phone and business name.
 - **Lead search needs a Google Places API key:** create one in Google Cloud (Places API (New) enabled, restricted to that API), add it to the Claude cloud environment as `GOOGLE_PLACES_API_KEY`.
 - **Send outreach email as hi@launch24.ca:** the connected Gmail is the owner's personal account. Add hi@launch24.ca under Gmail → Settings → Accounts → "Send mail as" (needs that mailbox's SMTP details) or connect a Google Workspace account for launch24.ca.
@@ -184,6 +189,7 @@ Newest first. Superseded entries are kept.
 - Confirm Resend sending domain `launch24.ca` is verified so lead emails deliver.
 
 ## 8. Change log
+- 2026-12-23 — New preview `/p/5wc1xk-lumiere-loft` (event loft, Scarborough): lit arches with a dimmer, five Instagram/TikTok videos, room planner; expires 2027-01-06. Kit layer: optional `L24CFG.added` text.
 - 2026-12-15 — Preview pay button: label shortened to "Pay $349.50 deposit →", padded and kept on one line (it overflowed on iPhone); KeyFades header fits 320px phones. All 10 previews checked at 320/375/1280 (no sideways scroll, images load, no JS errors, drawer, WhatsApp link, view/claim events).
 - 2026-12-15 — $699 + HST, 50% deposit / 50% before go-live: previews' pay button now opens the deposit link (and use the current guarantee sentence); pricing card, FAQ "How do I pay?", /terms Pricing and JSON-LD mention HST and the split.
 - 2026-12-15 — Previews: removed the owner's name ("A note from Launch24", "WhatsApp us", "Hi Launch24!", "We made this") in all 10 previews and `docs/previews-kit/l24-layer.html`.
