@@ -16,6 +16,8 @@ approves every message before anything is sent.
    `Launch24 preview layer` markers, with a `window.L24CFG` for the business. It holds the
    preview bar, the **Make it yours** drawer (colours, edits, $699, guarantee, Stripe Pay link,
    WhatsApp us). Never put the owner's name on a preview: the note says "A note from Launch24". Fix the layer once and re-paste it into every page.
+   Set `L24CFG.added` if the preview has no hours or reviews (e.g. "your photos, videos and room details").
+   To show the business's own videos, use the official Instagram/TikTok players and load them on tap; never copy the video files.
 5. **Host it** (this repo):
    - Slug = 6 random characters + name, e.g. `bxzoza-keyfades`, so links can't be guessed.
    - Image paths become absolute: `img/x.jpg` → `/p/<slug>/img/x.jpg`; photos go to `public/p/<slug>/img/`.

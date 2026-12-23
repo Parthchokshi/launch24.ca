@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Lumiere Loft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap">
+<style>
+@property --lit{syntax:"<number>";inherits:true;initial-value:0}
+:root{
+  color-scheme:dark;
+  --ink:#0e0c0b;--ink2:#171412;--line:#322b26;--plaster:#e9e5df;--plaster2:#dcd6cd;--text:#f3eee7;--muted:#b3a99d;--dark:#1b1613;--dark2:#5b5047;
+  --accent:#e6b65c;--glow:#ffb765;
+  --disp:"Marcellus","Optima",Georgia,serif;--sans:"Figtree","Avenir Next","Segoe UI",sans-serif;
+  --gl:max(20px,env(safe-area-inset-left,0px));--gr:max(20px,env(safe-area-inset-right,0px));
+  --hdr:calc(var(--l24-h,44px) + env(safe-area-inset-top,0px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hdr) + 76px)}
+body{margin:0;background:var(--ink);color:var(--text);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,60px);line-height:1.08;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.lead{color:var(--muted);max-width:52ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid transparent;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .2s,box-shadow .3s,border-color .3s}
+.btn:active{transform:scale(.97)}
+.btn-g{background:var(--accent);color:#1c1205}
+.btn-g:hover{box-shadow:0 0 34px -4px var(--glow)}
+.btn-o{background:transparent;border-color:#5a4e44;color:inherit}
+.btn-o:hover{border-color:var(--accent)}
+
+/* top */
+.top{position:sticky;top:var(--hdr);z-index:50;background:rgba(14,12,11,.92);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.logo{min-height:48px;display:flex;align-items:center;gap:12px;text-decoration:none;font:400 19px/1 var(--disp);letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+.mark{flex:none;width:44px;height:44px;background:var(--accent);-webkit-mask:url(/p/5wc1xk-lumiere-loft/img/mark.png) center/contain no-repeat;mask:url(/p/5wc1xk-lumiere-loft/img/mark.png) center/contain no-repeat}
+.top nav{display:flex;gap:28px;align-items:center}
+.top nav a:not(.btn){text-decoration:none;color:var(--muted);font-size:16px;padding:12px 0}
+.top nav a:not(.btn):hover{color:var(--text)}
+.top .btn{min-height:44px;padding:0 20px;font-size:16px}
+@media (max-width:860px){.top nav a:not(.btn){display:none}}
+@media (max-width:420px){.logo{font-size:16px;letter-spacing:.1em;gap:9px}.mark{width:38px;height:38px}.top .btn{padding:0 15px;font-size:15px}}
+@media (max-width:350px){.logo span:last-child{display:none}}
+
+/* hero */
+.hero{--lit:0;position:relative;overflow:hidden;transition:--lit 1.5s cubic-bezier(.5,0,.2,1)}
+.hero.on{--lit:var(--level,1)}
+.hero.drag{transition:none}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 58%,var(--glow),transparent 72%);opacity:calc(var(--lit)*.2);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,76px);align-items:center;min-height:min(780px,calc(100vh - 112px));padding-top:36px;padding-bottom:40px}
+h1{font-size:clamp(44px,6.1vw,88px);line-height:1;letter-spacing:-.02em}
+.hero .lead{font-size:19px;max-width:32ch;margin-top:22px;color:#cfc5b9}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.arches{display:grid;grid-template-columns:1.22fr 1.06fr .92fr;gap:clamp(12px,2.2vw,30px);align-items:end}
+.arch{position:relative;border-radius:999px 999px 0 0}
+.arch::before,.arch::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.arch::before{box-shadow:0 0 0 3px #ffe6c4,0 0 14px 4px var(--glow),0 0 54px 12px var(--glow);opacity:calc(var(--lit)*.95)}
+.arch::after{box-shadow:0 0 0 1px #574b41}
+.arch img{position:relative;z-index:1;width:100%;aspect-ratio:1/2.05;object-fit:cover;border-radius:inherit;filter:brightness(calc(.26 + var(--lit)*.78)) saturate(calc(.55 + var(--lit)*.45))}
+.arch:nth-child(1) img{aspect-ratio:1/2}
+.floor{height:70px;margin:0 -6%;border-top:1px solid #4a3f36;background:linear-gradient(var(--glow),transparent);opacity:calc(.08 + var(--lit)*.24);-webkit-mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
+.dim{position:relative;display:flex;align-items:center;gap:16px;margin-top:-42px}
+.dim label{white-space:nowrap;font-size:16px}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;flex:1;min-width:0;height:48px;background:transparent;margin:0;--p:100%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--accent) var(--p),#5a4e44 var(--p))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--accent) var(--p),#5a4e44 var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13px;border-radius:50%;background:#fff4e2;border:0;box-shadow:0 0 22px 2px var(--glow)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff4e2;border:0;box-shadow:0 0 22px 2px var(--glow)}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:34px;padding-top:34px;min-height:0}
+  h1{font-size:clamp(32px,10.6vw,72px);line-height:1.06}
+  .hero .lead{font-size:18px;margin-top:16px}.cta{margin-top:22px}
+  .hero .cta{flex-wrap:nowrap;gap:10px}.hero .cta .btn{flex:1;padding:0 10px}
+  .arches{padding:0 10px}
+}
+
+/* events */
+.events{padding:clamp(72px,10vw,130px) 0}
+.ev-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(30px,6vw,90px);margin-top:38px;align-items:start}
+.ev-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ev-list li{border-bottom:1px solid var(--line)}
+.ev-list button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;min-height:74px;padding:12px 0;background:none;border:0;text-align:left;font:400 clamp(24px,3.3vw,40px)/1.12 var(--disp);color:#8f857a;transition:color .3s,padding .45s cubic-bezier(.2,.9,.2,1)}
+.ev-list button i{flex:none;width:12px;height:12px;border-radius:50%;border:1px solid #6d6157;transition:.3s}
+.ev-list button:hover{color:var(--text)}
+.ev-list button[aria-pressed=true]{color:var(--text);padding-left:14px}
+.ev-list button[aria-pressed=true] i{background:#fff1da;border-color:#fff1da;box-shadow:0 0 16px 5px var(--glow)}
+.ev-pic{--lit:.85;position:sticky;top:calc(var(--hdr) + 104px);padding:12px}
+.ev-pic .arch img{aspect-ratio:3/4.5;filter:none}
+.ev-pic img.out{position:absolute;inset:0;height:100%;z-index:2;transition:opacity .5s;opacity:0}
+.ev-cap{color:var(--muted);margin-top:22px;min-height:3.2em}
+@media (max-width:860px){.ev-grid{grid-template-columns:minmax(0,1fr)}.ev-pic{position:relative;top:auto;order:-1;width:min(270px,72vw);margin:0 auto}.ev-cap{text-align:center;margin:18px -30px 0}
+  .ev-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;border:0}.ev-list li{border:0}
+  .ev-list button,.ev-list button[aria-pressed=true]{min-height:46px;padding:0 16px;border:1px solid #5a4e44;border-radius:999px;font:500 16px/1.2 var(--sans);color:var(--text)}.ev-list button i{display:none}
+  .ev-list button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#1c1205;font-weight:600}}
+
+/* films */
+.films{padding:clamp(64px,9vw,120px) 0;background:var(--ink2);border-block:1px solid var(--line)}
+.reel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(218px,1fr);gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;margin-top:38px;padding:4px max(var(--gr),calc((100vw - 1240px)/2 + 20px)) 18px max(var(--gl),calc((100vw - 1240px)/2 + 20px));scroll-padding-left:var(--gl);scrollbar-width:thin;scrollbar-color:#5a4e44 transparent}
+.film{scroll-snap-align:start;padding:0;border:0;background:none;text-align:left;display:block}
+.film .pic{position:relative;display:block;overflow:hidden;border-radius:14px;background:#000}
+.film img{width:100%;aspect-ratio:9/14;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.film:hover img{transform:scale(1.04)}
+.film .pic::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.play{position:absolute;z-index:1;left:14px;bottom:14px;width:52px;height:52px;border-radius:50%;background:#fff4e2;display:grid;place-items:center;transition:box-shadow .3s}
+.film:hover .play{box-shadow:0 0 28px 6px var(--glow)}
+.play svg{width:20px;height:20px;margin-left:3px;fill:#1c1205}
+.film b{display:block;font:400 21px/1.2 var(--disp);margin-top:14px}
+.film small{display:block;font-size:15px;color:var(--muted);margin-top:4px}
+.follow{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+dialog{border:0;padding:0;margin:auto;background:transparent;color:var(--text);width:min(390px,calc(100vw - 24px));max-width:none;max-height:none;overflow:visible}
+dialog::backdrop{background:rgba(8,6,5,.88)}
+.d-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px}
+.d-top b{font:400 21px/1.2 var(--disp)}
+.d-x{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid #5a4e44;background:var(--ink2);display:grid;place-items:center;padding:0}
+.d-x svg{width:18px;height:18px;stroke:#fff}
+.frame{position:relative;border-radius:14px;overflow:hidden;background:#000;height:min(700px,calc(100dvh - 150px))}
+.frame.tt{height:min(740px,calc(100dvh - 150px))}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame p{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
+.d-link{display:inline-flex;align-items:center;min-height:48px;text-underline-offset:4px}
+
+/* quote */
+.quote{padding:clamp(80px,11vw,150px) 0}
+.quote blockquote{margin:0;font:400 clamp(28px,4.3vw,54px)/1.2 var(--disp);max-width:21em;text-wrap:pretty}
+.quote p{margin-top:26px;color:var(--muted)}
+.quote p a{display:inline-block;padding:10px 0;color:var(--text);text-underline-offset:4px}
+
+/* room */
+.room{background:var(--plaster);color:var(--dark);color-scheme:light;padding:clamp(72px,9vw,120px) 0}
+.room .lead{color:var(--dark2)}
+.room-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);margin-top:42px;align-items:start}
+.pics{display:grid;gap:14px;grid-template-columns:3fr 4fr}
+.pics img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.pics img:first-child{grid-column:1/-1;aspect-ratio:4/3}
+.pics img:not(:first-child){aspect-ratio:auto;height:clamp(170px,24vw,310px)}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;padding-bottom:26px;border-bottom:1px solid #b9aea1}
+.nums b{display:block;font:400 clamp(38px,4.6vw,58px)/1 var(--disp)}
+.nums span{font-size:16px;color:var(--dark2)}
+.has{list-style:none;margin:14px 0 0;padding:0}
+.has li{padding:17px 0;border-bottom:1px solid #cfc7bc}
+.has b{font-weight:600}
+.has span{display:block;color:var(--dark2);font-size:16px}
+@media (max-width:860px){.room-g{grid-template-columns:minmax(0,1fr)}}
+
+/* planner */
+.plan{padding:clamp(72px,9vw,120px) 0}
+.pl{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,4vw,60px);margin-top:42px;align-items:center}
+.pl form{display:grid;gap:24px;min-width:0}
+.fl{display:block;font-weight:600;margin-bottom:9px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #5a4e44;border-radius:999px;padding:4px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:grid;place-items:center;min-height:46px;border-radius:999px;cursor:pointer;font-weight:500;text-align:center}
+.seg input:checked+label{background:var(--accent);color:#1c1205;font-weight:600}
+.seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:3px}
+.in{width:100%;min-height:52px;border:1px solid #5a4e44;border-radius:12px;background:var(--ink2);padding:0 14px;-webkit-appearance:none;appearance:none}
+select.in{background:var(--ink2) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b3a99d' stroke-width='2'><path d='m6 9 6 6 6-6'/></svg>") right 12px center/20px no-repeat;padding-right:40px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>div{min-width:0}
+.g-row{display:flex;justify-content:space-between;align-items:baseline}
+.g-row output{font:400 34px/1 var(--disp);color:var(--accent)}
+.stage{min-width:0}
+.stage svg{display:block;width:100%;height:auto;overflow:visible}
+.sum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:16px}
+.sum small{font-size:15px;color:var(--muted)}
+.t{opacity:.13;transition:opacity .5s}.t.on{opacity:1}
+.s{opacity:0;transition:opacity .35s}.s.on{opacity:1}
+@media (max-width:860px){.pl{grid-template-columns:minmax(0,1fr)}.stage{order:-1}}
+
+/* visit */
+.visit{border-top:1px solid var(--line);padding:clamp(72px,9vw,120px) 0 60px}
+.vis{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(30px,6vw,90px);align-items:end}
+.vis address{font-style:normal;font-size:20px;line-height:1.5;margin-top:22px;color:#cfc5b9}
+.vis dl{margin:0;border-top:1px solid var(--line)}
+.vis dl div{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);min-height:60px}
+.vis dt{color:var(--muted)}.vis dd{margin:0}
+.vis dd a{display:inline-flex;align-items:center;min-height:48px;text-underline-offset:4px;text-decoration-color:#6d6157}
+footer{color:var(--muted);font-size:15px;padding:0 0 120px}
+@media (max-width:860px){.vis{grid-template-columns:minmax(0,1fr)}footer{padding-bottom:170px}}
+.mob{display:none}
+@media (max-width:760px){.mob{position:fixed;z-index:60;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px var(--gr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gl);background:rgba(14,12,11,.96);border-top:1px solid var(--line)}.mob .btn{min-height:48px;padding:0 10px}.l24-note{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home" aria-label="Lumiere Loft, back to top"><span class="mark"></span><span>Lumiere Loft</span></a>
+  <nav aria-label="Main"><a href="#events">Events</a><a href="#videos">Videos</a><a href="#room">The room</a><a href="#visit">Visit</a><a class="btn btn-g" href="#plan">Plan yours</a></nav>
+</div></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap">
+  <div>
+    <h1 data-l24-edit="Headline">Where moments become memories</h1>
+    <p class="lead" data-l24-edit="Tagline">A bright, open loft in Scarborough for showers, birthdays, engagements and everything worth dressing up for.</p>
+    <div class="cta"><a class="btn btn-g" href="#plan">Plan your event</a><button class="btn btn-o" type="button" data-l24-contact="Ask about a date">Call or message</button></div>
+  </div>
+  <div>
+    <div class="arches">
+      <div class="arch"><img src="/p/5wc1xk-lumiere-loft/img/shower-table.jpg" alt="Long bridal shower table at Lumiere Loft set with white roses and clear chairs" fetchpriority="high"></div>
+      <div class="arch"><img src="/p/5wc1xk-lumiere-loft/img/drape.jpg" alt="Cream draped backdrop with blue and white flowers"></div>
+      <div class="arch"><img src="/p/5wc1xk-lumiere-loft/img/shoot-set.jpg" alt="Carved wood screen, palms and marigolds set up for a photo shoot"></div>
+    </div>
+    <div class="floor"></div>
+    <div class="dim"><label for="dim">Dim the lights</label><input id="dim" type="range" min="0" max="100" value="100" aria-valuetext="100 percent"></div>
+  </div>
+</div></section>
+
+<section class="events" id="events"><div class="wrap">
+  <h2>What are you celebrating?</h2>
+  <div class="ev-grid">
+    <ul class="ev-list" id="evl"></ul>
+    <div class="ev-pic"><div class="arch" id="evp"><img src="/p/5wc1xk-lumiere-loft/img/pink-lounge.jpg" alt=""></div><p class="ev-cap" id="evc" aria-live="polite"></p></div>
+  </div>
+</div></section>
+
+<section class="films" id="videos">
+  <div class="wrap"><h2>Nights at the loft</h2><p class="lead">Real events at the loft, from Instagram and TikTok. Tap one to play it here.</p></div>
+  <div class="reel" id="reel" tabindex="0" role="group" aria-label="Event videos, scroll sideways"></div>
+  <div class="wrap follow"><a class="btn btn-o" href="https://www.instagram.com/lumiereloft.inc/" target="_blank" rel="noopener">Instagram</a><a class="btn btn-o" href="https://www.tiktok.com/@lumiereloft.inc" target="_blank" rel="noopener">TikTok</a></div>
+</section>
+<dialog id="dlg" aria-labelledby="d-t"><div class="d-top"><b id="d-t"></b><button class="d-x" type="button" id="d-x" aria-label="Close video"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="frame" id="d-f"></div><a class="d-link" id="d-l" target="_blank" rel="noopener"></a></dialog>
+
+<section class="quote"><div class="wrap">
+  <blockquote>“From the beautiful space to the excellent customer service, they made my sister’s bridal shower extra special. Highly recommend!”</blockquote>
+  <p>@chel.createss on Instagram. <a href="https://www.instagram.com/reel/DgodB9pu9BM/" target="_blank" rel="noopener">Watch the bridal shower reel</a></p>
+</div></section>
+
+<section class="room" id="room"><div class="wrap">
+  <h2>One open room, yours to dress</h2>
+  <p class="lead">Neutral walls, warm wood floors and three tall lit mirrors. Keep it simple or bring in your decorator.</p>
+  <div class="room-g">
+    <div class="pics"><img loading="lazy" src="/p/5wc1xk-lumiere-loft/img/room.jpg" alt="The loft set with round tables, white linens and clear chairs, arched mirrors along the wall"><img loading="lazy" src="/p/5wc1xk-lumiere-loft/img/arches.jpg" alt="Three arched mirrors with warm backlighting"><img loading="lazy" src="/p/5wc1xk-lumiere-loft/img/kitchen.jpg" alt="Kitchenette with a large island and open wood shelves"></div>
+    <div>
+      <div class="nums"><div><b>1,200</b><span>square feet</span></div><div><b>80</b><span>seated</span></div><div><b>90</b><span>standing</span></div></div>
+      <ul class="has">
+        <li><b>Tables and chairs</b><span>Available for your event</span></li>
+        <li><b>Kitchenette with a large island</b><span>Full-size fridge, room for your caterer to set up</span></li>
+        <li><b>Sound and screen</b><span>Two Yorkville speakers, Bluetooth and a 75-inch smart TV</span></li>
+        <li><b>Your own caterer is welcome</b><span>Bring the food your family loves</span></li>
+        <li><b>Free parking on site</b><span>Plus Wi-Fi, air conditioning and two washrooms</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="plan" id="plan"><div class="wrap">
+  <h2>Set the room</h2>
+  <p class="lead">Pick a setup and slide to your guest count. The room lights up as it fills.</p>
+  <div class="pl">
+    <form id="pf">
+      <fieldset><legend class="fl">Setup</legend><div class="seg">
+        <span><input type="radio" name="st" id="s1" value="round" checked><label for="s1">Round</label></span><span><input type="radio" name="st" id="s2" value="long"><label for="s2">Long</label></span><span><input type="radio" name="st" id="s3" value="stand"><label for="s3">Standing</label></span></div></fieldset>
+      <div><div class="g-row"><label class="fl" for="gs">Guests</label><output id="go" for="gs">48</output></div><input type="range" id="gs" min="10" max="80" value="48"></div>
+      <div class="two"><div><label class="fl" for="oc">Occasion</label><select class="in" id="oc"><option>Bridal shower</option><option>Baby shower</option><option>Birthday</option><option>Kids’ birthday</option><option>Engagement</option><option>Mehendi night</option><option>Corporate event</option><option>Photo or video shoot</option><option>Class or workshop</option><option>Something else</option></select></div><div><label class="fl" for="dt">Date</label><input class="in" type="date" id="dt"></div></div>
+      <button class="btn btn-g" type="submit">Ask about this date</button>
+    </form>
+    <div class="stage"><svg id="fp" viewBox="0 0 1000 640" role="img" aria-labelledby="fpt"><title id="fpt">Sketch of the loft from above</title></svg><div class="sum"><span id="sm" aria-live="polite"></span><small>A sketch, not to scale.</small></div></div>
+  </div>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap vis">
+  <div><h2>Come see it lit up</h2><address>2450 Morningside Ave, 2nd floor<br>Scarborough, ON M1X 2E5</address><div class="cta"><button class="btn btn-g" type="button" data-l24-contact="Book a visit">Book a visit</button><a class="btn btn-o" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=2450+Morningside+Ave+Scarborough+ON+M1X+2E5">Directions</a></div></div>
+  <dl><div><dt>Phone</dt><dd><a href="tel:+16479150688">(647) 915-0688</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/lumiereloft.inc/" target="_blank" rel="noopener">@lumiereloft.inc</a></dd></div><div><dt>TikTok</dt><dd><a href="https://www.tiktok.com/@lumiereloft.inc" target="_blank" rel="noopener">@lumiereloft.inc</a></dd></div></dl>
+</div></section>
+</main>
+<footer><div class="wrap">Lumiere Loft, Scarborough. Photos from Lumiere Loft’s public listing and social pages. We’ll swap in the ones you choose.</div></footer>
+<div class="mob"><button class="btn btn-o" type="button" data-l24-contact="Call or message">Call or message</button><a class="btn btn-g" href="#plan">Plan yours</a></div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  /* lights */
+  var hero=$('home'),dim=$('dim');
+  requestAnimationFrame(function(){setTimeout(function(){hero.classList.add('on')},350)});
+  dim.oninput=function(){hero.classList.add('drag');hero.style.setProperty('--level',dim.value/100);dim.style.setProperty('--p',dim.value+'%');dim.setAttribute('aria-valuetext',dim.value+' percent')};
+  /* events */
+  var EV=[['Bridal showers','pink-lounge','Flower walls, a sofa for the bride, cake on a plinth.'],['Birthdays','casino','A casino night for a 30th, decor by Jadore Decor.'],['Kids’ birthdays','kids','Balloons, butterflies and a big light-up number.'],['Baby showers','balloon-table','Soft linens and clear chairs by the lit mirrors.'],['Engagements and wedding events','drape','Draped backdrops and fresh flowers for the photos.'],['Corporate events','long-tables','Long tables, a 75-inch screen and speakers.'],['Photo and video shoots','shoot-set','A clean, neutral room for your set.'],['Classes and rehearsals','arches','Open floor and tall mirrors for dance and fitness.']];
+  var ul=$('evl'),box=$('evp'),cur=0;
+  EV.forEach(function(e,i){var li=document.createElement('li');li.innerHTML='<button type="button" aria-pressed="'+(i===0)+'"><span>'+e[0]+'</span><i aria-hidden="true"></i></button>';ul.appendChild(li);
+    var b=li.firstChild;b.onclick=function(){pick(i)};b.onpointerenter=function(ev){if(ev.pointerType==='mouse')pick(i)};b.onfocus=function(){if(b.matches(':focus-visible'))pick(i)}});
+  $('evc').textContent=EV[0][2];box.querySelector('img').alt=EV[0][2];
+  function pick(i){if(i===cur)return;cur=i;[].forEach.call(ul.querySelectorAll('button'),function(b,j){b.setAttribute('aria-pressed',j===i)});
+    var old=box.querySelector('img:not(.out)'),n=new Image();n.alt=EV[i][2];n.src='/p/5wc1xk-lumiere-loft/img/'+EV[i][1]+'.jpg';
+    n.onload=function(){if(cur!==i)return;[].forEach.call(box.querySelectorAll('.out'),function(x){x.remove()});box.insertBefore(n,old);old.classList.add('out');old.style.opacity=1;old.offsetWidth;old.style.opacity='';setTimeout(function(){old.remove()},520)};
+    $('evc').textContent=EV[i][2]}
+  addEventListener('load',function(){EV.forEach(function(e){new Image().src='/p/5wc1xk-lumiere-loft/img/'+e[1]+'.jpg'})});
+  /* videos: official embeds, loaded only when tapped */
+  var V=[['Engagement party','Video by @thea9visuals','cake','ig','DhREPioS8Ju'],['Casino birthday','Decor by @jadoredecor.gta','casino','ig','DffQqaJt_Vs'],['Mehendi night','Video by @kanavu.bts','mehendi','ig','DfVrOVMOpGq'],['Intimate bridal shower','From the loft’s TikTok','shower-table','tt','7659896516064136466'],['Behind a photo shoot','From the loft’s TikTok','shoot-set','tt','7636543548862614802']];
+  var dlg=$('dlg');
+  V.forEach(function(v){var b=document.createElement('button');b.className='film';b.type='button';b.innerHTML='<span class="pic"><img loading="lazy" alt="" src="/p/5wc1xk-lumiere-loft/img/'+v[2]+'.jpg"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg></span></span><b>'+v[0]+'</b><small>'+v[1]+'</small>';b.setAttribute('aria-label','Play video: '+v[0]);
+    b.onclick=function(){var ig=v[3]==='ig',f=document.createElement('iframe');f.title=v[0];f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;
+      f.src=ig?'https://www.instagram.com/reel/'+v[4]+'/embed/':'https://www.tiktok.com/player/v1/'+v[4]+'?autoplay=1&rel=0&description=0';
+      $('d-t').textContent=v[0];$('d-f').className='frame'+(ig?'':' tt');$('d-f').innerHTML='<p>Loading video…</p>';$('d-f').appendChild(f);
+      $('d-l').href=ig?'https://www.instagram.com/reel/'+v[4]+'/':'https://www.tiktok.com/@lumiereloft.inc/video/'+v[4];$('d-l').textContent='Open on '+(ig?'Instagram':'TikTok');dlg.showModal();$('d-x').focus({focusVisible:false})};
+    $('reel').appendChild(b)});
+  $('d-x').onclick=function(){dlg.close()};
+  dlg.onclick=function(e){if(e.target===dlg)dlg.close()};
+  dlg.onclose=function(){$('d-f').innerHTML=''};
+  /* floor sketch */
+  var NS='http://www.w3.org/2000/svg',svg=$('fp');
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+  svg.insertAdjacentHTML('beforeend','<defs><radialGradient id="tg"><stop offset="0" stop-color="#fff3dd"/><stop offset=".3" stop-color="var(--glow)" stop-opacity=".75"/><stop offset="1" stop-color="var(--glow)" stop-opacity="0"/></radialGradient><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--glow)" stop-opacity=".5"/><stop offset="1" stop-color="var(--glow)" stop-opacity="0"/></linearGradient></defs><rect x="4" y="4" width="992" height="632" rx="6" fill="#1a1512" stroke="#5a4e44" stroke-width="3"/>');
+  var fl=el('g',{stroke:'#2a221d','stroke-width':1.5});for(var y=44;y<630;y+=40)el('line',{x1:8,x2:992,y1:y,y2:y},fl);
+  [[330,170],[530,150],[710,130]].forEach(function(a){el('path',{d:'M'+a[0]+' 8h'+a[1]+'l26 120H'+(a[0]-26)+'z',fill:'url(#wg)'});el('rect',{x:a[0],y:2,width:a[1],height:8,rx:4,fill:'#ffe9c9'})});
+  el('rect',{x:34,y:220,width:62,height:230,rx:6,fill:'#e9e5df'});var it=el('text',{x:65,y:335,fill:'#3a312a','font-size':24,'text-anchor':'middle','dominant-baseline':'middle',transform:'rotate(-90 65 335)'});it.textContent='Island';
+  var G={round:el('g',{}),long:el('g',{}),stand:el('g',{})},R={round:[],long:[],stand:[]};
+  for(var i=0;i<10;i++){var cx=210+(i%5)*168,cy=i<5?235:478,g=el('g',{'class':'t'},G.round);el('circle',{cx:cx,cy:cy,r:88,fill:'url(#tg)'},g);el('circle',{cx:cx,cy:cy,r:40,fill:'#f6efe4'},g);R.round.push({t:g,n:8});
+    for(var k=0;k<8;k++){var an=k*Math.PI/4+Math.PI/8;R.round[i]['s'+k]=el('circle',{'class':'s',cx:cx+58*Math.cos(an),cy:cy+58*Math.sin(an),r:11,fill:'var(--accent)'},G.round)}}
+  for(i=0;i<4;i++){var ly=165+i*122,lg=el('g',{'class':'t'},G.long);el('rect',{x:190,y:ly-20,width:740,height:40,rx:6,fill:'#f6efe4'},lg);[300,440,560,680,820].forEach(function(x){el('circle',{cx:x,cy:ly,r:46,fill:'url(#tg)'},lg)});var o={t:lg,n:20};
+    for(k=0;k<20;k++)o['s'+k]=el('circle',{'class':'s',cx:226+Math.floor(k/2)*74.2,cy:ly+(k%2?36:-36),r:11,fill:'var(--accent)'},G.long);R.long.push(o)}
+  var hi=[[240,220],[470,300],[720,230],[880,420],[350,500],[620,500]];hi.forEach(function(h){el('circle',{cx:h[0],cy:h[1],r:70,fill:'url(#tg)'},G.stand);el('circle',{cx:h[0],cy:h[1],r:20,fill:'#f6efe4'},G.stand)});
+  var pts=[],seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  for(var tries=0;pts.length<90&&tries<20000;tries++){var p=[135+rnd()*825,140+rnd()*465],min=tries<6000?42:32;if(hi.every(function(h){return Math.hypot(h[0]-p[0],h[1]-p[1])>36})&&pts.every(function(q){return Math.hypot(q[0]-p[0],q[1]-p[1])>min}))pts.push(p)}
+  pts.forEach(function(p){R.stand.push(el('circle',{'class':'s',cx:p[0],cy:p[1],r:12,fill:'var(--accent)'},G.stand))});
+  var gs=$('gs'),pf=$('pf'),d0=new Date();$('dt').min=d0.getFullYear()+'-'+('0'+(d0.getMonth()+1)).slice(-2)+'-'+('0'+d0.getDate()).slice(-2);
+  function draw(){var st=pf.elements.st.value;gs.max=st==='stand'?90:80;var n=+gs.value,left=n,txt='';$('go').textContent=n;gs.style.setProperty('--p',(n-10)/(gs.max-10)*100+'%');
+    for(var k in G)G[k].style.display=k===st?'':'none';
+    if(st==='stand'){R.stand.forEach(function(c,i){c.classList.toggle('on',i<n)});txt='room to mingle'}
+    else{var cap=R[st][0].n,used=Math.ceil(n/cap);R[st].forEach(function(o,i){var q=i<used?Math.floor(n/used)+(i<n%used?1:0):0;o.t.classList.toggle('on',i<used);for(var j=0;j<cap;j++)o['s'+j].classList.toggle('on',j<q)});txt=used+(st==='round'?' round table':' long table')+(used>1?'s':'')}
+    var dv=$('dt').value,ds='';if(dv){var a=dv.split('-');ds=', '+new Date(+a[0],a[1]-1,+a[2]).toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'})}
+    $('sm').textContent=$('oc').value+' for '+n+', '+txt+ds}
+  pf.addEventListener('input',draw);draw();
+  pf.onsubmit=function(e){e.preventDefault();L24.toast('Preview only: on the live site this goes straight to Lumiere Loft.')};
+})();
+</script>
+<script>window.L24CFG={name:"Lumiere Loft",phone:"(647) 915-0688",tel:"+16479150688",address:"2450 Morningside Ave, 2nd floor, Scarborough",maps:"https://www.google.com/maps/search/?api=1&query=2450+Morningside+Ave+Scarborough+ON+M1X+2E5",instagram:"https://www.instagram.com/lumiereloft.inc/",
+ added:"your photos, videos and room details",
+ noteOpen:"We loved your three lit arches",noteRest:"so we built Lumiere Loft a website around them. Your event videos play right on the page, and guests can sketch their setup before they message you.",
+ checklist:["Designed around your lit arches","Your Instagram and TikTok videos added","A room planner for guest count and setup","Works on every phone"],
+ swatches:[{name:"Original",dot:"#e6b65c",vars:{"--accent":"#e6b65c","--glow":"#ffb765"}},{name:"Blush",dot:"#f0aeb4",vars:{"--accent":"#f0aeb4","--glow":"#ff93a4"}},{name:"Moonlight",dot:"#b4cdec",vars:{"--accent":"#b4cdec","--glow":"#86b4ff"}},{name:"Champagne",dot:"#ecdcbf",vars:{"--accent":"#ecdcbf","--glow":"#ffdfae"}}]};</script>
+<!-- ===== Launch24 preview layer (shared, do not edit). Needs window.L24CFG defined BEFORE this block. ===== -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Onest:wght@400;500;600&display=swap">
+<style>
+:root{--l24-h:44px}
+.l24,.l24 *{box-sizing:border-box}
+.l24{font-family:"Onest","Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.5;color:#eef0f5;-webkit-font-smoothing:antialiased}
+.l24 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.l24 :focus-visible{outline:3px solid #ffd60a;outline-offset:2px}
+.l24-bar{position:sticky;top:0;z-index:1000;height:var(--l24-h);background:#08090c;color:#eef0f5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px));font-family:"Onest","Segoe UI",Arial,sans-serif;font-size:13px;border-bottom:1px solid #1d2029}
+.l24-bar .l24-id{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l24-logo{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#ffd60a;color:#000;font:800 10px "Bricolage Grotesque",sans-serif}
+.l24-bar b{font-weight:600}
+.l24-bar .l24-sub{color:#8f97a8}
+@media (max-width:620px){.l24-bar .l24-sub{display:none}}
+.l24-keep{flex:none;height:32px;padding:0 14px;border-radius:999px;border:0;background:#ffd60a;color:#000;font-weight:700!important}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:1001;background:#08090c}
+.l24-bar{top:env(safe-area-inset-top,0px)}
+.l24-note{position:fixed;z-index:1002;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 32px));background:#08090c;border:1px solid #232733;border-radius:20px;padding:18px 18px 14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform:translateY(16px);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.2,1),opacity .7s}
+.l24-note.in{transform:none;opacity:1}
+.l24-note[hidden]{display:none}
+.l24-note .l24-k{font:600 11px/1 "Onest",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffd60a}
+.l24-note p{margin:10px 0 0;font-size:14.5px}
+.l24-note p b{color:#fff}
+.l24-note .l24-s{color:#9aa1b1;font-size:13.5px}
+.l24-acts{display:flex;gap:8px;margin-top:14px}
+.l24-acts button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2c313d;background:transparent;color:#eef0f5;font-weight:600}
+.l24-acts .l24-y{background:#ffd60a;border-color:#ffd60a;color:#000}
+@media (max-width:560px){.l24-note .l24-s{display:none}}
+.l24-fab{position:fixed;z-index:999;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 18px;border-radius:999px;border:1px solid #232733;background:#08090c;color:#fff;font-weight:600;box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
+.l24-fab i{width:16px;height:16px;border-radius:50%;background:conic-gradient(#ffd60a 0 50%,var(--accent,#ffd60a) 0)}
+@media (max-width:760px){.l24-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+.l24-scrim{position:fixed;inset:0;z-index:1003;background:rgba(5,6,8,.55);opacity:0;pointer-events:none;transition:opacity .35s}
+.l24-scrim.open{opacity:1;pointer-events:auto}
+.l24-drawer{position:fixed;z-index:1004;top:0;right:0;bottom:0;width:min(410px,100vw);background:#101218;color:#eef0f5;border-left:1px solid #232733;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.9,.2,1);overflow-y:auto;padding:calc(22px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) 22px}
+.l24-drawer.open{transform:none}
+.l24-x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid #2c313d;background:#161922;display:grid;place-items:center;padding:0}
+.l24-x svg{width:18px;height:18px;stroke:#eef0f5}
+.l24-h{font:700 30px/1.05 "Bricolage Grotesque",sans-serif;margin:8px 48px 0 0;letter-spacing:-.01em}
+.l24-p{color:#a3aab9;margin:10px 0 0}
+.l24-p b{color:#fff}
+.l24-lbl{display:block;font:600 11px/1 "Onest",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8f97a8;margin-top:22px}
+.l24-sw{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.l24-sw button{width:46px;height:46px;border-radius:50%;border:3px solid #101218;box-shadow:0 0 0 1.5px #2c313d;padding:0;transition:transform .2s}
+.l24-sw button[aria-pressed=true]{box-shadow:0 0 0 2.5px #ffd60a;transform:scale(1.06)}
+.l24-in{width:100%;min-height:48px;margin-top:8px;border-radius:12px;border:1.5px solid #2c313d;background:#08090c;color:#eef0f5;padding:0 12px;font:inherit;font-size:16px}
+.l24-in:focus{outline:none;border-color:#ffd60a}
+.l24-box{margin-top:24px;padding:20px;border-radius:18px;background:#08090c;border:1px solid #232733}
+.l24-box .l24-t{font:700 24px/1.1 "Bricolage Grotesque",sans-serif;color:#fff}
+.l24-done{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.l24-done li{display:flex;gap:10px;align-items:flex-start}
+.l24-done li::before{content:"";flex:none;margin-top:2px;width:18px;height:18px;border-radius:50%;background:#25d366 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='m6 12 4 4 8-8'/></svg>") center/11px no-repeat}
+.l24-price{font:700 40px/1 "Bricolage Grotesque",sans-serif;color:#fff;margin-top:14px}
+.l24-price span{font:400 15px "Onest",sans-serif;color:#9aa1b1}
+.l24-pay{display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none;width:100%;min-height:56px;margin-top:14px;padding:12px 16px;border-radius:999px;border:0;background:#ffd60a;color:#000;font-weight:700!important;font-size:clamp(15px,4.6vw,17px)!important;line-height:1.2!important;letter-spacing:0!important;text-align:center;white-space:nowrap;animation:l24nudge 2.8s 1.4s ease-in-out infinite}.l24-pay i{font-style:normal;margin-left:8px}
+@keyframes l24nudge{0%,86%,100%{transform:none}90%{transform:scale(1.03)}95%{transform:scale(.99)}}
+.l24-g{color:#9aa1b1;font-size:13.5px;margin:10px 0 0}
+.l24-wa{display:inline-flex;align-items:center;min-height:44px;color:#eef0f5;text-underline-offset:3px;font-size:14px}
+.l24-sheet{position:fixed;z-index:1004;left:50%;bottom:0;width:min(520px,100vw);max-height:88vh;overflow-y:auto;transform:translate(-50%,105%);transition:transform .5s cubic-bezier(.2,.9,.2,1);background:#101218;color:#eef0f5;border:1px solid #232733;border-radius:24px 24px 0 0;padding:14px max(20px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+.l24-sheet.open{transform:translate(-50%,0)}
+.l24-grab{width:44px;height:5px;border-radius:3px;background:#2c313d;margin:0 auto 16px}
+.l24-sheet .l24-x{top:14px}
+.l24-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:#161922;margin-top:10px}
+.l24-row>div:first-child{min-width:0}
+.l24-row b{display:block}
+.l24-row span{color:#9aa1b1;font-size:13.5px}
+.l24-row .l24-num{color:#fff;font-size:16px;font-variant-numeric:tabular-nums;user-select:all}
+.l24-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border-radius:999px;border:0;background:#ffd60a;color:#000!important;font-weight:700;text-decoration:none}
+.l24-btn.l24-gh{background:transparent;color:#eef0f5!important;box-shadow:inset 0 0 0 1.5px #2c313d}
+.l24-toast{position:fixed;z-index:1005;left:50%;top:calc(var(--l24-h) + 14px + env(safe-area-inset-top,0px));transform:translate(-50%,-14px);opacity:0;width:max-content;max-width:calc(100vw - 32px);text-align:center;background:#08090c;color:#fff;border:1px solid #232733;padding:11px 16px;border-radius:16px;font-size:14px;transition:opacity .3s,transform .3s;pointer-events:none}
+.l24-toast.show{opacity:1;transform:translate(-50%,0)}
+.l24-drawer,.l24-sheet{visibility:hidden}
+.l24-drawer.open,.l24-sheet.open{visibility:visible}
+@media (prefers-reduced-motion:reduce){.l24 *,.l24-pay{animation:none!important;transition:none!important}}
+</style>
+<div class="l24" id="l24"></div>
+<script>
+(function(){
+  var C=window.L24CFG||{}, root=document.getElementById('l24'), doc=document.documentElement;
+  var PAY='https://buy.stripe.com/5kQaEWfXA6hcaibfLUe7m0n?client_reference_id='+encodeURIComponent((C.name||'preview').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,''));
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var X='<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  // bar goes first in <body>
+  var bar=document.createElement('div');bar.className='l24 l24-bar';
+  bar.innerHTML='<span class="l24-id"><span class="l24-logo">24</span><span><b>Preview made for '+esc(C.name)+'</b><span class="l24-sub"> by Launch24. Not live yet.</span></span></span><button class="l24-keep" type="button" data-l24-open>Make it yours</button>';
+  document.body.insertBefore(bar,document.body.firstChild);
+  var edits=[].slice.call(document.querySelectorAll('[data-l24-edit]'));
+  var sw=(C.swatches||[]);
+  root.innerHTML=
+   '<aside class="l24-note" id="l24-note" aria-label="Note from Launch24"><div class="l24-k">A note from Launch24</div><p>Hi! <b>'+esc(C.noteOpen)+'</b>, '+esc(C.noteRest)+'</p><p class="l24-s">It\'s built and ready. You\'re one click away from making it yours.</p><div class="l24-acts"><button class="l24-y" type="button" data-l24-open>Make it yours</button><button type="button" id="l24-look">Take a look</button></div></aside>'+
+   '<button class="l24-fab" type="button" data-l24-open><i aria-hidden="true"></i>Make it yours</button>'+
+   '<div class="l24-scrim" id="l24-scrim"></div>'+
+   '<aside class="l24-drawer" id="l24-drawer" aria-label="Make it yours" aria-hidden="true"><button class="l24-x" type="button" id="l24-dx" aria-label="Close">'+X+'</button>'+
+     '<span class="l24-lbl" style="margin-top:0;color:#ffd60a">Make it yours</span><h2 class="l24-h">Your website is ready.</h2>'+
+     '<p class="l24-p">We designed it, wrote it and added '+esc(C.added||'your hours, address and Google reviews')+'. Try a colour or change the words if you like. Then you\'re <b>one click away</b> from making it yours.</p>'+
+     (sw.length?'<span class="l24-lbl">Colour</span><div class="l24-sw" id="l24-sw">'+sw.map(function(s,i){return '<button type="button" aria-pressed="'+(i===0)+'" aria-label="'+esc(s.name)+'" data-i="'+i+'" style="background:'+esc(s.dot)+'"></button>'}).join('')+'</div>':'')+
+     edits.map(function(el,i){var id='l24e'+i;return '<label class="l24-lbl" for="'+id+'">'+esc(el.getAttribute('data-l24-edit'))+'</label><input class="l24-in" id="'+id+'" data-i="'+i+'" value="'+esc(el.textContent.trim())+'">'}).join('')+
+     '<div class="l24-box"><div class="l24-t">You\'re one click away.</div><p class="l24-g" style="margin-top:6px">Already done for you:</p><ul class="l24-done">'+(C.checklist||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+     '<p class="l24-p" style="color:#eef0f5"><b>All that\'s left:</b> tap Pay. We add your real photos and details, and put it live on your own domain within 24 hours.</p>'+
+     '<div class="l24-price">$699 <span>+ HST, one-time</span></div><a class="l24-pay" id="l24-pay" target="_blank" rel="noopener" href="'+esc(PAY)+'">Pay $349.50 deposit <i aria-hidden="true">→</i></a><p class="l24-g" style="margin-top:8px">Half now to start, half before your site goes live. Plus 13% HST. Secure checkout by Stripe.</p>'+
+     '<p class="l24-g">Money-back guarantee: if we miss the 24 hours, your deposit is refunded in full.</p><a class="l24-wa" id="l24-wa" target="_blank" rel="noopener" href="#">Questions first? WhatsApp us</a></div></aside>'+
+   '<div class="l24-sheet" id="l24-sheet" role="dialog" aria-modal="true" aria-labelledby="l24-st" aria-hidden="true"><div class="l24-grab"></div><button class="l24-x" type="button" id="l24-sx" aria-label="Close">'+X+'</button><span class="l24-lbl" style="margin-top:0;color:#ffd60a" id="l24-se">Contact</span><h2 class="l24-h" id="l24-st" style="font-size:26px">How would you like to reach us?</h2>'+
+     (C.phone?'<div class="l24-row"><div><b>Call</b><span class="l24-num" id="l24-num">'+esc(C.phone)+'</span></div><div style="display:flex;gap:8px"><a class="l24-btn" href="tel:'+esc(C.tel)+'">Call</a><button class="l24-btn l24-gh" type="button" id="l24-copy">Copy</button></div></div>':'')+
+     (C.book?'<div class="l24-row"><div><b>Book online</b><span>Your existing '+esc(C.bookName||'booking')+' page</span></div><a class="l24-btn" href="'+esc(C.book)+'" target="_blank" rel="noopener">Open</a></div>':'')+
+     (C.instagram?'<div class="l24-row"><div><b>Instagram</b><span>Send a DM</span></div><a class="l24-btn l24-gh" href="'+esc(C.instagram)+'" target="_blank" rel="noopener">Open</a></div>':'')+
+     (C.address?'<div class="l24-row"><div><b>Visit</b><span>'+esc(C.address)+'</span></div><a class="l24-btn l24-gh" href="'+esc(C.maps)+'" target="_blank" rel="noopener">Directions</a></div>':'')+
+     '<p class="l24-g">On the live site these buttons call, book or open directions straight away.</p></div>'+
+   '<div class="l24-toast" id="l24-toast" role="status"></div>';
+  var $=function(id){return document.getElementById(id)};
+  var tt;function toast(m){var t=$('l24-toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},3400)}
+  var note=$('l24-note');setTimeout(function(){note.classList.add('in')},700);
+  $('l24-look').onclick=function(){note.hidden=true};
+  var dr=$('l24-drawer'),sh=$('l24-sheet'),sc=$('l24-scrim');
+  function openD(){closeS();dr.classList.add('open');sc.classList.add('open');dr.setAttribute('aria-hidden','false');note.hidden=true;setTimeout(function(){$('l24-dx').focus()},200)}
+  function closeD(){dr.classList.remove('open');dr.setAttribute('aria-hidden','true');if(!sh.classList.contains('open'))sc.classList.remove('open')}
+  function openS(t){closeD();$('l24-st').textContent=t?t:'How would you like to reach us?';sh.classList.add('open');sc.classList.add('open');sh.setAttribute('aria-hidden','false');setTimeout(function(){$('l24-sx').focus()},200)}
+  function closeS(){sh.classList.remove('open');sh.setAttribute('aria-hidden','true');if(!dr.classList.contains('open'))sc.classList.remove('open')}
+  document.addEventListener('click',function(e){var o=e.target.closest('[data-l24-open]');if(o){e.preventDefault();openD();return}var c=e.target.closest('[data-l24-contact]');if(c){e.preventDefault();openS(c.getAttribute('data-l24-contact'))}});
+  $('l24-dx').onclick=closeD;$('l24-sx').onclick=closeS;sc.onclick=function(){closeD();closeS()};
+  addEventListener('keydown',function(e){if(e.key==='Escape'){closeD();closeS()}});
+  var cp=$('l24-copy');if(cp)cp.onclick=function(){var n=$('l24-num').textContent;try{navigator.clipboard.writeText(n).then(function(){toast('Number copied')},sel)}catch(_){sel()}function sel(){var r=document.createRange();r.selectNodeContents($('l24-num'));var s=getSelection();s.removeAllRanges();s.addRange(r);toast('Number selected')}};
+  var choice=sw[0]?sw[0].name:'Original';
+  [].forEach.call(document.querySelectorAll('#l24-sw button'),function(b){b.onclick=function(){var s=sw[+b.dataset.i];[].forEach.call(document.querySelectorAll('#l24-sw button'),function(x){x.setAttribute('aria-pressed',x===b)});Object.keys(s.vars||{}).forEach(function(k){doc.style.setProperty(k,s.vars[k])});choice=s.name;wa();if(matchMedia('(max-width: 767px)').matches){setTimeout(function(){closeD();toast(s.name+' it is. Tap Make it yours to try another.')},180)}else{toast(s.name+' it is')}}});
+  [].forEach.call(document.querySelectorAll('.l24-in'),function(inp){inp.oninput=function(){edits[+inp.dataset.i].textContent=inp.value;wa()}});
+  function wa(){var m='Hi Launch24! I saw the website preview for '+C.name+" and I'd like to make it mine.\nColour: "+choice+edits.map(function(el){return '\n'+el.getAttribute('data-l24-edit')+': '+el.textContent.trim()}).join('');$('l24-wa').href='https://wa.me/14373652475?text='+encodeURIComponent(m)}
+  wa();
+  window.L24={toast:toast,contact:openS,open:openD};
+})();
+</script>
+<!-- ===== end Launch24 layer ===== -->
+
+<script>
+/* Launch24: count preview opens and clicks (first-party, /api/event). */
+(function(){
+  var vid='';try{vid=localStorage.getItem('l24_vid')||'';if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('l24_vid',vid)}}catch(_){}
+  var q=new URLSearchParams(location.search);
+  function send(name){try{var b=JSON.stringify({name:name,visitor_id:vid,path:location.pathname,utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||''});
+    if(navigator.sendBeacon)navigator.sendBeacon('/api/event',new Blob([b],{type:'application/json'}));else fetch('/api/event',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true})}catch(_){}}
+  send('preview_view');
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#l24-pay,#l24-wa');if(a)send(a.id==='l24-pay'?'preview_claim_click':'preview_changes_click')},true);
+})();
+</script>
+
+</body>
+</html>
