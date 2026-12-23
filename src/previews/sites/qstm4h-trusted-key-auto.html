@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Trusted Key Auto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3f4f6;--white:#fff;--ink:#13161a;--soft:#555d67;--line:#d5d9de;--black:#0c0d0f;
+  --accent:#d3a53c;--on:#16120a;--deep:#785710;
+  --disp:"Red Hat Display","Avenir Next","Segoe UI",sans-serif;--sans:"Red Hat Text","Avenir Next","Segoe UI",sans-serif;
+  --gl:max(20px,env(safe-area-inset-left,0px));--gr:max(20px,env(safe-area-inset-right,0px));
+  --hdr:calc(var(--l24-h,44px) + env(safe-area-inset-top,0px));--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding:calc(var(--hdr) + 84px) 0 150px}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,54px);line-height:1.06;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.lead{color:var(--soft);font-size:18px;max-width:46ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:12px;border:1.5px solid transparent;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .2s,background .2s,border-color .2s}
+.btn:active{transform:scale(.98)}
+.b1{background:var(--ink);color:#fff}.b1:hover{background:#2a3038}
+.b2{background:transparent;border-color:#aab1ba}.b2:hover{border-color:var(--ink)}
+.b3{background:var(--accent);color:var(--on)}.b3:hover{filter:brightness(1.07)}
+
+.top{position:sticky;top:var(--hdr);z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;min-height:48px;text-decoration:none;font:700 19px/1.1 var(--disp);letter-spacing:-.01em;white-space:nowrap}
+.logo img{width:50px;height:50px}
+.top nav{display:flex;align-items:center;gap:30px}
+.top nav a{text-decoration:none;font-weight:500;padding:12px 0;color:var(--soft)}
+.top nav a:hover{color:var(--ink)}
+.top .btn{min-height:46px;padding:0 20px;font-size:16px}
+@media (max-width:820px){.top nav a{display:none}}
+@media (max-width:380px){.logo{font-size:16px;gap:9px}.logo img{width:42px;height:42px}.top .btn{padding:0 13px;font-size:15px}}
+
+.hero{background:linear-gradient(#fbfbfc,#eceef1 62%,#dfe2e6 74%,#eef0f2);overflow:hidden}
+.h-t{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 60px;align-items:end;padding-top:clamp(40px,6vw,80px)}
+h1{font-size:clamp(48px,8.4vw,116px);line-height:.95;font-weight:800;letter-spacing:-.045em}
+h1 span{display:block}
+.h-t .lead{margin:0;font-size:19px;color:#434a53}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.car{position:relative;width:min(1180px,96%);margin:clamp(30px,4vw,56px) auto 0;padding-bottom:26px}
+.car>img,.car svg{position:relative;display:block;width:100%;height:auto}
+.car::before,.car::after{content:"";position:absolute;border-radius:50%;left:3%;right:2%;bottom:12px;height:9%;background:radial-gradient(closest-side,rgba(12,14,18,.6),transparent)}
+.car::after{left:9%;right:9%;bottom:14px;height:19%;z-index:-1;background:radial-gradient(closest-side,rgba(5,6,8,.95) 45%,rgba(5,6,8,.5) 72%,transparent)}
+.car{z-index:0}
+.hero .car>img{animation:arrive 1.5s var(--ease) both}
+@keyframes arrive{from{transform:translateX(-14%)}to{transform:none}}
+.svc{background:#fff;border-bottom:1px solid var(--line)}
+.svc .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.svc a{display:block;padding:26px 24px 28px;text-decoration:none;border-left:1px solid var(--line);transition:background .25s;box-shadow:inset 0 3px 0 transparent}
+.svc a:first-child{padding-left:0;border-left:0}
+.svc a:hover b{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:6px}
+.svc b{display:block;font:700 21px/1.2 var(--disp);letter-spacing:-.015em}
+.svc span{display:block;color:var(--soft);font-size:16px;line-height:1.45;margin-top:6px}
+@media (max-width:820px){
+ .h-t{grid-template-columns:minmax(0,1fr)}h1{font-size:clamp(46px,15vw,92px)}
+ .h-t .lead{font-size:18px}.cta .btn{flex:1;padding:0 12px}
+ .car{width:100%;margin-top:30px}
+ .svc .wrap{grid-template-columns:1fr 1fr;padding:0}
+ .svc a,.svc a:first-child{padding:20px var(--gl);border-left:0;border-bottom:1px solid var(--line)}
+ .svc a:nth-child(even){border-left:1px solid var(--line)}.svc a:nth-child(n+3){border-bottom:0}
+ .svc b{font-size:19px}
+}
+section{scroll-margin-top:0}
+.how{padding:clamp(72px,9vw,128px) 0}
+.how-g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:center}
+.how-g>img{border-radius:18px;width:100%;height:auto;aspect-ratio:1;filter:saturate(.45);object-fit:cover;object-position:42% 50%}
+.steps{list-style:none;margin:34px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:52px 1fr;padding:22px 0;border-top:1px solid var(--line)}
+.steps li>span{font:700 22px/1.3 var(--disp);color:var(--deep)}
+.steps b{font:700 22px/1.3 var(--disp);letter-spacing:-.015em}
+.steps p{color:var(--soft);margin-top:4px}
+@media (max-width:820px){.how-g{grid-template-columns:minmax(0,1fr)}.how-g>img{order:2;aspect-ratio:4/3}}
+
+.sell{position:relative;background:#0c0d0f;color:#fff;overflow:hidden}
+.sell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 45%}
+.sell::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(8,9,11,.94) 10%,rgba(8,9,11,.72) 40%,rgba(8,9,11,0) 72%)}
+.sell .wrap{position:relative;z-index:1;display:flex;justify-content:flex-end;align-items:center;min-height:min(600px,70vh)}
+.sell .wrap>div{width:min(430px,100%);padding:70px 0}
+.sell .lead{color:#c9ced5}
+@media (max-width:820px){.sell img{height:62%;object-position:26% 50%}.sell::after{background:linear-gradient(rgba(12,13,15,0) 26%,#0c0d0f 60%)}.sell .wrap{align-items:flex-end;min-height:600px}.sell .wrap>div{padding:0 0 60px}}
+
+.pro{background:var(--bg);padding:clamp(72px,9vw,128px) 0;overflow:hidden}
+.pro-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:26px 40px}
+.tabs{display:inline-grid;grid-template-columns:1fr 1fr;background:#e1e4e8;border-radius:12px;padding:4px}
+.tabs button,.opts button{border:0;background:none;min-height:48px;padding:0 22px;border-radius:9px;font-weight:600;color:#3d444d;transition:background .2s,color .2s}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(16,20,26,.16)}
+.pro .car{width:min(1080px,100%)}
+.pro .car svg{position:absolute;inset:0 0 auto}
+.glass{fill:#050608;opacity:var(--tint,0);transition:opacity .5s}
+.film path{fill:var(--accent);fill-opacity:.4;stroke:var(--accent);stroke-width:5;stroke-linejoin:round;opacity:0;transition:opacity .45s}
+.film path.on{opacity:1}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:center;margin-top:30px;border-top:1px solid var(--line);padding-top:26px}
+.opts{display:flex;gap:8px}
+.opts button{flex:1;border:1.5px solid #b9c0c8;background:#fff;padding:0 10px;border-radius:12px;min-height:54px}
+.opts button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ot{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between}.ot p{flex:1 1 240px}.ctl p{color:var(--soft)}.ctl p b{display:block;color:var(--ink);font:700 21px/1.3 var(--disp)}
+.pro small{display:block;color:var(--soft);font-size:15px;margin-top:22px}
+@media (max-width:820px){.ctl{grid-template-columns:minmax(0,1fr)}.tabs{width:100%}.ctl p{min-height:0}}
+
+.brief{padding:clamp(72px,9vw,128px) 0}
+.br{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,4vw,64px);margin-top:40px;align-items:start}
+[hidden]{display:none!important}
+.flow{border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,40px)}
+.prog{font-size:15px;color:var(--soft);font-weight:500}
+.prog div{height:4px;border-radius:4px;background:#e4e7ea;margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .4s var(--ease)}
+#step{padding:26px 0 6px}
+#step h3{font-size:clamp(24px,2.6vw,32px);line-height:1.15;outline:0;margin-bottom:22px}
+.fine{color:var(--soft);max-width:44ch}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend,label.f{display:block;padding:0;font-weight:600;margin-bottom:9px}
+.fs{display:grid;align-items:end;grid-template-columns:1fr 1fr;gap:24px 14px}
+.fs>*{min-width:0}.fs .w{grid-column:1/-1}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.pick>div,.chips>div{position:relative;display:grid}
+.pick input,.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.chips label{display:grid;place-items:center;min-height:48px;padding:0 18px;border:1.5px solid #b9c0c8;border-radius:12px;font-weight:500;line-height:1.2}
+.pick label{border:1.5px solid #b9c0c8;border-radius:14px;padding:18px 20px;font:700 20px/1.25 var(--disp);letter-spacing:-.01em}
+.pick label span{display:block;font:400 16px/1.4 var(--sans);letter-spacing:0;color:var(--soft);margin-top:5px}
+.pick input:hover+label,.chips input:hover+label{border-color:var(--ink)}
+.pick input:checked+label,.chips input:checked+label{background:var(--ink);border-color:var(--ink);color:#fff}
+.pick input:checked+label span{color:#c9ced5}
+.pick input:focus-visible+label,.chips input:focus-visible+label{outline:3px solid var(--deep);outline-offset:3px}
+.in{width:100%;min-height:54px;border:1.5px solid #8f98a3;border-radius:12px;background:#fff;padding:0 15px;font-size:17px}
+textarea.in{padding:13px 15px;resize:vertical;display:block}
+.in::placeholder{color:#69717b}.in[aria-invalid]{border-color:#b3261e}
+.err{color:#b3261e;font-weight:500;min-height:27px;margin-top:10px}
+.nav{display:flex;gap:12px;justify-content:space-between;margin-top:8px}
+.nav #next{margin-left:auto;min-width:150px}
+.card{background:var(--bg);border-radius:20px;padding:26px;position:sticky;top:calc(var(--hdr) + 90px)}
+.card h3{font-size:21px;line-height:1.3}
+.card>p{color:var(--soft);margin-top:8px}
+dl{margin:14px 0 0}dl div{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.4}
+dt{color:var(--soft)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+@media (max-width:960px){.br{grid-template-columns:minmax(0,1fr)}.card{display:none;position:static}.card.show{display:block}}
+@media (max-width:560px){.flow{border:0;padding:0}.pick{grid-template-columns:minmax(0,1fr);gap:10px}.pick label{padding:14px 18px}.chips label{padding:0 15px}.nav #next{flex:1}.nav .btn{padding:0 20px}}
+
+footer{background:var(--black);color:#b9bfc7;padding:56px 0 110px}
+.ft{display:grid;grid-template-columns:auto 1fr auto;gap:28px 36px;align-items:center}
+.ft img{width:92px;height:92px}
+.ft b{display:block;color:#fff;font:700 26px/1.2 var(--disp);letter-spacing:-.02em}
+.ft a{display:inline-flex;align-items:center;min-height:48px;color:#fff;font-weight:600;text-underline-offset:5px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.slot{border-top:1px solid #2b2f35;margin-top:36px;padding-top:22px;font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px}
+@media (max-width:820px){.ft{grid-template-columns:auto 1fr}.ft a{grid-column:1/-1}footer{padding-bottom:170px}}
+.mob{display:none}
+@media (max-width:760px){.mob{position:fixed;z-index:60;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px var(--gr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gl);background:#fff;border-top:1px solid var(--line);transition:transform .3s,visibility .3s}.asking .l24-fab{visibility:hidden}.mob.off{transform:translateY(100%);visibility:hidden}.mob .btn{min-height:50px;padding:0 8px}.l24-note{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}}
+@media (max-width:350px){.logo{font-size:14.5px;gap:7px}.logo img{width:36px;height:36px}.top .btn{padding:0 10px;font-size:14.5px}.top .wrap{gap:8px}.opts{gap:6px}.opts button{font-size:15px;padding:0 4px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home"><img src="/p/qstm4h-trusted-key-auto/img/logo.webp" alt="" width="50" height="50"><span>Trusted Key Auto</span></a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#sell">Sell your car</a><a href="#protect">Tint and film</a><button class="btn b1" type="button" data-l24-contact="Message Trusted Key Auto">Message us</button></nav>
+</div></header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap h-t">
+    <h1 data-l24-edit="Headline">Right car. Right price.</h1>
+    <div><p class="lead" data-l24-edit="Tagline">Your auto broker in the GTA. Tell us the car you want, any brand. We find it and negotiate the price for you.</p>
+    <div class="cta"><a class="btn b3" href="#brief" data-need="buy">Find my car</a><a class="btn b2" href="#brief" data-need="sell">Sell my car</a></div></div>
+  </div>
+  <div class="car"><img src="/p/qstm4h-trusted-key-auto/img/car.webp" srcset="/p/qstm4h-trusted-key-auto/img/car-s.webp 1000w, /p/qstm4h-trusted-key-auto/img/car.webp 1800w" sizes="(max-width:820px) 112vw, 1180px" width="1800" height="549" alt="Silver two-door car, side view" fetchpriority="high"></div>
+</section>
+
+<nav class="svc" aria-label="Services"><div class="wrap">
+  <a href="#brief" data-need="buy"><b>Buy</b><span>We find the car and negotiate</span></a>
+  <a href="#brief" data-need="sell"><b>Sell</b><span>Tell us what you drive today</span></a>
+  <a href="#protect" data-tab="ppf"><b>Paint protection</b><span>Clear film for your paint</span></a>
+  <a href="#protect" data-tab="tint"><b>Window tint</b><span>Less glare, more privacy</span></a>
+</div></nav>
+
+<section class="how" id="how"><div class="wrap how-g">
+  <div><h2>You pick the car. We do the work.</h2>
+  <ol class="steps">
+    <li><span aria-hidden="true">1</span><div><b>We find</b><p>Share the make, model and budget. Any brand.</p></div></li>
+    <li><span aria-hidden="true">2</span><div><b>We negotiate</b><p>We talk price with the seller, so you don’t have to.</p></div></li>
+    <li><span aria-hidden="true">3</span><div><b>You save</b><p>You skip the back-and-forth and drive the right car at the right price.</p></div></li>
+  </ol></div>
+  <img loading="lazy" src="/p/qstm4h-trusted-key-auto/img/m5.jpg" width="1500" height="917" alt="White sedan driving on a city road">
+</div></section>
+
+<section class="sell" id="sell"><img loading="lazy" src="/p/qstm4h-trusted-key-auto/img/camry.jpg" alt="Dark grey sedan parked at night"><div class="wrap"><div>
+  <h2>Selling your car?</h2><p class="lead">Send us the year, make, model and kilometres. We’ll go over your options with you.</p>
+  <div class="cta"><a class="btn b3" href="#brief" data-need="sell">Sell my car</a></div>
+</div></div></section>
+
+<section class="pro" id="protect"><div class="wrap">
+  <div class="pro-h"><div><h2>Keep it looking new</h2><p class="lead">Try tint and paint protection film on the car below.</p></div>
+  <div class="tabs" role="tablist" aria-label="Choose a service"><button type="button" role="tab" id="t-tint" aria-controls="ctl" aria-selected="true">Window tint</button><button type="button" role="tab" id="t-ppf" aria-controls="ctl" aria-selected="false" tabindex="-1">Paint film</button></div></div>
+  <div class="car" id="pc"><img loading="lazy" src="/p/qstm4h-trusted-key-auto/img/car.webp" srcset="/p/qstm4h-trusted-key-auto/img/car-s.webp 1000w, /p/qstm4h-trusted-key-auto/img/car.webp 1800w" sizes="(max-width:820px) 114vw, 1080px" width="1800" height="549" alt="">
+    <svg viewBox="0 0 2190 668" aria-hidden="true">
+      <g><path class="glass" d="M486 152C560 108 700 62 842 51L884 191 522 187C500 183 488 168 486 152Z"/><path class="glass" d="M864 52C1000 42 1130 54 1215 80 1270 102 1318 130 1346 148L1338 178 1342 215 894 197Z"/></g>
+      <g class="film" id="film">
+        <path data-l="2" fill-rule="evenodd" d="M108 197C200 185 270 170 345 148 520 90 640 38 880 26 1050 14 1190 34 1300 98L1465 184 1545 203 1500 226C1548 264 1566 330 1562 420L1555 537 650 518C642 402 570 334 465 332 360 336 285 420 272 562L48 532 30 400 74 306 80 200ZM456 155C458 178 480 190 510 191L890 197 1470 224 1346 142C1270 90 1170 40 1000 37 800 34 600 80 456 155Z"/>
+        <path data-l="1" d="M1465 184C1600 206 1800 212 1900 241 1990 264 2066 300 2098 325L2000 317C1960 291 1890 252 1760 237 1680 227 1600 216 1545 203Z"/>
+        <path data-l="1" d="M1500 226L1545 203C1600 216 1680 227 1760 237 1890 252 1960 291 2000 317L1940 333C1800 302 1696 390 1670 540L1555 537 1562 420C1566 330 1548 264 1500 226Z"/>
+        <path data-l="0" d="M1940 333L2000 319 2090 380 2122 392 2142 356 2160 440 2160 578 2098 586 2050 580C2050 470 2010 372 1940 333Z"/>
+      </g>
+    </svg></div>
+  <div class="ctl" id="ctl" role="tabpanel" aria-labelledby="t-tint"><div class="opts" id="opts" role="group" aria-label="Options"></div><div class="ot"><p id="ot" aria-live="polite"></p><a class="btn b1" href="#brief" id="use">Get this on my car</a></div></div>
+  <small>For illustration. The film is clear, and shown in colour here so you can see where it goes. Your exact film, shade and coverage are confirmed with you first.</small>
+</div></section>
+
+<section class="brief" id="brief"><div class="wrap">
+  <h2>Tell us what you need</h2><p class="lead">A few quick questions, mostly taps. Skip anything you’re not sure about.</p>
+  <div class="br">
+    <form class="flow" id="bf" novalidate>
+      <div class="prog"><span id="pt" aria-live="polite"></span><div aria-hidden="true"><i id="pb"></i></div></div>
+      <div id="step"></div>
+      <p class="err" id="err" role="alert"></p>
+      <div class="nav"><button class="btn b2" type="button" id="back">Back</button><button class="btn b1" type="submit" id="next">Next</button></div>
+    </form>
+    <aside class="card" id="card" aria-label="Your request"><h3 id="ch">Your request</h3><p id="ce">Your answers show up here as you go.</p><dl id="sum"></dl></aside>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="ft"><img src="/p/qstm4h-trusted-key-auto/img/logo.webp" alt="Trusted Key Auto logo" width="92" height="92"><div><b>We find. We negotiate. You save.</b>Serving the Greater Toronto Area</div><a href="https://www.instagram.com/trustedkeyauto/" target="_blank" rel="noopener">@trustedkeyauto on Instagram</a></div>
+<div class="slot"><span>Your phone number, hours and dealer registration go here.</span><span>Sample photos. We’ll use yours.</span></div></div></footer>
+<div class="mob"><button class="btn b2" type="button" data-l24-contact="Message Trusted Key Auto">Message us</button><a class="btn b3" href="#brief" data-need="buy">Find my car</a></div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
+  /* tint and film */
+  var T={tint:[['Clear',0,'No tint','The glass as it left the factory.'],['Light',.35,'Light tint','Takes the edge off the glare and still easy to see through.'],['Medium',.62,'Medium tint','More privacy without going fully dark.'],['Dark',.88,'Dark tint','The most privacy. Ontario limits how dark front windows can be, so ask us first.']],
+         ppf:[['Bumper',0,'Front bumper','Clear film where stone chips hit first.'],['Full front',1,'Full front','Bumper, hood and front fenders.'],['Full body',2,'Full body','Clear film over all the painted panels.']]},at='tint',pick={tint:2,ppf:1};
+  function tab(k,f){at=k;['tint','ppf'].forEach(function(x){var b=$('t-'+x);b.setAttribute('aria-selected',x===k);b.tabIndex=x===k?0:-1;if(f&&x===k)b.focus()});$('ctl').setAttribute('aria-labelledby','t-'+k);
+    $('opts').innerHTML=T[k].map(function(o,i){return '<button type="button" data-i="'+i+'">'+o[0]+'</button>'}).join('');show()}
+  function show(){var i=pick[at],o=T[at][i];all('#opts button').forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});
+    $('ot').innerHTML='<b>'+o[2]+'</b>'+o[3];$('pc').style.setProperty('--tint',at==='tint'?o[1]:0);
+    all('#film path').forEach(function(p){p.classList.toggle('on',at==='ppf'&&+p.dataset.l<=o[1])})}
+  $('opts').onclick=function(e){var b=e.target.closest('button');if(b){pick[at]=+b.dataset.i;show()}};
+  $('t-tint').onclick=function(){tab('tint')};$('t-ppf').onclick=function(){tab('ppf')};
+  document.querySelector('.tabs').onkeydown=function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();tab(at==='tint'?'ppf':'tint',true)}};
+  tab('tint');
+  /* guided request: questions branch on what the person wants */
+  var A={},need='buy',si=0,done=false,bf=$('bf');
+  var is=function(k,v){return function(){return [].concat(v).indexOf(A[k])>-1}};
+  var CONTACT={h:'How do we reach you?',f:[
+    {k:'name',q:'Your name',t:'text',ac:'name',l:'Name',req:'Please add your name.'},{k:'phone',q:'Phone number',t:'tel',ac:'tel',l:'Phone',req:'Please add a phone number with area code.'},
+    {k:'city',q:'Your city',t:'text',ac:'address-level2',l:'City',ph:'Markham'},{k:'time',q:'Best time',o:['Morning','Afternoon','Evening','Any time']},
+    {k:'via',q:'Best way to reach you',o:['Call','Text','WhatsApp','Instagram'],w:1,l:'Contact by'},{k:'more',q:'Anything else?',t:'area',w:1,l:'Notes'}]};
+  var CAR=function(h){return {h:h,f:[{k:'car',q:'Year, make and model',t:'text',ph:'2020 Honda Civic Sport',req:'Please tell us which car it is.',w:1,l:'Car'}]}};
+  var F={
+   buy:{tag:'Wants to buy',s:[
+    {h:'What are you looking for?',f:[
+      {k:'want',q:'Make and model',t:'text',ph:'Toyota RAV4, or “not sure yet”',w:1,l:'Looking for',req:'Tell us a make or model, or just type “not sure yet”.'},
+      {k:'type',q:'Type',o:['Sedan','SUV','Truck','Coupe','Van','Any'],w:1},{k:'cond',q:'New or used?',o:['New','Used','Either'],w:1,l:'New or used'},
+      {k:'yr',q:'Oldest year you’d take',t:'num',ph:'2019',l:'Oldest year',c:is('cond',['Used','Either'])},{k:'mkm',q:'Most kilometres',t:'num',ph:'80,000',l:'Max km',c:is('cond',['Used','Either'])},
+      {k:'must',q:'Must-haves',t:'text',ph:'AWD, third row, black interior…',w:1}]},
+    {h:'What’s your budget?',f:[
+      {k:'bud',q:'Total budget',o:['Under $15k','$15k to $25k','$25k to $40k','$40k to $60k','$60k to $100k','Over $100k'],w:1,l:'Budget'},
+      {k:'pay',q:'How will you pay?',o:['Cash','Finance','Lease','Not sure'],w:1,l:'Paying by'},
+      {k:'mon',q:'Comfortable monthly payment',t:'num',ph:'$500',l:'Monthly',c:is('pay',['Finance','Lease'])},{k:'down',q:'Down payment',t:'num',ph:'$3,000',c:is('pay',['Finance','Lease'])},
+      {k:'appr',q:'Already approved for financing?',o:['Yes','Not yet'],w:1,l:'Pre-approved',c:is('pay','Finance')}]},
+    {h:'Where are you in the process?',f:[
+      {k:'stage',q:'Right now I’m',o:['Just starting','Comparing cars','Negotiating on one','Ready to buy'],w:1,l:'Stage'},
+      {k:'link',q:'Link or dealer name',t:'text',ph:'Paste the listing',l:'Listing',c:is('stage',['Negotiating on one','Ready to buy'])},{k:'ask',q:'Price they quoted',t:'num',ph:'$31,500',l:'Quoted price',c:is('stage',['Negotiating on one','Ready to buy'])},
+      {k:'when',q:'When do you need it?',o:['This week','This month','1 to 3 months','No rush'],w:1,l:'Timing'},
+      {k:'trade',q:'Car to sell or trade in?',o:['Yes','No'],w:1,l:'Trade-in'},
+      {k:'tcar',q:'Which car?',t:'text',ph:'2016 Mazda CX-5',l:'Trade-in car',c:is('trade','Yes')},{k:'tkm',q:'Kilometres',t:'num',ph:'120,000',l:'Trade-in km',c:is('trade','Yes')}]},CONTACT]},
+   sell:{tag:'Wants to sell',s:[
+    {h:'Which car are you selling?',f:[{k:'car',q:'Year, make and model',t:'text',ph:'2019 Honda Accord Touring',w:1,l:'Selling',req:'Please tell us which car it is.'},
+      {k:'km',q:'Kilometres',t:'num',ph:'85,000'},{k:'col',q:'Colour',t:'text',ph:'White'},{k:'vin',q:'VIN, if you have it handy',t:'text',ph:'17 characters',w:1,l:'VIN'}]},
+    {h:'What shape is it in?',f:[{k:'shape',q:'Condition',o:['Like new','Good','Fair','Needs work'],w:1},{k:'acc',q:'Any accidents?',o:['None','Minor','Major','Not sure'],w:1,l:'Accidents'},
+      {k:'own',q:'Is it paid off?',o:['Paid off','On a loan','On a lease'],w:1,l:'Ownership'},{k:'owe',q:'Roughly what’s left to pay?',t:'num',ph:'$9,000',l:'Still owing',w:1,c:is('own',['On a loan','On a lease'])},
+      {k:'keys',q:'Keys',o:['One','Two or more'],l:'Keys'},{k:'rec',q:'Service records',o:['Yes','Some','No']}]},
+    {h:'Price and timing',f:[{k:'hope',q:'Price you have in mind',t:'num',ph:'$22,000',l:'Hoping for'},{k:'offer',q:'Best offer so far',t:'num',ph:'None yet',l:'Best offer'},
+      {k:'stage',q:'Right now I’m',o:['Checking its value','Listed already','Ready to sell'],w:1,l:'Stage'},{k:'when',q:'When do you want it sold?',o:['This week','This month','1 to 3 months','No rush'],w:1,l:'Timing'},
+      {k:'next',q:'Need another car after?',o:['Yes','No'],w:1,l:'Buying next'},{k:'ncar',q:'What would you like next?',t:'text',ph:'Something bigger, around $35k',l:'Next car',w:1,c:is('next','Yes')}]},CONTACT]},
+   ppf:{tag:'Paint protection',s:[CAR('Which car is it for?'),
+    {h:'What would you like covered?',f:[{k:'cov',q:'Coverage',o:['Bumper','Full front','Full body','Not sure'],w:1},{k:'age',q:'How new is the paint?',o:['Brand new','Under 3 years','Older'],w:1,l:'Paint age'},{k:'chips',q:'Any chips or scratches now?',o:['No','A few','Yes'],w:1,l:'Chips now'},{k:'tintToo',q:'Tint the windows too?',o:['Yes','No'],w:1,l:'Tint too'},{k:'when',q:'When?',o:['This week','This month','No rush'],w:1,l:'Timing'}]},CONTACT]},
+   tint:{tag:'Window tint',s:[CAR('Which car is it for?'),
+    {h:'What would you like tinted?',f:[{k:'win',q:'Windows',o:['Rear only','Front and rear','Not sure'],w:1},{k:'shade',q:'Shade',o:['Light','Medium','Dark','Not sure'],w:1},{k:'old',q:'Old tint to remove?',o:['Yes','No'],w:1,l:'Old tint'},{k:'ppfToo',q:'Protect the paint too?',o:['Yes','No'],w:1,l:'Film too'},{k:'when',q:'When?',o:['This week','This month','No rush'],w:1,l:'Timing'}]},CONTACT]}};
+  var NEED=[['buy','Buy a car','Find it and negotiate the price'],['sell','Sell my car','Go over what it’s worth and your options'],['ppf','Protect my paint','Clear paint protection film'],['tint','Tint my windows','Light, medium or dark']];
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function radios(name,opts,cur,cb,cls){var b=el('div',cls);opts.forEach(function(o,i){var v=[].concat(o),id='r-'+name+i,d=el('div'),n=el('input'),l=el('label',null,v[1]||v[0]);n.type='radio';n.name=name;n.id=id;n.value=v[0];n.checked=cur===v[0];l.htmlFor=id;if(v[2])l.appendChild(el('span',null,v[2]));n.onchange=function(){cb(v[0])};d.appendChild(n);d.appendChild(l);b.appendChild(d)});return b}
+  function live(){return F[need].s.reduce(function(a,s){return a.concat(s.f)},[]).filter(function(f){return !f.c||f.c()})}
+  function sum(){var d=$('sum'),n=0;d.textContent='';if(si>0||done)(done?CONTACT.f.concat(live().slice(0,-CONTACT.f.length)):live()).forEach(function(f){var v=(A[f.k]||'').trim();if(!v)return;n++;var r=el('div');r.appendChild(el('dt',null,f.l||f.q));r.appendChild(el('dd',null,v));d.appendChild(r)});
+    $('ch').textContent=done?'New lead: '+F[need].tag.toLowerCase():si>0?F[need].tag:'Your request';$('ce').hidden=n>0}
+  function vis(){all('#step [data-k]').forEach(function(w){var f=w._f;w.hidden=!!(f.c&&!f.c())})}
+  function draw(focus){var box=$('step'),st=F[need].s,total=st.length+1;box.textContent='';$('err').textContent='';
+    var h=el('h3',null,done?'Thanks'+(A.name?', '+A.name.trim().split(' ')[0]:'')+'. That’s everything we need.':si?st[si-1].h:'What can we help with?');h.tabIndex=-1;box.appendChild(h);
+    bf.classList.toggle('fin',done);$('card').classList.toggle('show',done);
+    $('pt').textContent=done?'Done':'Step '+(si+1)+' of '+total;$('pb').style.width=(done?100:(si+1)/total*100)+'%';
+    if(done){box.appendChild(el('p','fine','Preview only, so nothing was sent. On the live site this full request goes straight to Trusted Key Auto, ready for one call back.'))}
+    else if(!si){h.id='nh';var g=radios('need',NEED,need,function(v){setNeed(v);sum()},'pick');g.setAttribute('role','radiogroup');g.setAttribute('aria-labelledby','nh');box.appendChild(g)}
+    else{var g2=el('div','fs');st[si-1].f.forEach(function(f){var w=el(f.o?'fieldset':'div',f.w?'w':'');w._f=f;w.setAttribute('data-k',f.k);
+        if(f.o){w.appendChild(el('legend',null,f.q));w.appendChild(radios(f.k,f.o,A[f.k],function(v){A[f.k]=v;vis();sum()},'chips'))}
+        else{var l=el('label','f',f.q),i=el(f.t==='area'?'textarea':'input','in');i.id='f-'+f.k;l.htmlFor=i.id;if(f.t==='area')i.rows=3;else i.type=f.t==='tel'?'tel':'text';if(f.t==='num')i.inputMode='numeric';i.autocomplete=f.ac||'off';if(f.ph)i.placeholder=f.ph;if(f.req){i.required=true;i.setAttribute('aria-describedby','err')}i.value=A[f.k]||'';i.oninput=function(){A[f.k]=i.value;i.removeAttribute('aria-invalid');sum()};w.appendChild(l);w.appendChild(i)}
+        g2.appendChild(w)});box.appendChild(g2);vis()}
+    $('back').hidden=!si&&!done;$('back').textContent=done?'Start over':'Back';$('next').hidden=done;$('next').textContent=si===total-1?'Send my request':'Next';sum();
+    if(focus){h.focus({preventScroll:true});var t=bf.getBoundingClientRect().top;if(t<130||t>innerHeight*.5)scrollTo({top:scrollY+t-140,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
+  bf.onsubmit=function(e){e.preventDefault();var st=F[need].s;
+    if(si){var bad=st[si-1].f.filter(function(f){var v=(A[f.k]||'').trim();return f.req&&(!v||(f.t==='tel'&&v.replace(/\D/g,'').length<10))})[0];if(bad){$('err').textContent=bad.req;var i=$('f-'+bad.k);i.setAttribute('aria-invalid','true');i.focus();return}}
+    if(si===st.length){done=true}else si++;draw(true)};
+  $('back').onclick=function(){if(done){done=false;si=0;A={}}else si--;draw(true)};
+  function setNeed(k){if(k===need)return;need=k;var o=A;A={};['name','phone','city','time','via','more'].forEach(function(x){if(o[x])A[x]=o[x]})}
+  function start(k){setNeed(k);si=1;done=false;draw(false)}
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-need]');if(a)start(a.dataset.need);var t=e.target.closest('[data-tab]');if(t)tab(t.dataset.tab)});
+  $('use').onclick=function(){var n=T[at][pick[at]][0];setNeed(at);if(at==='ppf')A.cov=n;else A.shade=n==='Clear'?'Not sure':n;start(at)};
+  draw(false);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){document.querySelector('.mob').classList.toggle('off',e[0].isIntersecting);document.body.classList.toggle('asking',e[0].isIntersecting)},{rootMargin:'-35% 0px -35% 0px'}).observe($('brief'));
+})();
+</script>
+<script>window.L24CFG={name:"Trusted Key Auto",instagram:"https://www.instagram.com/trustedkeyauto/",
+ added:"your logo, your services and your promise",
+ noteOpen:"We like “Right car. Right price.”",noteRest:"so we built Trusted Key Auto a clean website around it. It asks buyers and sellers the questions you repeat every day, so you call back with every detail in hand.",
+ checklist:["Designed around your logo and tagline","Buying, selling, film and tint in one place","Asks budget, stage, timing and trade-in for you","Works on every phone"],
+ swatches:[{name:"Original",dot:"#d3a53c",vars:{"--accent":"#d3a53c","--on":"#16120a","--deep":"#785710"}},{name:"Royal blue",dot:"#2257c4",vars:{"--accent":"#2257c4","--on":"#ffffff","--deep":"#1c4aa8"}},{name:"British green",dot:"#1d6b4a",vars:{"--accent":"#1d6b4a","--on":"#ffffff","--deep":"#175a3e"}},{name:"Signal red",dot:"#c22a2a",vars:{"--accent":"#c22a2a","--on":"#ffffff","--deep":"#a32020"}}]};</script>
+<!-- ===== Launch24 preview layer (shared, do not edit). Needs window.L24CFG defined BEFORE this block. ===== -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Onest:wght@400;500;600&display=swap">
+<style>
+:root{--l24-h:44px}
+.l24,.l24 *{box-sizing:border-box}
+.l24{font-family:"Onest","Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.5;color:#eef0f5;-webkit-font-smoothing:antialiased}
+.l24 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.l24 :focus-visible{outline:3px solid #ffd60a;outline-offset:2px}
+.l24-bar{position:sticky;top:0;z-index:1000;height:var(--l24-h);background:#08090c;color:#eef0f5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px));font-family:"Onest","Segoe UI",Arial,sans-serif;font-size:13px;border-bottom:1px solid #1d2029}
+.l24-bar .l24-id{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l24-logo{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#ffd60a;color:#000;font:800 10px "Bricolage Grotesque",sans-serif}
+.l24-bar b{font-weight:600}
+.l24-bar .l24-sub{color:#8f97a8}
+@media (max-width:620px){.l24-bar .l24-sub{display:none}}
+.l24-keep{flex:none;height:32px;padding:0 14px;border-radius:999px;border:0;background:#ffd60a;color:#000;font-weight:700!important}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:1001;background:#08090c}
+.l24-bar{top:env(safe-area-inset-top,0px)}
+.l24-note{position:fixed;z-index:1002;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 32px));background:#08090c;border:1px solid #232733;border-radius:20px;padding:18px 18px 14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform:translateY(16px);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.2,1),opacity .7s}
+.l24-note.in{transform:none;opacity:1}
+.l24-note[hidden]{display:none}
+.l24-note .l24-k{font:600 11px/1 "Onest",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffd60a}
+.l24-note p{margin:10px 0 0;font-size:14.5px}
+.l24-note p b{color:#fff}
+.l24-note .l24-s{color:#9aa1b1;font-size:13.5px}
+.l24-acts{display:flex;gap:8px;margin-top:14px}
+.l24-acts button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2c313d;background:transparent;color:#eef0f5;font-weight:600}
+.l24-acts .l24-y{background:#ffd60a;border-color:#ffd60a;color:#000}
+@media (max-width:560px){.l24-note .l24-s{display:none}}
+.l24-fab{position:fixed;z-index:999;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 18px;border-radius:999px;border:1px solid #232733;background:#08090c;color:#fff;font-weight:600;box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
+.l24-fab i{width:16px;height:16px;border-radius:50%;background:conic-gradient(#ffd60a 0 50%,var(--accent,#ffd60a) 0)}
+@media (max-width:760px){.l24-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+.l24-scrim{position:fixed;inset:0;z-index:1003;background:rgba(5,6,8,.55);opacity:0;pointer-events:none;transition:opacity .35s}
+.l24-scrim.open{opacity:1;pointer-events:auto}
+.l24-drawer{position:fixed;z-index:1004;top:0;right:0;bottom:0;width:min(410px,100vw);background:#101218;color:#eef0f5;border-left:1px solid #232733;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.9,.2,1);overflow-y:auto;padding:calc(22px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) 22px}
+.l24-drawer.open{transform:none}
+.l24-x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid #2c313d;background:#161922;display:grid;place-items:center;padding:0}
+.l24-x svg{width:18px;height:18px;stroke:#eef0f5}
+.l24-h{font:700 30px/1.05 "Bricolage Grotesque",sans-serif;margin:8px 48px 0 0;letter-spacing:-.01em}
+.l24-p{color:#a3aab9;margin:10px 0 0}
+.l24-p b{color:#fff}
+.l24-lbl{display:block;font:600 11px/1 "Onest",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8f97a8;margin-top:22px}
+.l24-sw{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.l24-sw button{width:46px;height:46px;border-radius:50%;border:3px solid #101218;box-shadow:0 0 0 1.5px #2c313d;padding:0;transition:transform .2s}
+.l24-sw button[aria-pressed=true]{box-shadow:0 0 0 2.5px #ffd60a;transform:scale(1.06)}
+.l24-in{width:100%;min-height:48px;margin-top:8px;border-radius:12px;border:1.5px solid #2c313d;background:#08090c;color:#eef0f5;padding:0 12px;font:inherit;font-size:16px}
+.l24-in:focus{outline:none;border-color:#ffd60a}
+.l24-box{margin-top:24px;padding:20px;border-radius:18px;background:#08090c;border:1px solid #232733}
+.l24-box .l24-t{font:700 24px/1.1 "Bricolage Grotesque",sans-serif;color:#fff}
+.l24-done{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.l24-done li{display:flex;gap:10px;align-items:flex-start}
+.l24-done li::before{content:"";flex:none;margin-top:2px;width:18px;height:18px;border-radius:50%;background:#25d366 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='m6 12 4 4 8-8'/></svg>") center/11px no-repeat}
+.l24-price{font:700 40px/1 "Bricolage Grotesque",sans-serif;color:#fff;margin-top:14px}
+.l24-price span{font:400 15px "Onest",sans-serif;color:#9aa1b1}
+.l24-pay{display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none;width:100%;min-height:56px;margin-top:14px;padding:12px 16px;border-radius:999px;border:0;background:#ffd60a;color:#000;font-weight:700!important;font-size:clamp(15px,4.6vw,17px)!important;line-height:1.2!important;letter-spacing:0!important;text-align:center;white-space:nowrap;animation:l24nudge 2.8s 1.4s ease-in-out infinite}.l24-pay i{font-style:normal;margin-left:8px}
+@keyframes l24nudge{0%,86%,100%{transform:none}90%{transform:scale(1.03)}95%{transform:scale(.99)}}
+.l24-g{color:#9aa1b1;font-size:13.5px;margin:10px 0 0}
+.l24-wa{display:inline-flex;align-items:center;min-height:44px;color:#eef0f5;text-underline-offset:3px;font-size:14px}
+.l24-sheet{position:fixed;z-index:1004;left:50%;bottom:0;width:min(520px,100vw);max-height:88vh;overflow-y:auto;transform:translate(-50%,105%);transition:transform .5s cubic-bezier(.2,.9,.2,1);background:#101218;color:#eef0f5;border:1px solid #232733;border-radius:24px 24px 0 0;padding:14px max(20px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+.l24-sheet.open{transform:translate(-50%,0)}
+.l24-grab{width:44px;height:5px;border-radius:3px;background:#2c313d;margin:0 auto 16px}
+.l24-sheet .l24-x{top:14px}
+.l24-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:#161922;margin-top:10px}
+.l24-row>div:first-child{min-width:0}
+.l24-row b{display:block}
+.l24-row span{color:#9aa1b1;font-size:13.5px}
+.l24-row .l24-num{color:#fff;font-size:16px;font-variant-numeric:tabular-nums;user-select:all}
+.l24-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border-radius:999px;border:0;background:#ffd60a;color:#000!important;font-weight:700;text-decoration:none}
+.l24-btn.l24-gh{background:transparent;color:#eef0f5!important;box-shadow:inset 0 0 0 1.5px #2c313d}
+.l24-toast{position:fixed;z-index:1005;left:50%;top:calc(var(--l24-h) + 14px + env(safe-area-inset-top,0px));transform:translate(-50%,-14px);opacity:0;width:max-content;max-width:calc(100vw - 32px);text-align:center;background:#08090c;color:#fff;border:1px solid #232733;padding:11px 16px;border-radius:16px;font-size:14px;transition:opacity .3s,transform .3s;pointer-events:none}
+.l24-toast.show{opacity:1;transform:translate(-50%,0)}
+.l24-drawer,.l24-sheet{visibility:hidden}
+.l24-drawer.open,.l24-sheet.open{visibility:visible}
+@media (prefers-reduced-motion:reduce){.l24 *,.l24-pay{animation:none!important;transition:none!important}}
+</style>
+<div class="l24" id="l24"></div>
+<script>
+(function(){
+  var C=window.L24CFG||{}, root=document.getElementById('l24'), doc=document.documentElement;
+  var PAY='https://buy.stripe.com/5kQaEWfXA6hcaibfLUe7m0n?client_reference_id='+encodeURIComponent((C.name||'preview').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,''));
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var X='<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  // bar goes first in <body>
+  var bar=document.createElement('div');bar.className='l24 l24-bar';
+  bar.innerHTML='<span class="l24-id"><span class="l24-logo">24</span><span><b>Preview made for '+esc(C.name)+'</b><span class="l24-sub"> by Launch24. Not live yet.</span></span></span><button class="l24-keep" type="button" data-l24-open>Make it yours</button>';
+  document.body.insertBefore(bar,document.body.firstChild);
+  var edits=[].slice.call(document.querySelectorAll('[data-l24-edit]'));
+  var sw=(C.swatches||[]);
+  root.innerHTML=
+   '<aside class="l24-note" id="l24-note" aria-label="Note from Launch24"><div class="l24-k">A note from Launch24</div><p>Hi! <b>'+esc(C.noteOpen)+'</b>, '+esc(C.noteRest)+'</p><p class="l24-s">It\'s built and ready. You\'re one click away from making it yours.</p><div class="l24-acts"><button class="l24-y" type="button" data-l24-open>Make it yours</button><button type="button" id="l24-look">Take a look</button></div></aside>'+
+   '<button class="l24-fab" type="button" data-l24-open><i aria-hidden="true"></i>Make it yours</button>'+
+   '<div class="l24-scrim" id="l24-scrim"></div>'+
+   '<aside class="l24-drawer" id="l24-drawer" aria-label="Make it yours" aria-hidden="true"><button class="l24-x" type="button" id="l24-dx" aria-label="Close">'+X+'</button>'+
+     '<span class="l24-lbl" style="margin-top:0;color:#ffd60a">Make it yours</span><h2 class="l24-h">Your website is ready.</h2>'+
+     '<p class="l24-p">We designed it, wrote it and added '+esc(C.added||'your hours, address and Google reviews')+'. Try a colour or change the words if you like. Then you\'re <b>one click away</b> from making it yours.</p>'+
+     (sw.length?'<span class="l24-lbl">Colour</span><div class="l24-sw" id="l24-sw">'+sw.map(function(s,i){return '<button type="button" aria-pressed="'+(i===0)+'" aria-label="'+esc(s.name)+'" data-i="'+i+'" style="background:'+esc(s.dot)+'"></button>'}).join('')+'</div>':'')+
+     edits.map(function(el,i){var id='l24e'+i;return '<label class="l24-lbl" for="'+id+'">'+esc(el.getAttribute('data-l24-edit'))+'</label><input class="l24-in" id="'+id+'" data-i="'+i+'" value="'+esc(el.textContent.trim())+'">'}).join('')+
+     '<div class="l24-box"><div class="l24-t">You\'re one click away.</div><p class="l24-g" style="margin-top:6px">Already done for you:</p><ul class="l24-done">'+(C.checklist||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+     '<p class="l24-p" style="color:#eef0f5"><b>All that\'s left:</b> tap Pay. We add your real photos and details, and put it live on your own domain within 24 hours.</p>'+
+     '<div class="l24-price">$699 <span>+ HST, one-time</span></div><a class="l24-pay" id="l24-pay" target="_blank" rel="noopener" href="'+esc(PAY)+'">Pay $349.50 deposit <i aria-hidden="true">→</i></a><p class="l24-g" style="margin-top:8px">Half now to start, half before your site goes live. Plus 13% HST. Secure checkout by Stripe.</p>'+
+     '<p class="l24-g">Money-back guarantee: if we miss the 24 hours, your deposit is refunded in full.</p><a class="l24-wa" id="l24-wa" target="_blank" rel="noopener" href="#">Questions first? WhatsApp us</a></div></aside>'+
+   '<div class="l24-sheet" id="l24-sheet" role="dialog" aria-modal="true" aria-labelledby="l24-st" aria-hidden="true"><div class="l24-grab"></div><button class="l24-x" type="button" id="l24-sx" aria-label="Close">'+X+'</button><span class="l24-lbl" style="margin-top:0;color:#ffd60a" id="l24-se">Contact</span><h2 class="l24-h" id="l24-st" style="font-size:26px">How would you like to reach us?</h2>'+
+     (C.phone?'<div class="l24-row"><div><b>Call</b><span class="l24-num" id="l24-num">'+esc(C.phone)+'</span></div><div style="display:flex;gap:8px"><a class="l24-btn" href="tel:'+esc(C.tel)+'">Call</a><button class="l24-btn l24-gh" type="button" id="l24-copy">Copy</button></div></div>':'')+
+     (C.book?'<div class="l24-row"><div><b>Book online</b><span>Your existing '+esc(C.bookName||'booking')+' page</span></div><a class="l24-btn" href="'+esc(C.book)+'" target="_blank" rel="noopener">Open</a></div>':'')+
+     (C.instagram?'<div class="l24-row"><div><b>Instagram</b><span>Send a DM</span></div><a class="l24-btn l24-gh" href="'+esc(C.instagram)+'" target="_blank" rel="noopener">Open</a></div>':'')+
+     (C.address?'<div class="l24-row"><div><b>Visit</b><span>'+esc(C.address)+'</span></div><a class="l24-btn l24-gh" href="'+esc(C.maps)+'" target="_blank" rel="noopener">Directions</a></div>':'')+
+     '<p class="l24-g">On the live site these buttons call, book or open directions straight away.</p></div>'+
+   '<div class="l24-toast" id="l24-toast" role="status"></div>';
+  var $=function(id){return document.getElementById(id)};
+  var tt;function toast(m){var t=$('l24-toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},3400)}
+  var note=$('l24-note');setTimeout(function(){note.classList.add('in')},700);
+  $('l24-look').onclick=function(){note.hidden=true};
+  var dr=$('l24-drawer'),sh=$('l24-sheet'),sc=$('l24-scrim');
+  function openD(){closeS();dr.classList.add('open');sc.classList.add('open');dr.setAttribute('aria-hidden','false');note.hidden=true;setTimeout(function(){$('l24-dx').focus()},200)}
+  function closeD(){dr.classList.remove('open');dr.setAttribute('aria-hidden','true');if(!sh.classList.contains('open'))sc.classList.remove('open')}
+  function openS(t){closeD();$('l24-st').textContent=t?t:'How would you like to reach us?';sh.classList.add('open');sc.classList.add('open');sh.setAttribute('aria-hidden','false');setTimeout(function(){$('l24-sx').focus()},200)}
+  function closeS(){sh.classList.remove('open');sh.setAttribute('aria-hidden','true');if(!dr.classList.contains('open'))sc.classList.remove('open')}
+  document.addEventListener('click',function(e){var o=e.target.closest('[data-l24-open]');if(o){e.preventDefault();openD();return}var c=e.target.closest('[data-l24-contact]');if(c){e.preventDefault();openS(c.getAttribute('data-l24-contact'))}});
+  $('l24-dx').onclick=closeD;$('l24-sx').onclick=closeS;sc.onclick=function(){closeD();closeS()};
+  addEventListener('keydown',function(e){if(e.key==='Escape'){closeD();closeS()}});
+  var cp=$('l24-copy');if(cp)cp.onclick=function(){var n=$('l24-num').textContent;try{navigator.clipboard.writeText(n).then(function(){toast('Number copied')},sel)}catch(_){sel()}function sel(){var r=document.createRange();r.selectNodeContents($('l24-num'));var s=getSelection();s.removeAllRanges();s.addRange(r);toast('Number selected')}};
+  var choice=sw[0]?sw[0].name:'Original';
+  [].forEach.call(document.querySelectorAll('#l24-sw button'),function(b){b.onclick=function(){var s=sw[+b.dataset.i];[].forEach.call(document.querySelectorAll('#l24-sw button'),function(x){x.setAttribute('aria-pressed',x===b)});Object.keys(s.vars||{}).forEach(function(k){doc.style.setProperty(k,s.vars[k])});choice=s.name;wa();if(matchMedia('(max-width: 767px)').matches){setTimeout(function(){closeD();toast(s.name+' it is. Tap Make it yours to try another.')},180)}else{toast(s.name+' it is')}}});
+  [].forEach.call(document.querySelectorAll('.l24-in'),function(inp){inp.oninput=function(){edits[+inp.dataset.i].textContent=inp.value;wa()}});
+  function wa(){var m='Hi Launch24! I saw the website preview for '+C.name+" and I'd like to make it mine.\nColour: "+choice+edits.map(function(el){return '\n'+el.getAttribute('data-l24-edit')+': '+el.textContent.trim()}).join('');$('l24-wa').href='https://wa.me/14373652475?text='+encodeURIComponent(m)}
+  wa();
+  window.L24={toast:toast,contact:openS,open:openD};
+})();
+</script>
+<!-- ===== end Launch24 layer ===== -->
+
+<script>
+/* Launch24: count preview opens and clicks (first-party, /api/event). */
+(function(){
+  var vid='';try{vid=localStorage.getItem('l24_vid')||'';if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('l24_vid',vid)}}catch(_){}
+  var q=new URLSearchParams(location.search);
+  function send(name){try{var b=JSON.stringify({name:name,visitor_id:vid,path:location.pathname,utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||''});
+    if(navigator.sendBeacon)navigator.sendBeacon('/api/event',new Blob([b],{type:'application/json'}));else fetch('/api/event',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true})}catch(_){}}
+  send('preview_view');
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#l24-pay,#l24-wa');if(a)send(a.id==='l24-pay'?'preview_claim_click':'preview_changes_click')},true);
+})();
+</script>
+
+</body>
+</html>
