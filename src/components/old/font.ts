@@ -1,8 +1,12 @@
-import { Hanken_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 
-/** The old design's font. Imported only by OldHome so the default site doesn't load it. */
-export const hankenGrotesk = Hanken_Grotesk({
+/**
+ * The old design's font (Hanken Grotesk, SIL OFL 1.1, Latin subset). Imported only by OldHome so the
+ * default site doesn't load it. Bundled, because downloading it from Google kept failing Vercel builds.
+ */
+export const hankenGrotesk = localFont({
+  src: "./HankenGrotesk-latin.woff2",
   variable: "--font-hanken",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
+  display: "swap",
 });
