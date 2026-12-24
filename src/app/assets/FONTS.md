@@ -1,7 +1,8 @@
 # Bundled fonts
 
 Used only by the generated share images and Apple icon (`src/lib/og.tsx`, `src/app/apple-icon.tsx`).
-The site itself loads its fonts through `next/font/google`.
+The site itself uses the variable WOFF2 files in `src/app/fonts/` (same three fonts, same licence, Latin subset),
+loaded with `next/font/local` in `src/app/layout.tsx`.
 
 | File | Font | Licence |
 |---|---|---|

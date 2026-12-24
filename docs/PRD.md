@@ -37,7 +37,7 @@ Contact: phone 437-365-2475 (`tel:`, `sms:`, WhatsApp `wa.me/14373652475`), emai
 - Next.js 16.2.10 (App Router), React 19, Tailwind CSS 4, TypeScript. **Next 16 has breaking changes: read `node_modules/next/dist/docs/` before writing Next code** (see `AGENTS.md`).
 - Hosting: Vercel project `launch24-ca`; production deploys from `main`. Preview deploys do **not** have the storage env vars.
 - Email: Resend. Storage: Cloudflare D1 database `launch24` (HTTP API). Analytics: Google Ads tag, GA4 (not active yet), Vercel Web Analytics.
-- Fonts via `next/font/google`: Bricolage Grotesque + Onest + JetBrains Mono (default design; root layout). Share images and the Apple icon use bundled WOFF copies of the same fonts (`src/app/assets/`, see `FONTS.md`); Anton is no longer used anywhere. Hanken Grotesk belongs to the parked old design, is bundled in the repo (`src/components/old/HankenGrotesk-latin.woff2`, since 2026-12-24) and loads only when that design is shown (`src/components/old/font.ts`).
+- Fonts are bundled in the repo and loaded with `next/font/local`, so builds never download from Google: Bricolage Grotesque + Onest + JetBrains Mono (`src/app/fonts/`, default design; root layout). Share images and the Apple icon use bundled WOFF copies of the same fonts (`src/app/assets/`, see `FONTS.md`); Anton is no longer used anywhere. Hanken Grotesk belongs to the parked old design, is bundled in the repo (`src/components/old/HankenGrotesk-latin.woff2`, since 2026-12-24) and loads only when that design is shown (`src/components/old/font.ts`).
 
 - **Client sites (paid) go on Cloudflare** (since 2026-12-24): one Cloudflare Pages project per client, named `l24-<business>`, in the owner's Cloudflare account. Free up to 100 Pages projects per account; past that use Workers static assets (US$5/month, 500 sites). New domains: Cloudflare Registrar, in the client's business name. Existing domains stay at the client's registrar; the bare domain needs its nameservers pointed at Cloudflare, so **copy all DNS records, especially email (MX, SPF, DKIM, DMARC), before switching**. launch24.ca and the `/p/` previews stay on Vercel.
 
@@ -123,6 +123,8 @@ Title "Launch24: Website live in 24 hours, money-back guarantee." Meta and OG de
 ## 5. Decisions
 Newest first. Superseded entries are kept.
 
+- **2026-12-24 — Bundle all site fonts instead of downloading them from Google at build time.** The download failed a third Vercel build. Same font files as before, so the look is unchanged; Latin characters only.
+
 - **2026-12-24 — First year of domain, hosting and care is included in the $699; care plan is $299/year or $30/month + HST after that.** Owner's offer. Update size and monthly limit added so the hours stay predictable. SUPERSEDES the earlier "no care plans / optional add-on" rule (2026-10-23) and the "one revision round, no ongoing maintenance, domain and hosting on your own accounts" copy.
 - **2026-12-24 — Host client sites on Cloudflare, not Vercel.** Cheapest (free for simple sites), and domain, DNS and hosting sit in one place. launch24.ca itself stays on Vercel.
 
@@ -204,8 +206,6 @@ Newest first. Superseded entries are kept.
 - **10 previews live until 2026-12-29** (`src/previews/index.ts`; first window ran out 2026-11-09 with none sent, reopened 2026-12-15 after re-checking all 10 still have no website). The previews still show October review counts. Check the Stripe Payment Link is in CAD and collects name, phone and business name.
 - **Lead search needs a Google Places API key:** create one in Google Cloud (Places API (New) enabled, restricted to that API), add it to the Claude cloud environment as `GOOGLE_PLACES_API_KEY`.
 - **Send outreach email as hi@launch24.ca:** the connected Gmail is the owner's personal account. Add hi@launch24.ca under Gmail → Settings → Accounts → "Send mail as" (needs that mailbox's SMTP details) or connect a Google Workspace account for launch24.ca.
-- **Local builds in Claude cloud sessions** need `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt npm run build` so `next/font` can download the Google fonts; Vercel builds normally.
-- **Site fonts still download from Google at build time** (Bricolage, Onest, JetBrains Mono). If a Vercel build fails on `next/font/google`, redeploy; if it keeps happening, bundle them like Hanken Grotesk.
 - **Google Business Profile (owner to do in the GBP app):** replace the old yellow logo, cover and post images with the Night Shift ones, rename to plain "Launch24" (tagline in the name risks suspension), replace "Canada"/"Ontario" service areas with real cities, upload logo/cover, add services/product/posts with the `gbp_*` links. Steps: `brand/google-business-profile/README.md`.
 - **GA4 not active:** set `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel and redeploy; then mark `cta_call_click`, `cta_text_click`, `cta_whatsapp_click`, `form_submit` as key events in GA4 (Admin → Events). Optionally register `design_version` and `utm_content` as custom dimensions.
 - **Live write path not yet verified:** D1 has no real data yet. Visit `/?utm_source=lawn_sign&utm_content=v2b` on a phone, tap Call/Text, then check D1 `events`; and submit the form once (emails hi@launch24.ca, creates a lead row to delete).
@@ -215,6 +215,7 @@ Newest first. Superseded entries are kept.
 - Confirm Resend sending domain `launch24.ca` is verified so lead emails deliver.
 
 ## 8. Change log
+- 2026-12-24 — Site fonts (Bricolage Grotesque, Onest, JetBrains Mono) bundled in `src/app/fonts/`; no more build-time download.
 - 2026-12-24 — New offer on the pricing card, FAQ (new "What happens after the first year?") and /terms: first year of domain, hosting and care included, then $299/year or $30/month + HST. Stripe care plan links created. Client sites now go on Cloudflare.
 - 2026-12-24 — Brampton Eye Clinic preview: the exam-cost box keeps the same size at every age (the slider used to resize and jump at age 20); under 20 the condition checkboxes are greyed out instead of hidden.
 - 2026-12-24 — Brampton Eye Clinic preview: calmer navy and teal design, self-focusing hero photo (game removed), one Book button per screen, phone menu, labelled booking form, insurance section with pills.
