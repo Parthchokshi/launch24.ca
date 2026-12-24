@@ -16,6 +16,8 @@ const course=c=>c.kind==='side'?`
 const picks=[['brownsugar',null],['taro','#FFAA2B'],['matcha','#FF9DB8'],['mangomilk','#5B3BB0','lt'],['strawmilk','#9E1240','lt']].map(([id,room,lt])=>({id,name:name[id],room,lt:!!lt}));
 const pickC={brownsugar:'#7a3213',taro:'#A184DE',matcha:'#8FAE57',mangomilk:'#FF9B1F',strawmilk:'#F593B1'};
 const ORDER='https://izzispeterborough.square.site/',MAPS='https://maps.google.com/?cid=14038439455466656153';
+const H5=`<svg viewBox="0 0 190 34" aria-hidden="true">${[0,1,2,3,4].map(i=>`<path transform="translate(${i*39+17} 17) scale(.31)" d="M0 50C-16 34-54 12-54-18C-54-40-38-52-23-52C-12-52-4-46 0-37C4-46 12-52 23-52C38-52 54-40 54-18C54 12 16 34 0 50Z"/>`).join('')}</svg>`;
+const pic=(...a)=>`<span class="pic" aria-hidden="true">${a.map(x=>`<img src="${BASE}/img/r-${x}.webp" alt="" height="460" loading="lazy">`).join('')}</span>`;
 const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const layer=fs.readFileSync(repo+'docs/previews-kit/l24-layer.html','utf8');
 const cfg={name:"Izzi's Bubble Tea + Corndogs",phone:'(705) 741-2990',tel:'+17057412990',address:'1135 Lansdowne St W, Unit 21, Peterborough',maps:MAPS,book:ORDER,bookName:'online ordering',added:'your full menu, prices, hours and Google reviews',
@@ -31,16 +33,16 @@ const html=`<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta 
 <canvas id="gl" aria-hidden="true"></canvas>
 <main id="top">
 <section class="hero"><div class="pin back"><h1 class="d"><span class="l"><span>One sip and</span></span><span class="l"><span>you<span class="q">’</span>ve left</span></span><span class="l"><span>the planet</span></span></h1></div><div class="pin front">
-<div class="hfoot"><div><p data-l24-edit="Tagline">Bubble tea and Korean corndogs on Lansdowne Street West, Peterborough.</p><div class="acts"><a class="btn" href="${ORDER}" target="_blank" rel="noopener">Order for pickup</a><a class="btn line" href="#milk">See the menu</a></div></div>
+<div class="hfoot"><div><p data-l24-edit="Tagline">Bubble tea and Korean corndogs in Peterborough.</p><div class="acts"><a class="btn" href="${ORDER}" target="_blank" rel="noopener">Order for pickup</a><a class="btn line" href="#milk">See the menu</a></div></div>
 <div class="tap"><div><span>In the cup</span><b class="d" id="pname" aria-live="polite">Brown Sugar Rush</b></div><div class="pick" role="group" aria-label="Change the drink in the cup">${picks.map((p,i)=>`<button data-id="${p.id}" aria-pressed="${!i}" aria-label="${e(p.name)}" style="--c:${pickC[p.id]}"><i></i></button>`).join('')}</div></div></div>
 <div class="say"><p class="d">It smacks your lips</p><p class="d">It bursts</p><p class="d p2">Then the pearls roll in, and for a minute you live in another galaxy</p></div></div></section>
 <section class="menu"><div class="mh up"><h2 class="d">The menu</h2><p>Fifty-one things worth crossing town for. Scroll, and the cup refills with whatever you’re reading. Fuzion Teas, SpecialTeas, Creme Cloud, desserts and toppings are on the <a href="${ORDER}" target="_blank" rel="noopener">order page</a>.</p></div>
 <nav class="tabs" aria-label="Menu sections">${menu.map(c=>`<a href="#${c.id}">${c.title}</a>`).join('')}</nav>
 ${menu.map(course).join('')}</section>
-<section class="fans"><h2 class="d">Peterborough has been talking</h2><ul>
-<li><blockquote>“The kids loved the potato corn/cheese dog! My matcha and strawberry banana bubble tea was refreshing in this heat!”</blockquote><cite>Samantha T., Google review</cite></li>
-<li><blockquote>“I just got a classic Izzi’s corn dog with garlic aioli, and a honeydew drink with lychee jelly (would recommend this btw it’s VERY good).”</blockquote><cite>H. C., Google review</cite></li>
-<li><blockquote>“Such a chill place to hang out and enjoy excellent food and drinks with friends!! … So many options and ways to get creative!!!!”</blockquote><cite>Madeline C., Google review</cite></li></ul><p class="g">4.7 out of 5 from 234 Google reviews</p></section>
+<section class="fans"><div class="fh"><h2 class="d say2">Peterborough has been talking</h2><div class="score"><b class="d">4.7</b><span class="hs" role="img" aria-label="4.7 out of 5">${H5}${H5}</span>out of 5, from 234 Google reviews</div></div><ul class="bubs">
+<li class="bub" style="--c:#FFF4E4;--r:-2deg">${pic('potato','matcha')}<blockquote>“The kids loved the <b class="d">potato corn/cheese dog!</b> My matcha and strawberry banana bubble tea was refreshing in this heat!”</blockquote><cite>Samantha T., Google review</cite></li>
+<li class="bub" style="--c:#C5DB8A;--r:1.6deg">${pic('honeydew','original')}<blockquote>“I just got a classic Izzi’s corn dog with garlic aioli, and a honeydew drink with lychee jelly (would recommend this btw it’s <b class="d">VERY good).”</b></blockquote><cite>H. C., Google review</cite></li>
+<li class="bub" style="--c:#C6AEF2;--r:-1.2deg">${pic('strawmilk','brownsugar')}<blockquote><b class="d">“Such a chill place</b> to hang out and enjoy excellent food and drinks with friends!! … So many options and ways to get creative!!!!”</blockquote><cite>Madeline C., Google review</cite></li></ul></section>
 <section class="visit" id="visit"><picture><source media="(max-width:760px)" srcset="${BASE}/img/b-kit-s.webp"><img class="kit" src="${BASE}/img/b-kit.webp" alt="Izzi’s cup, corndog sleeve and paper bag with the new logo" loading="lazy" width="1600" height="893"></picture>
 <div class="vg"><div><h2 class="d">Land here</h2><p class="big">Order online for pickup between 11:00 a.m. and 8:44 p.m., or walk in and point at something pink.</p><a class="btn" href="${ORDER}" target="_blank" rel="noopener">Order for pickup</a>
 <p class="also">Delivery<br><a href="https://www.ubereats.com/ca/store/izzis-bubble-tea-%2B-corndogs/OVC-_9dqTvmBnAEwJzAyUw" target="_blank" rel="noopener">Uber Eats</a><a href="https://www.doordash.com/store/izzis-bubble-tea-peterborough-26337915/" target="_blank" rel="noopener">DoorDash</a><a href="https://www.skipthedishes.com/izzi-s-bubble-tea-corndogs" target="_blank" rel="noopener">SkipTheDishes</a></p></div>
@@ -50,8 +52,7 @@ ${menu.map(course).join('')}</section>
 <script>window.IZ=${JSON.stringify({base:BASE,look,pick:picks})}</script><script type="module" src="${BASE}/izzis.js"></script>
 <script>window.L24CFG=${JSON.stringify(cfg)};</script>
 ${layer}</body></html>`;
-const out=repo+'public/p/'+SLUG;fs.mkdirSync(out,{recursive:true});
-fs.writeFileSync(out+'/img/icon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#F5537F"/><circle cx="37" cy="15" r="8.5" fill="#2A0D12"/><path d="M27 27h12l-7 30H20z" fill="#FFF4E4"/></svg>');
+const out=repo+'public/p/'+SLUG;fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+'/img/icon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#F5537F"/><circle cx="37" cy="15" r="8.5" fill="#2A0D12"/><path d="M27 27h12l-7 30H20z" fill="#FFF4E4"/></svg>');
 fs.writeFileSync(repo+'src/previews/sites/'+SLUG+'.html',html);
 require('esbuild').buildSync({entryPoints:[__dirname+'/page.js'],bundle:true,minify:true,format:'esm',outfile:out+'/izzis.js'});
 console.log(html.length,fs.statSync(out+'/izzis.js').size);
