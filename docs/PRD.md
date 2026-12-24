@@ -222,6 +222,7 @@ Newest first. Superseded entries are kept.
 - Confirm Resend sending domain `launch24.ca` is verified so lead emails deliver.
 
 ## 8. Change log
+- 2026-12-24 — Izzi's preview: footer centred.
 - 2026-12-24 — Izzi's preview: cup no longer overlaps tabs or text, easier-to-read Bodoni cut, letters no longer clipped on iPhone, dark headline on light colours, reviews redesigned with speech bubbles and a one-time heart burst.
 - 2026-12-24 — New preview `/p/v8ncke-izzis-bubble-tea`: full rebrand and 3D scroll site for Izzi's Bubble Tea + Corndogs, Peterborough; expires 2027-01-07.
 - 2026-12-24 — Previews and kit: removed the "After that, $299 a year or $30 a month" sentence from the price box (owner's request).
