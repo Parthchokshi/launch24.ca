@@ -37,7 +37,7 @@ Contact: phone 437-365-2475 (`tel:`, `sms:`, WhatsApp `wa.me/14373652475`), emai
 - Next.js 16.2.10 (App Router), React 19, Tailwind CSS 4, TypeScript. **Next 16 has breaking changes: read `node_modules/next/dist/docs/` before writing Next code** (see `AGENTS.md`).
 - Hosting: Vercel project `launch24-ca`; production deploys from `main`. Preview deploys do **not** have the storage env vars.
 - Email: Resend. Storage: Cloudflare D1 database `launch24` (HTTP API). Analytics: Google Ads tag, GA4 (not active yet), Vercel Web Analytics.
-- Fonts via `next/font/google`: Bricolage Grotesque + Onest + JetBrains Mono (default design; root layout). Share images and the Apple icon use bundled WOFF copies of the same fonts (`src/app/assets/`, see `FONTS.md`); Anton is no longer used anywhere. Hanken Grotesk belongs to the parked old design and loads only when that design is shown (`src/components/old/font.ts`).
+- Fonts via `next/font/google`: Bricolage Grotesque + Onest + JetBrains Mono (default design; root layout). Share images and the Apple icon use bundled WOFF copies of the same fonts (`src/app/assets/`, see `FONTS.md`); Anton is no longer used anywhere. Hanken Grotesk belongs to the parked old design, is bundled in the repo (`src/components/old/HankenGrotesk-latin.woff2`, since 2026-12-24) and loads only when that design is shown (`src/components/old/font.ts`).
 
 ## 3. Current state
 
@@ -184,6 +184,7 @@ Newest first. Superseded entries are kept.
 - **Lead search needs a Google Places API key:** create one in Google Cloud (Places API (New) enabled, restricted to that API), add it to the Claude cloud environment as `GOOGLE_PLACES_API_KEY`.
 - **Send outreach email as hi@launch24.ca:** the connected Gmail is the owner's personal account. Add hi@launch24.ca under Gmail → Settings → Accounts → "Send mail as" (needs that mailbox's SMTP details) or connect a Google Workspace account for launch24.ca.
 - **Local builds in Claude cloud sessions** need `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt npm run build` so `next/font` can download the Google fonts; Vercel builds normally.
+- **Site fonts still download from Google at build time** (Bricolage, Onest, JetBrains Mono). If a Vercel build fails on `next/font/google`, redeploy; if it keeps happening, bundle them like Hanken Grotesk.
 - **Google Business Profile (owner to do in the GBP app):** replace the old yellow logo, cover and post images with the Night Shift ones, rename to plain "Launch24" (tagline in the name risks suspension), replace "Canada"/"Ontario" service areas with real cities, upload logo/cover, add services/product/posts with the `gbp_*` links. Steps: `brand/google-business-profile/README.md`.
 - **GA4 not active:** set `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel and redeploy; then mark `cta_call_click`, `cta_text_click`, `cta_whatsapp_click`, `form_submit` as key events in GA4 (Admin → Events). Optionally register `design_version` and `utm_content` as custom dimensions.
 - **Live write path not yet verified:** D1 has no real data yet. Visit `/?utm_source=lawn_sign&utm_content=v2b` on a phone, tap Call/Text, then check D1 `events`; and submit the form once (emails hi@launch24.ca, creates a lead row to delete).
@@ -193,6 +194,7 @@ Newest first. Superseded entries are kept.
 - Confirm Resend sending domain `launch24.ca` is verified so lead emails deliver.
 
 ## 8. Change log
+- 2026-12-24 — Bundled the parked old design's font (Hanken Grotesk) instead of downloading it at build time; the download failed two Vercel builds.
 - 2026-12-24 — Trusted Key Auto preview: hero text and buttons now line up with the headline and the services row below; softer shadow under the car.
 - 2026-12-23 — New preview `/p/qstm4h-trusted-key-auto` (auto broker, GTA): light silver-and-gold design, tint and paint-film try-on, and a guided buy/sell/film/tint request that builds a full lead; expires 2027-01-06.
 - 2026-12-23 — New preview `/p/5wc1xk-lumiere-loft` (event loft, Scarborough): lit arches with a dimmer, five Instagram/TikTok videos, room planner; expires 2027-01-06. Kit layer: optional `L24CFG.added` text.
