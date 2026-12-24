@@ -54,6 +54,7 @@ body.lt .hfoot{color:var(--milk)}body.lt .pick [aria-pressed=true] i{box-shadow:
 body:not(.room):not(.lt):not(.ink) .head nav a:not(.btn){color:var(--syrup)}
 body.nogl .course{grid-template-columns:0 minmax(0,900px)}
 body.dk .hero h1{color:var(--syrup)}body.dk:not(.room) .head .logo .a{fill:var(--syrup)}body.dk:not(.room) .head .logo .s{stroke:var(--syrup)}body.dk:not(.room) .head .logo .b{fill:#C21F50}
+.it.gone,.ch.gone{opacity:0}
 .it.edge,.ch.edge{-webkit-mask:linear-gradient(transparent calc(var(--m) - 14px),#000 calc(var(--m) + 14px));mask:linear-gradient(transparent calc(var(--m) - 14px),#000 calc(var(--m) + 14px))}
 /* menu */
 .menu{padding-top:12svh}
@@ -89,7 +90,7 @@ body.dk .hero h1{color:var(--syrup)}body.dk:not(.room) .head .logo .a{fill:var(-
 @media(max-width:860px){.half{background-size:auto 74%;background-position:50% 0;background-repeat:no-repeat;-webkit-mask:linear-gradient(#000 62%,transparent 73%);mask:linear-gradient(#000 62%,transparent 73%)}.pull h2{bottom:170px}}
 
 /* sides: a wall of colour you drag */
-.sides{position:relative;z-index:3;background:var(--syrup);padding:14svh 0 0}
+.sides{position:relative;z-index:3;background:var(--syrup);padding:max(14svh,152px) 0 0}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 var(--pad) 6svh}.sh h3{font-size:clamp(46px,7.4vw,124px)}.sh p{font-size:20px;margin-top:14px}
 .ar{display:flex;gap:10px}.ar button{width:58px;height:58px;border-radius:50%;border:2px solid var(--milk);background:none;display:grid;place-items:center;transition:background .25s,color .25s}.ar button:hover{background:var(--milk);color:var(--syrup)}.ar svg{width:22px}
 @media(max-width:760px){.ar{display:none}}
@@ -146,6 +147,8 @@ body.nogl .back{background:url(/p/v8ncke-izzis-bubble-tea/img/cup.webp) 88% 46%/
 @media(min-width:761px) and (max-width:860px){.hfoot{bottom:84px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}.hero{height:100svh}.say{display:none}.pull{height:auto}}
 .l24-bar{opacity:.999}
+/* phones: the top bar already has this button, so the floating one steps aside in the menu */
+@media(max-width:860px){.l24-fab{transition:opacity .3s,visibility .3s}.room .l24-fab{opacity:0;visibility:hidden}}
 .logo .s{fill:inherit;stroke:var(--milk);transition:stroke .6s}.logo .a .s{fill:inherit}body.ink .head .logo .s{stroke:var(--syrup)}</style></head><body>
 <a class="skip" href="#milk">Skip to the menu</a>
 <header class="head"><div><a class="logo" href="#top" aria-label="Izzi’s, back to top"><svg viewBox="-90 -1480 4210 1920" aria-hidden="true"><g class="a"><g transform="skewX(-13)"><path d="M-40-930h260V-10q0 30-30 30H-10q-30 0-30-30z"/></g>

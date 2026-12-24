@@ -11,7 +11,24 @@ const still=matchMedia("(prefers-reduced-motion:reduce)").matches,mq=matchMedia(
 {const r=$(".rail"),step=()=>r.firstElementChild.offsetWidth;$("#prev").onclick=()=>r.scrollBy({left:-step(),behavior:still?"auto":"smooth"});$("#next").onclick=()=>r.scrollBy({left:step(),behavior:still?"auto":"smooth"});
  let x0=null,s0;r.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;x0=e.clientX;s0=r.scrollLeft});addEventListener("pointermove",e=>{if(x0===null)return;if(Math.abs(e.clientX-x0)>4)r.classList.add("drag");r.scrollLeft=s0-(e.clientX-x0)});addEventListener("pointerup",()=>{x0=null;r.classList.remove("drag")})}
 const items=$$(".it"),courses=$$(".course"),tabs=$$(".tabs a"),hero=$(".hero"),menu=$(".menu"),pull=$(".pull"),sides=$(".sides"),fans=$(".fans"),h1=$(".hero h1"),foot=$(".hfoot"),say=$$(".say>*"),halves=$$(".half");
-$$("[data-go]").forEach(b=>b.onclick=()=>{const t=document.getElementById("i-"+b.dataset.go);if(t)t.scrollIntoView({behavior:still?"auto":"smooth",block:t.classList.contains("sd")?"center":"start",inline:"center"})});
+/* jumps: aim is re-measured every frame, so toolbars, fonts and late images can't throw off the landing */
+let jump=0;
+const endJump=()=>{cancelAnimationFrame(jump);jump=0};
+["wheel","touchstart","pointerdown","keydown"].forEach(e=>addEventListener(e,endJump,{passive:true}));
+const aim=t=>{const vh=innerHeight,sm=mq.matches,r=t.getBoundingClientRect();
+ if(t.classList.contains("sd"))return(r.top+r.bottom-vh)/2;
+ if(t.classList.contains("it"))return sm?r.top-vh*.52-34:(r.top+r.bottom-vh)/2;
+ const h=$(".ch h3",t);if(h){const q=h.getBoundingClientRect();return sm?q.top-vh*.52-34:q.top-vh*.34}
+ if(t.classList.contains("sides"))return $("h3",t).getBoundingClientRect().top-$(".tabs").getBoundingClientRect().height-(parseFloat(getComputedStyle($(".tabs")).top)||120)-22;
+ if(t.id==="visit")return $(".kit",t).getBoundingClientRect().bottom-Math.max(150,vh*.24);
+ return r.top};
+const goTo=t=>{endJump();const y0=scrollY,d=aim(t),ms=still?0:Math.min(1100,420+Math.abs(d)*.12);let t0=0;
+ if(t.classList.contains("sd")){const r=t.parentNode;r.scrollTo({left:t.offsetLeft-r.offsetLeft-(r.clientWidth-t.offsetWidth)/2,behavior:still?"auto":"smooth"})}
+ const f=n=>{t0||=n;const k=ms?Math.min(1,(n-t0)/ms):1,e=k<.5?4*k*k*k:1-(2-2*k)**3/2,y=scrollY+aim(t);scrollTo({top:y0+(y-y0)*e,behavior:"instant"});
+  jump=n-t0<ms+600?requestAnimationFrame(f):0};
+ jump=requestAnimationFrame(f)};
+$$("[data-go]").forEach(b=>b.onclick=()=>{const t=document.getElementById("i-"+b.dataset.go);if(t)goTo(t)});
+$$('a[href^="#"]:not(.skip)').forEach(a=>a.addEventListener("click",e=>{const id=a.hash.slice(1),t=document.getElementById(id);if(!t||id==="top"||e.metaKey||e.ctrlKey)return;e.preventDefault();goTo(t);t.tabIndex=-1;t.style.outline="none";t.focus({preventScroll:true})}));
 let g=null,pick=D.pick[0],on=null,room="",held=null;
 const setRoom=c=>{if(c!==room){room=c;document.documentElement.style.setProperty("--room",c)}};
 const choose=id=>{pick=D.pick.find(p=>p.id===id);$$(".pick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));$("#pname").textContent=pick.name;if(g)g.setDrink({id,...D.look[id]});B.classList.toggle("lt",!!pick.lt);ink();measure()};
@@ -20,7 +37,7 @@ items.forEach(el=>{el.addEventListener("pointerenter",e=>{if(e.pointerType==="mo
 addEventListener("scroll",()=>held=null,{passive:true});
 const setItem=el=>{if(el===on)return;on?.classList.remove("on");on=el;if(!el)return;el.classList.add("on");const id=el.dataset.id,l=D.look[id];if(g){l.coat?g.setCoat(l.coat):g.setDrink({id,...l})}};
 let ch0=null,stuckY=165;
-const soft=(el,r,y)=>{const on=r.top<y+14;el.classList.toggle("edge",on);if(on)el.style.setProperty("--m",(y-r.top).toFixed(1)+"px")};
+const soft=(el,r,y)=>{const on=r.top<y+14;el.classList.toggle("edge",on);el.classList.toggle("gone",r.bottom<y-14);if(on)el.style.setProperty("--m",(y-r.top).toFixed(1)+"px")};
 /* scale and centre the cup or corndog so it never touches the text, tabs or buttons around it */
 const EXT={ice:[.62,.44,.385],dome:[.7,.44,.385],dog:[.5,.57,.27]};
 const fit=(S,b,kind,dy=0)=>{const e=EXT[kind],cw=ch0?ch0.clientWidth:innerWidth,ch=ch0?ch0.clientHeight:innerHeight,u=Math.max(40,Math.min((b.b-b.t)/(e[0]+e[1]),(b.r-b.l)/(2*e[2]))),cy=b.t+(b.b-b.t-u*(e[0]+e[1]))/2+u*e[0]+dy;S.h=u/ch;S.x=(b.l+b.r)/cw-1;S.y=1-cy/ch*2};
