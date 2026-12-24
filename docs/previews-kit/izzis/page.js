@@ -12,9 +12,11 @@ const still=matchMedia("(prefers-reduced-motion:reduce)").matches,mq=matchMedia(
  let x0=null,s0;r.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;x0=e.clientX;s0=r.scrollLeft});addEventListener("pointermove",e=>{if(x0===null)return;if(Math.abs(e.clientX-x0)>4)r.classList.add("drag");r.scrollLeft=s0-(e.clientX-x0)});addEventListener("pointerup",()=>{x0=null;r.classList.remove("drag")})}
 const items=$$(".it"),courses=$$(".course"),tabs=$$(".tabs a"),hero=$(".hero"),menu=$(".menu"),pull=$(".pull"),sides=$(".sides"),fans=$(".fans"),h1=$(".hero h1"),foot=$(".hfoot"),say=$$(".say>*"),halves=$$(".half");
 /* jumps: aim is re-measured every frame, so toolbars, fonts and late images can't throw off the landing */
-let jump=0;
-const endJump=()=>{cancelAnimationFrame(jump);jump=0};
-["wheel","touchstart","pointerdown","keydown"].forEach(e=>addEventListener(e,endJump,{passive:true}));
+let jump=0,goal=null;
+const endJump=()=>{cancelAnimationFrame(jump);jump=0;goal=null};
+["wheel","touchmove","keydown"].forEach(e=>addEventListener(e,endJump,{passive:true}));addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")endJump()});
+/* phone toolbars can resize the page after we land: hold the spot until the visitor scrolls */
+const hold=()=>{if(goal&&!jump)scrollTo({top:scrollY+aim(goal),behavior:"instant"})};addEventListener("resize",hold);window.visualViewport?.addEventListener("resize",hold);
 const aim=t=>{const vh=innerHeight,sm=mq.matches,r=t.getBoundingClientRect();
  if(t.classList.contains("sd"))return(r.top+r.bottom-vh)/2;
  if(t.classList.contains("it"))return sm?r.top-vh*.52-34:(r.top+r.bottom-vh)/2;
@@ -22,7 +24,7 @@ const aim=t=>{const vh=innerHeight,sm=mq.matches,r=t.getBoundingClientRect();
  if(t.classList.contains("sides"))return $("h3",t).getBoundingClientRect().top-$(".tabs").getBoundingClientRect().height-(parseFloat(getComputedStyle($(".tabs")).top)||120)-22;
  if(t.id==="visit")return $(".kit",t).getBoundingClientRect().bottom-Math.max(150,vh*.24);
  return r.top};
-const goTo=t=>{endJump();const y0=scrollY,d=aim(t),ms=still?0:Math.min(1100,420+Math.abs(d)*.12);let t0=0;
+const goTo=t=>{endJump();goal=t;const y0=scrollY,d=aim(t),ms=still?0:Math.min(1100,420+Math.abs(d)*.12);let t0=0;
  if(t.classList.contains("sd")){const r=t.parentNode;r.scrollTo({left:t.offsetLeft-r.offsetLeft-(r.clientWidth-t.offsetWidth)/2,behavior:still?"auto":"smooth"})}
  const f=n=>{t0||=n;const k=ms?Math.min(1,(n-t0)/ms):1,e=k<.5?4*k*k*k:1-(2-2*k)**3/2,y=scrollY+aim(t);scrollTo({top:y0+(y-y0)*e,behavior:"instant"});
   jump=n-t0<ms+600?requestAnimationFrame(f):0};
