@@ -119,6 +119,8 @@ Title "Launch24: Website live in 24 hours, money-back guarantee." Meta and OG de
 ## 5. Decisions
 Newest first. Superseded entries are kept.
 
+- **2026-12-24 — Brampton Eye Clinic preview: professional look, one Book button per screen.** Owner found the orange and playful type "kiddish", disliked the 1-or-2 focus game, and counted three Book buttons on the phone hero. Now navy and teal, Source Serif 4 + Libre Franklin, a labelled form instead of fill-in-the-blanks, and a hero photo that comes into focus by itself about two seconds after it loads. On phones the sticky bottom bar holds the only Book button and the header has a menu; on desktop Book is in the header. Insurers are separate pills in their own section. SUPERSEDES the look, lens game and fill-in-the-blanks form in the entry below.
+
 - **2026-12-24 — Brampton Eye Clinic preview rebuilt from scratch.** The owner said the first version looked like the clinic's existing site with tidier content, so it gave them no reason to buy, and asked for visible business value (right questions, better contact form, Instagram). New look (ink, tangerine, sky; Lexend + Atkinson Hyperlegible Next), "1 or 2?" lens hero, see-through-their-eyes condition viewer, one-slide exam price, fill-in-the-blanks booking, videos and the owner panel. Replaces the first design (git history: merge of PR #25). The page no longer says how many optometrists there are, because the clinic's Instagram names a Dr. Purba who isn't on its website.
 
 - **2026-12-24 — Brampton Eye Clinic redesign leaves out its testimonials and "4.9" rating, and shows every optometrist.** Ontario optometrists can't advertise with testimonials or superlatives, so business comes from answering patients' first questions instead: coverage, cost ($140, from the clinic's own article), languages, doctors and booking. Owner asked that all optometrists be shown: Dr. Carvalho, Dr. Pelia and Dr. Uzuana (the three on the clinic's site) appear in full profiles in the doctors section, each with a booking button. (They were also in the hero at first; removed from there the same day at the owner's request.)
@@ -204,6 +206,7 @@ Newest first. Superseded entries are kept.
 - Confirm Resend sending domain `launch24.ca` is verified so lead emails deliver.
 
 ## 8. Change log
+- 2026-12-24 — Brampton Eye Clinic preview: calmer navy and teal design, self-focusing hero photo (game removed), one Book button per screen, phone menu, labelled booking form, insurance section with pills.
 - 2026-12-24 — Brampton Eye Clinic preview rebuilt with a completely new design, need-based booking questions with a front-desk lead card, Instagram videos that lead to bookings, and a "What you gain" owner panel with before/after.
 - 2026-12-24 — Brampton Eye Clinic preview: removed the optometrists row from the hero (profiles stay in the doctors section) and fixed the hero photo, which was broken on high-resolution phones.
 - 2026-12-24 — New preview `/p/k7wq3d-brampton-eye-clinic` (redesign of bramptoneyeclinic.com): OHIP coverage checker, all three optometrists with language picker, nine services, fees and insurers, booking / lens reorder / question form, 43-article library, larger-text button; expires 2027-01-07.
