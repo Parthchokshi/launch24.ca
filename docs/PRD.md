@@ -118,7 +118,7 @@ Title "Launch24: Website live in 24 hours, money-back guarantee." Meta and OG de
 ## 5. Decisions
 Newest first. Superseded entries are kept.
 
-- **2026-12-24 — Brampton Eye Clinic redesign leaves out its testimonials and "4.9" rating, and shows every optometrist.** Ontario optometrists can't advertise with testimonials or superlatives, so business comes from answering patients' first questions instead: coverage, cost ($140, from the clinic's own article), languages, doctors and booking. Owner asked that all optometrists be shown: Dr. Carvalho, Dr. Pelia and Dr. Uzuana (the three on the clinic's site) appear in the hero and in full profiles, each with a booking button.
+- **2026-12-24 — Brampton Eye Clinic redesign leaves out its testimonials and "4.9" rating, and shows every optometrist.** Ontario optometrists can't advertise with testimonials or superlatives, so business comes from answering patients' first questions instead: coverage, cost ($140, from the clinic's own article), languages, doctors and booking. Owner asked that all optometrists be shown: Dr. Carvalho, Dr. Pelia and Dr. Uzuana (the three on the clinic's site) appear in full profiles in the doctors section, each with a booking button. (They were also in the hero at first; removed from there the same day at the owner's request.)
 
 - **2026-12-24 — Trusted Key Auto preview follows the brand guide the owner sent.** Charcoal `#0B0D12`, gold `#C8A348`, stone `#F5F6F7`, slate `#6B7280`, Montserrat headings, Inter body, its logo, service icons and wording. A client's own brand guide wins over the previews brief (which normally rules out Inter). Replaces the light silver look of 2026-12-23. The guide's business-card phone, email and website are not used: the number is a placeholder (555) and `trustedkeyauto.ca` returned 404 with no email set up.
 
@@ -201,6 +201,7 @@ Newest first. Superseded entries are kept.
 - Confirm Resend sending domain `launch24.ca` is verified so lead emails deliver.
 
 ## 8. Change log
+- 2026-12-24 — Brampton Eye Clinic preview: removed the optometrists row from the hero (profiles stay in the doctors section) and fixed the hero photo, which was broken on high-resolution phones.
 - 2026-12-24 — New preview `/p/k7wq3d-brampton-eye-clinic` (redesign of bramptoneyeclinic.com): OHIP coverage checker, all three optometrists with language picker, nine services, fees and insurers, booking / lens reorder / question form, 43-article library, larger-text button; expires 2027-01-07.
 - 2026-12-24 — Trusted Key Auto preview rebranded to their brand guide: dark hero and header with the real logo, six services with icons (trade-in and detailing added, each with its own questions), brand promises row, brand-only colour swatches.
 - 2026-12-24 — Bundled the parked old design's font (Hanken Grotesk) instead of downloading it at build time; the download failed two Vercel builds.
