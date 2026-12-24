@@ -124,6 +124,8 @@ Title "Launch24: Website live in 24 hours, money-back guarantee." Meta and OG de
 ## 5. Decisions
 Newest first. Superseded entries are kept.
 
+- **2026-12-24 — Never open a page with a blurred photo.** The owner's wife thought the Brampton Eye Clinic image was broken or still loading. Photos show sharp first; an effect may only start after that and must explain itself (here, visible glasses). SUPERSEDES the self-focusing hero photo in the "professional look" entry below.
+
 - **2026-12-24 — Izzi's preview is a complete rebrand, not a tidy-up.** Owner asked for it (a friend's shop): 3D tea pouring out of the cup, scroll-driven menu, playful copy. Copy is exaggerated about taste only; no awards, "first in Peterborough" or family-owned claims because we couldn't confirm them.
 
 - **2026-12-24 — Troy no longer works with Launch24.** There is no salesperson now; don't write outreach as from Troy or plan work around them. The rule that previews never show the owner's name stays.
@@ -222,6 +224,7 @@ Newest first. Superseded entries are kept.
 - Confirm Resend sending domain `launch24.ca` is verified so lead emails deliver.
 
 ## 8. Change log
+- 2026-12-24 — Brampton Eye Clinic preview: hero photo and headline are sharp from the first moment (the blurred start looked like a slow or broken image); a pair of glasses now slides over the photo once, softening it only around the lenses. The "note from Launch24" card waits until that ends. Hero photo about 40% smaller (WebP).
 - 2026-12-24 — Izzi's preview: jumps hold their spot when the phone toolbar resizes and a light touch no longer stops them short; script address is versioned (`izzis.js?v=`) so phones don't reuse an old copy; removed the stray dot iPhones showed. Checked in WebKit.
 - 2026-12-24 — Izzi's preview: "Goes with" links, menu tabs and Visit now land exactly on the item or heading (they stopped about 180px early or drifted with the phone toolbar); floating "Make it yours" hidden over the menu on phones (the top bar still has it).
 - 2026-12-24 — Izzi's preview: footer centred.
