@@ -127,8 +127,8 @@ body.dk .hero h1{color:var(--syrup)}body.dk:not(.room) .head .logo .a{fill:var(-
 table{border-collapse:collapse;width:100%;font-weight:500;font-variant-numeric:tabular-nums}td{padding:9px 0;border-bottom:1.5px solid #2a0d1238}td+td{text-align:right}tr.t{font-weight:700}
 .addr{margin-top:28px;font-weight:600;line-height:1.7}.addr a{display:inline-block;min-height:44px;line-height:44px;text-underline-offset:5px}
 @media(max-width:860px){.vg{grid-template-columns:1fr}.kit{object-position:52% 60%}}
-footer{z-index:3;background:var(--syrup);color:var(--milk);padding:12svh var(--pad) 150px}
-footer .logo{width:min(100%,980px)}footer .logo .b{fill:var(--accent)}footer p{margin-top:6svh;max-width:46em;font-size:16px;opacity:.9}footer .d{font-size:clamp(30px,4vw,60px);margin:0 0 6svh;opacity:1}
+footer{z-index:3;background:var(--syrup);color:var(--milk);padding:12svh var(--pad) 150px;text-align:center}
+footer .logo{width:min(100%,980px);margin-inline:auto}footer .logo .b{fill:var(--accent)}footer p{margin:6svh auto 0;max-width:46em;text-wrap:balance;font-size:16px;opacity:.9}footer .d{font-size:clamp(30px,4vw,60px);margin:0 auto 6svh;opacity:1}
 
 body.nogl #gl{display:none}body.nogl .hero{height:100svh}body.nogl .say{display:none}
 body.nogl .back{background:url(BASE/img/cup.webp) 88% 46%/auto 74% no-repeat}
