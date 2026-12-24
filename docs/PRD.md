@@ -115,13 +115,15 @@ Title "Launch24: Website live in 24 hours, money-back guarantee." Meta and OG de
 | Env (not set yet): `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Vercel | Turns GA4 on; redeploy after setting (build-time value) |
 | Env (not set yet): `GOOGLE_PLACES_API_KEY` | Claude cloud environment (not Vercel) | Lets Claude search Google Maps for leads (Places API, Text Search + Place Details). Not used by the site. |
 | Preview expiry, list of live previews | `src/previews/index.ts` | Change `expiresAt` to extend a preview; delete its entry, HTML file and `public/p/<slug>/` to take it down. |
-| Stripe Payment Links: deposit $349.50 + HST (`buy.stripe.com/5kQaEWfXA6hcaibfLUe7m0n`) and balance $349.50 + HST (`buy.stripe.com/3cI4gyaDg20Waib9nwe7m0o`) | Stripe (Vir Ventures account, metadata `app=launch24`); deposit link is `PAY` in `docs/previews-kit/l24-layer.html`, baked into each preview's HTML. Troy's sheet builds per-business links in its Leads tab. | Public links, not secrets. Automatic tax on (Stripe Tax, Canada GST/HST registration). The old full-price $699 link (`9B65kC9…`) is no longer used. |
+| Stripe Payment Links: deposit $349.50 + HST (`buy.stripe.com/5kQaEWfXA6hcaibfLUe7m0n`) and balance $349.50 + HST (`buy.stripe.com/3cI4gyaDg20Waib9nwe7m0o`) | Stripe (Vir Ventures account, metadata `app=launch24`); deposit link is `PAY` in `docs/previews-kit/l24-layer.html`, baked into each preview's HTML. The "Launch24 Leads - Troy" Google Sheet (owner's own, name kept from a former salesperson) builds per-business links in its Leads tab. | Public links, not secrets. Automatic tax on (Stripe Tax, Canada GST/HST registration). The old full-price $699 link (`9B65kC9…`) is no longer used. |
 | Stripe care plan Payment Links (product `Launch24 Care Plan`, metadata `app=launch24`): yearly $299 + HST (`buy.stripe.com/aFabJ012G49475Z0R0e7m0p`), monthly $30 + HST (`buy.stripe.com/eVq00ibHkcFAcqjczIe7m0q`) | Stripe | Charge right away and renew until cancelled, so send only when the first year ends. Append `?client_reference_id=Business_Name`. Not linked from the site. |
 | Care plan prices and limits | `src/lib/pricing.ts` (`careYearly`, `careMonthly`, `careLimits`) | Used by the pricing card, FAQ and /terms. |
 | Browser storage keys | `l24_utm` (UTMs, 30d cookie fallback), `l24_vid` (visitor id) | Disclosed on `/privacy`. No design cookie. |
 
 ## 5. Decisions
 Newest first. Superseded entries are kept.
+
+- **2026-12-24 — Troy no longer works with Launch24.** There is no salesperson now; don't write outreach as from Troy or plan work around them. The rule that previews never show the owner's name stays.
 
 - **2026-12-24 — Bundle all site fonts instead of downloading them from Google at build time.** The download failed a third Vercel build. Same font files as before, so the look is unchanged; Latin characters only.
 
@@ -144,7 +146,7 @@ Newest first. Superseded entries are kept.
 
 - **2026-12-15 — Price is $699 + HST, paid 50/50.** Owner is over the $30k small-supplier limit, so HST is charged on top (Stripe Tax). Customers pay a $349.50 + HST deposit to start and $349.50 + HST before go-live, through two Stripe Payment Links; the salesperson sends each lead's link with the business name as `client_reference_id`. Previews' pay button now opens the deposit link. Site pricing card, FAQ, /terms and JSON-LD say plus HST.
 
-- **2026-12-15 — No owner name on previews.** The owner asked that previews say "A note from Launch24" and never show their name (a salesperson, Troy, now does outreach). Note heading, WhatsApp button ("WhatsApp us"), the prefilled WhatsApp text ("Hi Launch24!") and "We made this" changed in all 10 previews and the kit.
+- **2026-12-15 — No owner name on previews.** The owner asked that previews say "A note from Launch24" and never show their name (a salesperson, Troy, did outreach then; no longer, see 2026-12-24). Note heading, WhatsApp button ("WhatsApp us"), the prefilled WhatsApp text ("Hi Launch24!") and "We made this" changed in all 10 previews and the kit.
 
 - **2026-11-17 — Headline reworded to "Website live in 24 hours, money-back guarantee." (owner, later same day; replaces the "Guaranteed or your money back." headline below).**
 - **2026-11-17 — Say "money-back guarantee" everywhere; headline says "Guaranteed or your money back."** Owner wants that word on the site. New sentence in §1 replaces "If we miss the 24 hours, you pay nothing. Your deposit is refunded in full." (SUPERSEDED, and the 2026-10-07 "or it's free stands alone only in headlines" rule is superseded too). The guarantee card tag/heading, FAQ question ("What is your money-back guarantee?"), page title, meta and share image follow. Same day: **lawn-sign/v2b hero variants removed** (owner: signs no longer used); one hero for everyone. Not changed: the parked old design and the already-built `/p/` previews (they still carry the old sentence; update `docs/previews-kit/l24-layer.html` and the HTML files if any are still live).
@@ -216,6 +218,7 @@ Newest first. Superseded entries are kept.
 - Confirm Resend sending domain `launch24.ca` is verified so lead emails deliver.
 
 ## 8. Change log
+- 2026-12-24 — Notes updated: Troy (salesperson) has left.
 - 2026-12-24 — Extended the first 10 previews from 2026-12-29 to 2027-01-31.
 - 2026-12-24 — All 13 previews and the kit: the price box now says the first year of domain, hosting and care is included, and what it costs after.
 - 2026-12-24 — Site fonts (Bricolage Grotesque, Onest, JetBrains Mono) bundled in `src/app/fonts/`; no more build-time download.
