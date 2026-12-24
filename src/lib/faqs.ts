@@ -1,5 +1,7 @@
 import { guaranteeSentence } from "@/lib/guarantee";
-import { formatCad, pricing } from "@/lib/pricing";
+import { careLimits, formatCad, pricing } from "@/lib/pricing";
+
+const care = `${formatCad(pricing.careYearly)} a year or ${formatCad(pricing.careMonthly)} a month, plus HST`;
 
 export const faqs = [
   {
@@ -8,11 +10,15 @@ export const faqs = [
   },
   {
     q: "What's included?",
-    a: `The Launch Package is ${formatCad(pricing.launchPackage)} ${pricing.currency}, one time. It includes responsive design, a contact form, basic SEO, homepage copy, and one revision round. Extra pages, online booking, e-commerce, and ongoing maintenance are quoted separately.`,
+    a: `The Launch Package is ${formatCad(pricing.launchPackage)} ${pricing.currency}, one time. It includes responsive design, a contact form, basic SEO, homepage copy, one revision round, and your first year of domain, hosting, and care. Extra pages, online booking, and e-commerce are quoted separately.`,
   },
   {
     q: "Can I change things after you deliver?",
-    a: "Yes. One revision round is included. Tell us what to change and we'll update it. Bigger changes, like new pages or booking, get a separate quote.",
+    a: `Yes. You get one revision round before you go live, then ${careLimits.updatesPerYear} small updates in your first year, up to ${careLimits.updatesPerMonth} a month. A small update is new hours, photos, prices, or text, up to ${careLimits.minutesPerUpdate} minutes of work. Bigger changes, like new pages or booking, get a separate quote.`,
+  },
+  {
+    q: "What happens after the first year?",
+    a: `You choose. Keep the care plan for ${care}. It covers your domain, hosting, fixes, and ${careLimits.updatesPerYear} small updates a year. Or take your site and domain with you. We remind you 30 days before, and nothing renews unless you say yes.`,
   },
   {
     q: "How do I pay?",
@@ -24,6 +30,6 @@ export const faqs = [
   },
   {
     q: "Do I own the website?",
-    a: "Yes. The site is yours. Your domain and hosting stay on your own accounts, and we'll help you connect them.",
+    a: "Yes. The site and the domain are yours. We register a new domain in your business name and look after the hosting. Already have a domain? Keep it in your own account and we'll connect it. If you leave, we hand everything over.",
   },
 ] as const;
