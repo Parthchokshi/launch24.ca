@@ -116,6 +116,8 @@ Title "Launch24: Website live in 24 hours, money-back guarantee." Meta and OG de
 ## 5. Decisions
 Newest first. Superseded entries are kept.
 
+- **2026-12-24 — Trusted Key Auto preview follows the brand guide the owner sent.** Charcoal `#0B0D12`, gold `#C8A348`, stone `#F5F6F7`, slate `#6B7280`, Montserrat headings, Inter body, its logo, service icons and wording. A client's own brand guide wins over the previews brief (which normally rules out Inter). Replaces the light silver look of 2026-12-23. The guide's business-card phone, email and website are not used: the number is a placeholder (555) and `trustedkeyauto.ca` returned 404 with no email set up.
+
 - **2026-12-23 — Trusted Key Auto preview qualifies leads before contact.** Owner said the broker answers the same questions over and over (which car, budget, buying stage, details of a car being sold), so the form collects them all up front. No licence, price, savings or review claims are made because none could be verified.
 
 - **2026-12-23 — Previews may embed the business's own social videos.** Owner asked for it on the Lumiere Loft preview. Official players only, loaded on tap, with the creator credited. Their $200/hour Tagvenue rate is left off the page because it may be out of date.
@@ -178,7 +180,7 @@ Newest first. Superseded entries are kept.
 
 ## 7. Open items
 - **Social pages (owner to do):** create LinkedIn, X, Instagram, Facebook and Reddit profiles with the handle `launch24ca` (check availability) and fill them in from `brand/social/README.md`; then add them to the Google Business Profile.
-- **Trusted Key Auto preview live until 2027-01-06** (`/p/qstm4h-trusted-key-auto`): phone number, hours and dealer registration are unknown (only an Instagram profile with no posts was found); confirm OMVIC registration and whether they do film and tint themselves before a real launch.
+- **Trusted Key Auto preview live until 2027-01-06** (`/p/qstm4h-trusted-key-auto`): phone number, hours and dealer registration are unknown (the brand guide only shows a placeholder 555 number, and `trustedkeyauto.ca` returned 404 with no email set up on 2026-12-24); ask for the original logo file (ours is cut from the brand sheet image); confirm OMVIC registration and whether they do film and tint themselves before a real launch.
 - **Lumiere Loft preview live until 2027-01-06** (`/p/5wc1xk-lumiere-loft`): play the two TikTok videos on a normal phone or laptop (TikTok rate-limits our test server, so only the three Instagram ones were confirmed playing). Confirm with them whether tables and chairs are included (Eventective says yes, Tagvenue says extra).
 - **10 previews live until 2026-12-29** (`src/previews/index.ts`; first window ran out 2026-11-09 with none sent, reopened 2026-12-15 after re-checking all 10 still have no website). The previews still show October review counts. Check the Stripe Payment Link is in CAD and collects name, phone and business name.
 - **Lead search needs a Google Places API key:** create one in Google Cloud (Places API (New) enabled, restricted to that API), add it to the Claude cloud environment as `GOOGLE_PLACES_API_KEY`.
@@ -194,6 +196,7 @@ Newest first. Superseded entries are kept.
 - Confirm Resend sending domain `launch24.ca` is verified so lead emails deliver.
 
 ## 8. Change log
+- 2026-12-24 — Trusted Key Auto preview rebranded to their brand guide: dark hero and header with the real logo, six services with icons (trade-in and detailing added, each with its own questions), brand promises row, brand-only colour swatches.
 - 2026-12-24 — Bundled the parked old design's font (Hanken Grotesk) instead of downloading it at build time; the download failed two Vercel builds.
 - 2026-12-24 — Trusted Key Auto preview: hero text and buttons now line up with the headline and the services row below; softer shadow under the car.
 - 2026-12-23 — New preview `/p/qstm4h-trusted-key-auto` (auto broker, GTA): light silver-and-gold design, tint and paint-film try-on, and a guided buy/sell/film/tint request that builds a full lead; expires 2027-01-06.

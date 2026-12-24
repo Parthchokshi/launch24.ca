@@ -5,97 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Trusted Key Auto</title>
+<link rel="icon" href="/p/qstm4h-trusted-key-auto/img/icon.png"><link rel="apple-touch-icon" href="/p/qstm4h-trusted-key-auto/img/icon.png"><meta name="theme-color" content="#0B0D12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:ital,wght@0,500;0,600;0,700;1,500&display=swap">
 <style>
 :root{
   color-scheme:light;
-  --bg:#f3f4f6;--white:#fff;--ink:#13161a;--soft:#555d67;--line:#d5d9de;--black:#0c0d0f;
-  --accent:#d3a53c;--on:#16120a;--deep:#785710;
-  --disp:"Red Hat Display","Avenir Next","Segoe UI",sans-serif;--sans:"Red Hat Text","Avenir Next","Segoe UI",sans-serif;
+  --bg:#F5F6F7;--white:#fff;--ink:#0B0D12;--slate:#6B7280;--soft:#6B7280;--line:#dcdfe4;--black:#0B0D12;
+  --accent:#C8A348;--on:#0B0D12;--deep:#785710;--lit:#dcb95f;
+  --disp:Montserrat,"Avenir Next","Segoe UI",sans-serif;--sans:Inter,"Avenir Next","Segoe UI",sans-serif;
   --gl:max(20px,env(safe-area-inset-left,0px));--gr:max(20px,env(safe-area-inset-right,0px));
   --hdr:calc(var(--l24-h,44px) + env(safe-area-inset-top,0px));--ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding:calc(var(--hdr) + 84px) 0 150px}
-body{margin:0;background:var(--white);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--white);color:var(--ink);font:16.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-family:var(--disp);letter-spacing:-.025em;text-wrap:balance}
-h2{font-size:clamp(32px,4.4vw,54px);line-height:1.06;font-weight:700}
+h2{font-size:clamp(29px,3.7vw,46px);line-height:1.12;font-weight:700}
 .wrap{max-width:1240px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
 .lead{color:var(--soft);font-size:18px;max-width:46ch;margin-top:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:12px;border:1.5px solid transparent;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .2s,background .2s,border-color .2s}
 .btn:active{transform:scale(.98)}
-.b1{background:var(--ink);color:#fff}.b1:hover{background:#2a3038}
+.b1{background:var(--ink);color:#fff}.b1:hover{background:#252a34}
 .b2{background:transparent;border-color:#aab1ba}.b2:hover{border-color:var(--ink)}
+.dk .b2{border-color:#5a616e;color:#fff}.dk .b2:hover{border-color:#fff}.dk :focus-visible{outline-color:var(--lit)}
 .b3{background:var(--accent);color:var(--on)}.b3:hover{filter:brightness(1.07)}
 
-.top{position:sticky;top:var(--hdr);z-index:50;background:#fff;border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
-.logo{display:flex;align-items:center;gap:12px;min-height:48px;text-decoration:none;font:700 19px/1.1 var(--disp);letter-spacing:-.01em;white-space:nowrap}
-.logo img{width:50px;height:50px}
+.top{position:sticky;top:var(--hdr);z-index:50;background:var(--black);color:#fff;border-bottom:1px solid #23262e}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.logo{display:inline-flex;align-items:center;min-height:48px;text-decoration:none;color:#fff;--k:1}
+.logo img{width:calc(112px*var(--k));height:auto}
+.logo>span{border-left:2px solid var(--accent);margin-left:calc(12px*var(--k));padding-left:calc(14px*var(--k));font:700 calc(18px*var(--k))/1 var(--disp);letter-spacing:.02em;white-space:nowrap}
+.logo i{display:flex;align-items:center;gap:calc(9px*var(--k));margin-top:calc(6px*var(--k));font:500 calc(12px*var(--k))/1 var(--disp);letter-spacing:.34em}
+.logo i::before,.logo i::after{content:"";flex:1;height:1.5px;background:var(--accent)}.logo i::after{margin-left:-.34em}
 .top nav{display:flex;align-items:center;gap:30px}
-.top nav a{text-decoration:none;font-weight:500;padding:12px 0;color:var(--soft)}
-.top nav a:hover{color:var(--ink)}
+.top nav a{text-decoration:none;font-weight:500;padding:12px 0;color:#c3c8d0}
+.top nav a:hover{color:#fff}
 .top .btn{min-height:46px;padding:0 20px;font-size:16px}
 @media (max-width:820px){.top nav a{display:none}}
-@media (max-width:380px){.logo{font-size:16px;gap:9px}.logo img{width:42px;height:42px}.top .btn{padding:0 13px;font-size:15px}}
+@media (max-width:520px){.top .wrap{height:68px;gap:10px}.logo{--k:.72}.top .btn{padding:0 13px;font-size:15px}}
 
-.hero{background:linear-gradient(#fbfbfc,#eceef1 62%,#dfe2e6 74%,#eef0f2);overflow:hidden}
-.h-t{--h:clamp(48px,8.4vw,116px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;padding-top:clamp(40px,6vw,80px)}
-.h-r{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:calc(var(--h)*.125 - 7px) 0 calc(var(--h)*.125) 25px}
-h1{font-size:var(--h,64px);line-height:.95;font-weight:800;letter-spacing:-.045em}
+.hero{position:relative;background:linear-gradient(var(--black) 58%,#1b1e26 80%,#0e1016);color:#fff;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(46% 52% at 74% 62%,rgba(200,163,72,.2),rgba(200,163,72,.07) 55%,transparent)}
+.tag{padding-top:clamp(34px,4.6vw,60px);font:italic 500 clamp(12.5px,1.25vw,16px)/1.4 var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--lit)}
+.h-t{--h:clamp(48px,6.5vw,84px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;padding-top:clamp(16px,1.8vw,24px)}
+.h-r{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:calc(var(--h)*.1335 - 8px) 0 calc(var(--h)*.1165) 25px}
+h1{font-size:var(--h,64px);line-height:.95;font-weight:700;letter-spacing:-.04em}
 h1 span{display:block}
-.h-r .cta{margin:0}.h-r .lead{text-wrap:balance}.h-t .lead{margin:0;font-size:19px;color:#434a53}
+.h-r .cta{margin:0}.h-r .lead{text-wrap:balance}.h-t .lead{margin:0;font-size:18px;color:#c3c8d0}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .car{position:relative;width:min(1180px,96%);margin:clamp(30px,4vw,56px) auto 0;padding-bottom:26px}
 .car>img,.car svg{position:relative;display:block;width:100%;height:auto}
-.car::before,.car::after{content:"";position:absolute;border-radius:50%;left:3%;right:2%;bottom:12px;height:9%;background:radial-gradient(closest-side,rgba(12,14,18,.6),transparent)}
-.car::after{left:13%;right:11%;bottom:7%;height:9%;z-index:-1;border-radius:30%;background:rgba(8,10,13,.82);filter:blur(clamp(4px,.8vw,10px))}
+.car::before,.car::after{content:"";position:absolute;border-radius:50%;left:3%;right:2%;bottom:12px;height:9%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent)}
+.car::after{left:13%;right:11%;bottom:7%;height:9%;z-index:-1;border-radius:30%;background:rgba(0,0,0,.9);filter:blur(clamp(4px,.8vw,10px))}
 .car{z-index:0}
 .hero .car>img{animation:arrive 1.5s var(--ease) both}
 @keyframes arrive{from{transform:translateX(-14%)}to{transform:none}}
-.svc{background:#fff;border-bottom:1px solid var(--line)}
-.svc .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-.svc a{display:block;padding:26px 24px 28px;text-decoration:none;border-left:1px solid var(--line);transition:background .25s;box-shadow:inset 0 3px 0 transparent}
-.svc a:first-child{padding-left:0;border-left:0}
-.svc a:hover b{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:6px}
-.svc b{display:block;font:700 21px/1.2 var(--disp);letter-spacing:-.015em}
-.svc span{display:block;color:var(--soft);font-size:16px;line-height:1.45;margin-top:6px}
+.svc{background:var(--bg);border-bottom:1px solid var(--line)}
+.svc .wrap{display:grid;grid-template-columns:repeat(6,1fr);padding-top:34px;padding-bottom:34px}
+.svc a{display:block;padding:6px 10px;text-align:center;text-decoration:none;border-left:1px solid #c9cdd4}
+.svc a:first-child{border-left:0}
+.ic{width:52px;height:52px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ic .g{stroke:var(--accent)}.ic .gf{fill:var(--accent);stroke:none}.ic .kf{fill:var(--ink);stroke:none}
+.svc .ic{transition:transform .3s var(--ease)}.svc a:hover .ic{transform:translateY(-4px)}
+.svc b{display:block;font:700 16.5px/1.25 var(--disp);margin-top:10px}
+.svc span{display:block;color:#59606c;font-size:15px;line-height:1.4;margin-top:5px;text-wrap:balance}
 @media (max-width:820px){
- .h-t{--h:clamp(46px,15vw,92px);grid-template-columns:minmax(0,1fr);gap:20px}.h-r{padding:0;gap:24px}
+ .h-t{--h:clamp(38px,12.6vw,84px);grid-template-columns:minmax(0,1fr);gap:20px}.h-r{padding:0;gap:24px}
  .h-t .lead{font-size:18px}.cta .btn{flex:1;padding:0 12px}
  .car{width:100%;margin-top:30px}.car::after{bottom:21px}
- .svc .wrap{grid-template-columns:1fr 1fr;padding:0}
- .svc a,.svc a:first-child{padding:20px var(--gl);border-left:0;border-bottom:1px solid var(--line)}
- .svc a:nth-child(even){border-left:1px solid var(--line)}.svc a:nth-child(n+3){border-bottom:0}
- .svc b{font-size:19px}
+ .svc .wrap{grid-template-columns:repeat(3,1fr);padding:0}
+ .svc a{padding:24px 10px;border-bottom:1px solid var(--line)}.svc a:nth-child(3n+1){border-left:0}.svc a:nth-child(n+4){border-bottom:0}
 }
+@media (max-width:560px){.svc .wrap{grid-template-columns:1fr 1fr}.svc a:nth-child(n){border-left:0;border-bottom:1px solid var(--line)}.svc a:nth-child(even){border-left:1px solid var(--line)}.svc a:nth-child(n+5){border-bottom:0}}
 section{scroll-margin-top:0}
+.why{list-style:none;margin:clamp(56px,7vw,96px) 0 0;padding:34px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:24px 44px}
+.why li{display:grid;grid-template-columns:34px 1fr;gap:14px}.why svg{width:34px;height:34px}
+.why b{display:block;font:700 19px/1.75 var(--disp)}.why span{color:var(--soft)}
+@media (max-width:820px){.why{grid-template-columns:minmax(0,1fr)}}
 .how{padding:clamp(72px,9vw,128px) 0}
 .how-g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:center}
 .how-g>img{border-radius:18px;width:100%;height:auto;aspect-ratio:1;filter:saturate(.45);object-fit:cover;object-position:42% 50%}
 .steps{list-style:none;margin:34px 0 0;padding:0}
 .steps li{display:grid;grid-template-columns:52px 1fr;padding:22px 0;border-top:1px solid var(--line)}
-.steps li>span{font:700 22px/1.3 var(--disp);color:var(--deep)}
-.steps b{font:700 22px/1.3 var(--disp);letter-spacing:-.015em}
+.steps li>span{font:700 20px/1.35 var(--disp);color:var(--deep)}
+.steps b{font:700 20px/1.35 var(--disp);letter-spacing:-.015em}
 .steps p{color:var(--soft);margin-top:4px}
 @media (max-width:820px){.how-g{grid-template-columns:minmax(0,1fr)}.how-g>img{order:2;aspect-ratio:4/3}}
 
-.sell{position:relative;background:#0c0d0f;color:#fff;overflow:hidden}
+.sell{position:relative;background:var(--black);color:#fff;overflow:hidden}
 .sell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 45%}
-.sell::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(8,9,11,.94) 10%,rgba(8,9,11,.72) 40%,rgba(8,9,11,0) 72%)}
+.sell::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(11,13,18,.94) 10%,rgba(11,13,18,.72) 40%,rgba(11,13,18,0) 72%)}
 .sell .wrap{position:relative;z-index:1;display:flex;justify-content:flex-end;align-items:center;min-height:min(600px,70vh)}
 .sell .wrap>div{width:min(430px,100%);padding:70px 0}
 .sell .lead{color:#c9ced5}
-@media (max-width:820px){.sell img{height:62%;object-position:26% 50%}.sell::after{background:linear-gradient(rgba(12,13,15,0) 26%,#0c0d0f 60%)}.sell .wrap{align-items:flex-end;min-height:600px}.sell .wrap>div{padding:0 0 60px}}
+@media (max-width:820px){.sell img{height:62%;object-position:26% 50%}.sell::after{background:linear-gradient(rgba(11,13,18,0) 26%,#0B0D12 60%)}.sell .wrap{align-items:flex-end;min-height:600px}.sell .wrap>div{padding:0 0 60px}}
 
-.pro{background:var(--bg);padding:clamp(72px,9vw,128px) 0;overflow:hidden}
+.pro,.card{--soft:#59606c}.pro{background:var(--bg);padding:clamp(72px,9vw,128px) 0;overflow:hidden}
 .pro-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:26px 40px}
 .tabs{display:inline-grid;grid-template-columns:1fr 1fr;background:#e1e4e8;border-radius:12px;padding:4px}
 .tabs button,.opts button{border:0;background:none;min-height:48px;padding:0 22px;border-radius:9px;font-weight:600;color:#3d444d;transition:background .2s,color .2s}
@@ -121,7 +133,7 @@ section{scroll-margin-top:0}
 .prog div{height:4px;border-radius:4px;background:#e4e7ea;margin-top:10px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .4s var(--ease)}
 #step{padding:26px 0 6px}
-#step h3{font-size:clamp(24px,2.6vw,32px);line-height:1.15;outline:0;margin-bottom:22px}
+#step h3{font-size:clamp(22px,2.3vw,28px);line-height:1.15;outline:0;margin-bottom:22px}
 .fine{color:var(--soft);max-width:44ch}
 fieldset{border:0;padding:0;margin:0;min-width:0}legend,label.f{display:block;padding:0;font-weight:600;margin-bottom:9px}
 .fs{display:grid;align-items:end;grid-template-columns:1fr 1fr;gap:24px 14px}
@@ -131,8 +143,8 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend,label.f{display:block;pa
 .pick>div,.chips>div{position:relative;display:grid}
 .pick input,.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
 .chips label{display:grid;place-items:center;min-height:48px;padding:0 18px;border:1.5px solid #b9c0c8;border-radius:12px;font-weight:500;line-height:1.2}
-.pick label{border:1.5px solid #b9c0c8;border-radius:14px;padding:18px 20px;font:700 20px/1.25 var(--disp);letter-spacing:-.01em}
-.pick label span{display:block;font:400 16px/1.4 var(--sans);letter-spacing:0;color:var(--soft);margin-top:5px}
+.pick label{border:1.5px solid #b9c0c8;border-radius:14px;padding:18px 20px;font:700 18px/1.3 var(--disp)}
+.pick label span{display:block;font:400 15px/1.4 var(--sans);letter-spacing:0;color:var(--soft);margin-top:5px}
 .pick input:hover+label,.chips input:hover+label{border-color:var(--ink)}
 .pick input:checked+label,.chips input:checked+label{background:var(--ink);border-color:var(--ink);color:#fff}
 .pick input:checked+label span{color:#c9ced5}
@@ -153,38 +165,41 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 
 footer{background:var(--black);color:#b9bfc7;padding:56px 0 110px}
 .ft{display:grid;grid-template-columns:auto 1fr auto;gap:28px 36px;align-items:center}
-.ft img{width:92px;height:92px}
-.ft b{display:block;color:#fff;font:700 26px/1.2 var(--disp);letter-spacing:-.02em}
+.ft .logo{--k:1.25}.ft>div{border-left:1px solid #2b2f35;padding-left:36px}
+.ft b{display:block;color:#fff;font:600 20px/1.4 var(--disp)}
 .ft a{display:inline-flex;align-items:center;min-height:48px;color:#fff;font-weight:600;text-underline-offset:5px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
 .slot{border-top:1px solid #2b2f35;margin-top:36px;padding-top:22px;font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px}
-@media (max-width:820px){.ft{grid-template-columns:auto 1fr}.ft a{grid-column:1/-1}footer{padding-bottom:170px}}
+@media (max-width:820px){.ft{grid-template-columns:minmax(0,1fr);justify-items:start}.ft>div{border:0;padding:0}.ft .logo{--k:1}footer{padding-bottom:170px}}
 .mob{display:none}
 @media (max-width:760px){.mob{position:fixed;z-index:60;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px var(--gr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gl);background:#fff;border-top:1px solid var(--line);transition:transform .3s,visibility .3s}.asking .l24-fab{visibility:hidden}.mob.off{transform:translateY(100%);visibility:hidden}.mob .btn{min-height:50px;padding:0 8px}.l24-note{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}}
-@media (max-width:350px){.logo{font-size:14.5px;gap:7px}.logo img{width:36px;height:36px}.top .btn{padding:0 10px;font-size:14.5px}.top .wrap{gap:8px}.opts{gap:6px}.opts button{font-size:15px;padding:0 4px}}
+@media (max-width:350px){.logo{--k:.57}.top .btn{padding:0 10px;font-size:14.5px}.top .wrap{gap:8px}.opts{gap:6px}.opts button{font-size:15px;padding:0 4px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="logo" href="#home"><img src="/p/qstm4h-trusted-key-auto/img/logo.webp" alt="" width="50" height="50"><span>Trusted Key Auto</span></a>
-  <nav aria-label="Main"><a href="#how">How it works</a><a href="#sell">Sell your car</a><a href="#protect">Tint and film</a><button class="btn b1" type="button" data-l24-contact="Message Trusted Key Auto">Message us</button></nav>
+<header class="top dk"><div class="wrap">
+  <a class="logo" href="#home" aria-label="Trusted Key Auto, home"><img src="/p/qstm4h-trusted-key-auto/img/mark.webp" alt="" width="346" height="129"><span>TRUSTED KEY<i>AUTO</i></span></a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#sell">Sell your car</a><a href="#protect">Tint and film</a><button class="btn b2" type="button" data-l24-contact="Message Trusted Key Auto">Message us</button></nav>
 </div></header>
 
 <main>
-<section class="hero" id="home">
+<section class="hero dk" id="home">
+  <p class="wrap tag">Your trusted auto broker</p>
   <div class="wrap h-t">
     <h1 data-l24-edit="Headline">Right car. Right price.</h1>
-    <div class="h-r"><p class="lead" data-l24-edit="Tagline">Your auto broker in the GTA. Tell us the car you want, any brand. We find it and negotiate the price for you.</p>
+    <div class="h-r"><p class="lead" data-l24-edit="Tagline">Tell us the car you want, any brand. We find it and negotiate the price for you, across the GTA.</p>
     <div class="cta"><a class="btn b3" href="#brief" data-need="buy">Find my car</a><a class="btn b2" href="#brief" data-need="sell">Sell my car</a></div></div>
   </div>
   <div class="car"><img src="/p/qstm4h-trusted-key-auto/img/car.webp" srcset="/p/qstm4h-trusted-key-auto/img/car-s.webp 1000w, /p/qstm4h-trusted-key-auto/img/car.webp 1800w" sizes="(max-width:820px) 112vw, 1180px" width="1800" height="549" alt="Silver two-door car, side view" fetchpriority="high"></div>
 </section>
 
 <nav class="svc" aria-label="Services"><div class="wrap">
-  <a href="#brief" data-need="buy"><b>Buy</b><span>We find the car and negotiate</span></a>
-  <a href="#brief" data-need="sell"><b>Sell</b><span>Tell us what you drive today</span></a>
-  <a href="#protect" data-tab="ppf"><b>Paint protection</b><span>Clear film for your paint</span></a>
-  <a href="#protect" data-tab="tint"><b>Window tint</b><span>Less glare, more privacy</span></a>
+  <a href="#brief" data-need="buy"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M10 24l4-10q1-3 4-3h16q3 0 4 3l4 10M9 25h34q3 0 3 4v11h-7v-4H13v4H6V29q0-4 3-4ZM9 21H5M43 21h4"/><path class="g" d="M12 30l5 1M40 30l-5 1"/></svg><b>Buy a car</b><span>We find it and negotiate</span></a>
+  <a href="#brief" data-need="sell"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M28 9h13q2 0 2 2v13q0 2-1 3L26 43q-2 2-4 0L9 30q-2-2 0-4L25 10q1-1 3-1Z"/><circle class="g" cx="35" cy="17" r="2.6"/></svg><b>Sell a car</b><span>Go over your options</span></a>
+  <a href="#brief" data-need="trade"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M18 17h28M38 9l8 8-8 8"/><path class="g" d="M34 35H6M14 27l-8 8 8 8"/></svg><b>Trade in</b><span>Swap yours for the next one</span></a>
+  <a href="#protect" data-tab="ppf"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 6c5 4 11 5 16 5v14c0 10-7 17-16 21-9-4-16-11-16-21V11c5 0 11-1 16-5Z"/><path class="g" d="M19 26l5 5 9-10"/></svg><b>PPF</b><span>Paint protection film</span></a>
+  <a href="#brief" data-need="detail"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path class="g" d="M21 15c1 10 4 13 14 15-10 2-13 5-14 15-1-10-4-13-14-15 10-2 13-5 14-15Z"/><path class="gf" d="M35 4c.6 5 2 6.400 7 7-5 .6-6.400 2-7 7-.6-5-2-6.400-7-7 5-.6 6.400-2 7-7ZM45 17c.5 4 1.500 5 5 5.500-3.500.5-4.500 1.500-5 5.500-.5-4-1.500-5-5-5.500 3.500-.5 4.500-1.500 5-5.500Z"/><path class="kf" d="M41 36c.5 4 1.500 5 5 5.500-3.500.5-4.500 1.500-5 5.500-.5-4-1.500-5-5-5.500 3.500-.5 4.500-1.500 5-5.500Z"/></svg><b>Detailing &amp; care</b><span>Inside, outside or both</span></a>
+  <a href="#protect" data-tab="tint"><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="19"/><g class="gf"><circle cx="17.500" cy="26" r="2.700"/><circle cx="26" cy="26" r="2.700"/><circle cx="34.500" cy="26" r="2.700"/></g></svg><b>More services</b><span>Window tint and more</span></a>
 </div></nav>
 
 <section class="how" id="how"><div class="wrap how-g">
@@ -195,11 +210,12 @@ footer{background:var(--black);color:#b9bfc7;padding:56px 0 110px}
     <li><span aria-hidden="true">3</span><div><b>You save</b><p>You skip the back-and-forth and drive the right car at the right price.</p></div></li>
   </ol></div>
   <img loading="lazy" src="/p/qstm4h-trusted-key-auto/img/m5.jpg" width="1500" height="917" alt="White sedan driving on a city road">
-</div></section>
+</div>
+<div class="wrap"><ul class="why"><li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="var(--accent)"/><path d="M10 17.500l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Trust first</b><span>Transparent, honest, and in your best interest.</span></div></li><li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="var(--accent)"/><path d="M10 17.500l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Full service</b><span>One trusted partner for all your car needs.</span></div></li><li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="var(--accent)"/><path d="M10 17.500l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Value driven</b><span>The right options at the right price.</span></div></li></ul></div></section>
 
-<section class="sell" id="sell"><img loading="lazy" src="/p/qstm4h-trusted-key-auto/img/camry.jpg" alt="Dark grey sedan parked at night"><div class="wrap"><div>
-  <h2>Selling your car?</h2><p class="lead">Send us the year, make, model and kilometres. We’ll go over your options with you.</p>
-  <div class="cta"><a class="btn b3" href="#brief" data-need="sell">Sell my car</a></div>
+<section class="sell dk" id="sell"><img loading="lazy" src="/p/qstm4h-trusted-key-auto/img/camry.jpg" alt="Dark grey sedan parked at night"><div class="wrap"><div>
+  <h2>Selling or trading in?</h2><p class="lead">Send us the year, make, model and kilometres. We’ll go over your options with you.</p>
+  <div class="cta"><a class="btn b3" href="#brief" data-need="sell">Sell my car</a><a class="btn b2" href="#brief" data-need="trade">Trade it in</a></div>
 </div></div></section>
 
 <section class="pro" id="protect"><div class="wrap">
@@ -232,7 +248,7 @@ footer{background:var(--black);color:#b9bfc7;padding:56px 0 110px}
   </div>
 </div></section>
 </main>
-<footer><div class="wrap"><div class="ft"><img src="/p/qstm4h-trusted-key-auto/img/logo.webp" alt="Trusted Key Auto logo" width="92" height="92"><div><b>We find. We negotiate. You save.</b>Serving the Greater Toronto Area</div><a href="https://www.instagram.com/trustedkeyauto/" target="_blank" rel="noopener">@trustedkeyauto on Instagram</a></div>
+<footer class="dk"><div class="wrap"><div class="ft"><a class="logo" href="#home" aria-label="Trusted Key Auto, back to top"><img src="/p/qstm4h-trusted-key-auto/img/mark.webp" alt="" width="346" height="129"><span>TRUSTED KEY<i>AUTO</i></span></a><div><b>We find. We negotiate. You save.</b>Serving the Greater Toronto Area</div><a href="https://www.instagram.com/trustedkeyauto/" target="_blank" rel="noopener">@trustedkeyauto on Instagram</a></div>
 <div class="slot"><span>Your phone number, hours and dealer registration go here.</span><span>Sample photos. We’ll use yours.</span></div></div></footer>
 <div class="mob"><button class="btn b2" type="button" data-l24-contact="Message Trusted Key Auto">Message us</button><a class="btn b3" href="#brief" data-need="buy">Find my car</a></div>
 
@@ -286,11 +302,17 @@ footer{background:var(--black);color:#b9bfc7;padding:56px 0 110px}
     {h:'Price and timing',f:[{k:'hope',q:'Price you have in mind',t:'num',ph:'$22,000',l:'Hoping for'},{k:'offer',q:'Best offer so far',t:'num',ph:'None yet',l:'Best offer'},
       {k:'stage',q:'Right now I’m',o:['Checking its value','Listed already','Ready to sell'],w:1,l:'Stage'},{k:'when',q:'When do you want it sold?',o:['This week','This month','1 to 3 months','No rush'],w:1,l:'Timing'},
       {k:'next',q:'Need another car after?',o:['Yes','No'],w:1,l:'Buying next'},{k:'ncar',q:'What would you like next?',t:'text',ph:'Something bigger, around $35k',l:'Next car',w:1,c:is('next','Yes')}]},CONTACT]},
+   trade:{tag:'Wants to trade in',s:[]},
+   detail:{tag:'Detailing',s:[CAR('Which car is it for?'),
+    {h:'What does it need?',f:[{k:'area',q:'Where?',o:['Inside','Outside','Both'],w:1,l:'Detail'},{k:'state',q:'How is it now?',o:['Pretty clean','Everyday dirt','Needs a deep clean'],w:1,l:'Now'},{k:'spot',q:'Anything to focus on?',t:'text',ph:'Pet hair, stains, swirl marks…',w:1,l:'Focus on'},{k:'ppfToo',q:'Protect the paint too?',o:['Yes','No'],w:1,l:'Film too'},{k:'when',q:'When?',o:['This week','This month','No rush'],w:1,l:'Timing'}]},CONTACT]},
    ppf:{tag:'Paint protection',s:[CAR('Which car is it for?'),
     {h:'What would you like covered?',f:[{k:'cov',q:'Coverage',o:['Bumper','Full front','Full body','Not sure'],w:1},{k:'age',q:'How new is the paint?',o:['Brand new','Under 3 years','Older'],w:1,l:'Paint age'},{k:'chips',q:'Any chips or scratches now?',o:['No','A few','Yes'],w:1,l:'Chips now'},{k:'tintToo',q:'Tint the windows too?',o:['Yes','No'],w:1,l:'Tint too'},{k:'when',q:'When?',o:['This week','This month','No rush'],w:1,l:'Timing'}]},CONTACT]},
    tint:{tag:'Window tint',s:[CAR('Which car is it for?'),
     {h:'What would you like tinted?',f:[{k:'win',q:'Windows',o:['Rear only','Front and rear','Not sure'],w:1},{k:'shade',q:'Shade',o:['Light','Medium','Dark','Not sure'],w:1},{k:'old',q:'Old tint to remove?',o:['Yes','No'],w:1,l:'Old tint'},{k:'ppfToo',q:'Protect the paint too?',o:['Yes','No'],w:1,l:'Film too'},{k:'when',q:'When?',o:['This week','This month','No rush'],w:1,l:'Timing'}]},CONTACT]}};
-  var NEED=[['buy','Buy a car','Find it and negotiate the price'],['sell','Sell my car','Go over what it’s worth and your options'],['ppf','Protect my paint','Clear paint protection film'],['tint','Tint my windows','Light, medium or dark']];
+  /* trade-in = their car + its condition + what they want next, with the same questions as buy and sell */
+  F.trade.s=[{h:'Which car are you trading in?',f:F.sell.s[0].f.map(function(f){return f.k==='car'?Object.assign({},f,{l:'Trading in'}):f})},F.sell.s[1],
+    {h:'What would you like next?',f:F.buy.s[0].f.slice(0,3).concat(F.buy.s[1].f.slice(0,2),{k:'when',q:'When do you want to switch?',o:['This week','This month','1 to 3 months','No rush'],w:1,l:'Timing'})},CONTACT];
+  var NEED=[['buy','Buy a car','Find it and negotiate the price'],['sell','Sell my car','Go over what it’s worth and your options'],['trade','Trade in my car','Swap it for your next one'],['ppf','Protect my paint','Clear paint protection film'],['detail','Detail my car','Inside, outside or both'],['tint','Tint my windows','Light, medium or dark']];
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function radios(name,opts,cur,cb,cls){var b=el('div',cls);opts.forEach(function(o,i){var v=[].concat(o),id='r-'+name+i,d=el('div'),n=el('input'),l=el('label',null,v[1]||v[0]);n.type='radio';n.name=name;n.id=id;n.value=v[0];n.checked=cur===v[0];l.htmlFor=id;if(v[2])l.appendChild(el('span',null,v[2]));n.onchange=function(){cb(v[0])};d.appendChild(n);d.appendChild(l);b.appendChild(d)});return b}
   function live(){return F[need].s.reduce(function(a,s){return a.concat(s.f)},[]).filter(function(f){return !f.c||f.c()})}
@@ -322,10 +344,10 @@ footer{background:var(--black);color:#b9bfc7;padding:56px 0 110px}
 })();
 </script>
 <script>window.L24CFG={name:"Trusted Key Auto",instagram:"https://www.instagram.com/trustedkeyauto/",
- added:"your logo, your services and your promise",
+ added:"your logo, your brand colours and all your services",
  noteOpen:"We like “Right car. Right price.”",noteRest:"so we built Trusted Key Auto a clean website around it. It asks buyers and sellers the questions you repeat every day, so you call back with every detail in hand.",
- checklist:["Designed around your logo and tagline","Buying, selling, film and tint in one place","Asks budget, stage, timing and trade-in for you","Works on every phone"],
- swatches:[{name:"Original",dot:"#d3a53c",vars:{"--accent":"#d3a53c","--on":"#16120a","--deep":"#785710"}},{name:"Royal blue",dot:"#2257c4",vars:{"--accent":"#2257c4","--on":"#ffffff","--deep":"#1c4aa8"}},{name:"British green",dot:"#1d6b4a",vars:{"--accent":"#1d6b4a","--on":"#ffffff","--deep":"#175a3e"}},{name:"Signal red",dot:"#c22a2a",vars:{"--accent":"#c22a2a","--on":"#ffffff","--deep":"#a32020"}}]};</script>
+ checklist:["Built to your brand guide: logo, colours and fonts","Buy, sell, trade, PPF, detailing and tint in one place","Asks budget, stage, timing and trade-in for you","Works on every phone"],
+ swatches:[{name:"Brand gold",dot:"#C8A348",vars:{"--accent":"#C8A348","--on":"#0B0D12","--deep":"#785710","--lit":"#dcb95f"}},{name:"Light gold",dot:"#E3C983",vars:{"--accent":"#E3C983","--on":"#0B0D12","--deep":"#785710","--lit":"#E3C983"}},{name:"Slate",dot:"#6B7280",vars:{"--accent":"#6B7280","--on":"#ffffff","--deep":"#4b5260","--lit":"#aab0bb"}}]};</script>
 <!-- ===== Launch24 preview layer (shared, do not edit). Needs window.L24CFG defined BEFORE this block. ===== -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Onest:wght@400;500;600&display=swap">
 <style>
