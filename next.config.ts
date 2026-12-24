@@ -8,8 +8,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        // Preview photos: keep them out of search results too.
-        source: "/p/:slug/img/:file*",
+        // Preview photos, scripts and fonts: keep them out of search results too.
+        source: "/p/:slug/:file+",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];
