@@ -204,7 +204,7 @@ Newest first. Superseded entries are kept.
 - **Social pages (owner to do):** create LinkedIn, X, Instagram, Facebook and Reddit profiles with the handle `launch24ca` (check availability) and fill them in from `brand/social/README.md`; then add them to the Google Business Profile.
 - **Trusted Key Auto preview live until 2027-01-06** (`/p/qstm4h-trusted-key-auto`): phone number, hours and dealer registration are unknown (the brand guide only shows a placeholder 555 number, and `trustedkeyauto.ca` returned 404 with no email set up on 2026-12-24); ask for the original logo file (ours is cut from the brand sheet image); confirm OMVIC registration and whether they do film and tint themselves before a real launch.
 - **Lumiere Loft preview live until 2027-01-06** (`/p/5wc1xk-lumiere-loft`): play the two TikTok videos on a normal phone or laptop (TikTok rate-limits our test server, so only the three Instagram ones were confirmed playing). Confirm with them whether tables and chairs are included (Eventective says yes, Tagvenue says extra).
-- **10 previews live until 2026-12-29** (`src/previews/index.ts`; first window ran out 2026-11-09 with none sent, reopened 2026-12-15 after re-checking all 10 still have no website). The previews still show October review counts. Check the Stripe Payment Link is in CAD and collects name, phone and business name.
+- **10 previews live until 2027-01-31** (extended 2026-12-24 at the owner's request; `src/previews/index.ts`; first window ran out 2026-11-09 with none sent, reopened 2026-12-15 after re-checking all 10 still have no website). The previews still show October review counts. Check the Stripe Payment Link is in CAD and collects name, phone and business name.
 - **Lead search needs a Google Places API key:** create one in Google Cloud (Places API (New) enabled, restricted to that API), add it to the Claude cloud environment as `GOOGLE_PLACES_API_KEY`.
 - **Send outreach email as hi@launch24.ca:** the connected Gmail is the owner's personal account. Add hi@launch24.ca under Gmail → Settings → Accounts → "Send mail as" (needs that mailbox's SMTP details) or connect a Google Workspace account for launch24.ca.
 - **Google Business Profile (owner to do in the GBP app):** replace the old yellow logo, cover and post images with the Night Shift ones, rename to plain "Launch24" (tagline in the name risks suspension), replace "Canada"/"Ontario" service areas with real cities, upload logo/cover, add services/product/posts with the `gbp_*` links. Steps: `brand/google-business-profile/README.md`.
@@ -216,6 +216,7 @@ Newest first. Superseded entries are kept.
 - Confirm Resend sending domain `launch24.ca` is verified so lead emails deliver.
 
 ## 8. Change log
+- 2026-12-24 — Extended the first 10 previews from 2026-12-29 to 2027-01-31.
 - 2026-12-24 — All 13 previews and the kit: the price box now says the first year of domain, hosting and care is included, and what it costs after.
 - 2026-12-24 — Site fonts (Bricolage Grotesque, Onest, JetBrains Mono) bundled in `src/app/fonts/`; no more build-time download.
 - 2026-12-24 — New offer on the pricing card, FAQ (new "What happens after the first year?") and /terms: first year of domain, hosting and care included, then $299/year or $30/month + HST. Stripe care plan links created. Client sites now go on Cloudflare.
