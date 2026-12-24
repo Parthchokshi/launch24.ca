@@ -3,7 +3,7 @@ import { LeadForm } from "@/components/new/LeadForm";
 import { contact } from "@/lib/contact";
 import { faqs } from "@/lib/faqs";
 import { guaranteeSentence } from "@/lib/guarantee";
-import { launchPackageIncludes, launchPackagePriceLabel, pricing } from "@/lib/pricing";
+import { formatCad, launchPackageIncludes, launchPackagePriceLabel, pricing } from "@/lib/pricing";
 import { proof } from "@/lib/proof";
 import Link from "next/link";
 
@@ -98,6 +98,10 @@ export function PricingAndGuarantee() {
               </li>
             ))}
           </ul>
+          <p className="note">
+            After the first year, keep the care plan for {formatCad(pricing.careYearly)} a year or{" "}
+            {formatCad(pricing.careMonthly)} a month + HST, or take your site with you.
+          </p>
           <p className="note">
             Bigger project? <a href="#quote">Get a custom quote</a>.
           </p>

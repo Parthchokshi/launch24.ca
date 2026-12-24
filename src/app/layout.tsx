@@ -1,31 +1,37 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
-import { Bricolage_Grotesque, JetBrains_Mono, Onest } from "next/font/google";
+import localFont from "next/font/local";
 import { UtmCapture } from "@/components/UtmCapture";
 import { contact } from "@/lib/contact";
 import { ga4MeasurementId, googleAdsTagId } from "@/lib/ads";
 import { siteConfig } from "@/lib/seo";
 import "./globals.css";
 
-// NEW design fonts. (The old design's font, Hanken Grotesk, loads only with the old design: src/components/old/font.ts)
-const bricolage = Bricolage_Grotesque({
+// NEW design fonts, bundled (src/app/fonts) because downloading them from Google kept failing Vercel builds.
+// The old design's font, Hanken Grotesk, loads only with the old design: src/components/old/font.ts
+const bricolage = localFont({
+  src: [
+    { path: "./fonts/BricolageGrotesque-latin.woff2", weight: "600" },
+    { path: "./fonts/BricolageGrotesque-latin.woff2", weight: "800" },
+  ],
   variable: "--font-bricolage",
-  subsets: ["latin"],
-  weight: ["600", "800"],
   display: "swap",
 });
 
-const onest = Onest({
+const onest = localFont({
+  src: "./fonts/Onest-latin.woff2",
   variable: "--font-onest",
-  subsets: ["latin"],
+  weight: "100 900",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const jetbrainsMono = localFont({
+  src: [
+    { path: "./fonts/JetBrainsMono-latin.woff2", weight: "400" },
+    { path: "./fonts/JetBrainsMono-latin.woff2", weight: "500" },
+  ],
   variable: "--font-jbmono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
   display: "swap",
 });
 
