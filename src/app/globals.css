@@ -380,7 +380,8 @@ html:has(.design-new) {
 
 @media (min-width: 880px) {
   .design-new .hgrid {
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 56px;
   }
 }
 
@@ -394,6 +395,25 @@ html:has(.design-new) {
   font-style: normal;
   color: var(--gold);
   text-shadow: 0 0 40px color-mix(in srgb, var(--gold) 40%, transparent);
+}
+
+/* two columns: size the headline to its column (three lines), not the window */
+@media (min-width: 880px) {
+  .design-new .hero h1 {
+    font-size: clamp(42px, 5vw, 55px);
+    line-height: 1.04;
+  }
+  .design-new .hero h1 em,
+  .design-new .hero h1 .keep {
+    white-space: nowrap;
+  }
+  /* the glow sits behind the dial instead of the page corner */
+  .design-new .hero::before {
+    right: -8%;
+    top: 50%;
+    width: 56%;
+    transform: translateY(-50%);
+  }
 }
 
 .design-new .hero .sub {
@@ -451,6 +471,16 @@ html:has(.design-new) {
     grid-template-columns: 1fr 1.5fr 1fr;
     gap: 12px;
     margin-top: 30px;
+  }
+}
+
+/* narrow two-column hero: three buttons don't fit in one row, so stack like phones */
+@media (min-width: 880px) and (max-width: 1099px) {
+  .design-new .hero .ctas {
+    grid-template-columns: 1.5fr 1fr;
+  }
+  .design-new .hero .ctas > :first-child {
+    grid-column: 1 / -1;
   }
 }
 
@@ -561,7 +591,7 @@ html:has(.design-new) {
 
 @media (min-width: 880px) {
   .design-new .dial {
-    max-width: 440px;
+    max-width: 400px;
   }
 }
 
