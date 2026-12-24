@@ -24,7 +24,7 @@ const cfg={name:"Izzi's Bubble Tea + Corndogs",phone:'(705) 741-2990',tel:'+1705
 noteOpen:"This is a whole new look for Izzi's",noteRest:"with a new logo, new colours and your real menu poured in. Scroll slowly and watch the cup.",
 checklist:['A new logo: one i is a straw, the other is a corndog','A 3D cup that pours and refills for 33 drinks','A corndog that changes its coating, all eight of them','51 menu items from your order page','Works on every phone'],
 swatches:[{name:'Guava',dot:'#F5537F',vars:{'--accent':'#F5537F'}},{name:'Mango',dot:'#F98A1C',vars:{'--accent':'#F98A1C'}},{name:'Matcha',dot:'#93B04C',vars:{'--accent':'#93B04C'}},{name:'Taro',dot:'#A98BE6',vars:{'--accent':'#A98BE6'}}]};
-const html=`<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+let html=`<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
 <title>Izzi’s Bubble Tea + Corndogs, Peterborough</title><meta name="description" content="Bubble tea and Korean corndogs at 1135 Lansdowne St W, Peterborough. See the full menu and order for pickup."><meta name="theme-color" content="#F5537F">
 <link rel="icon" type="image/svg+xml" href="${BASE}/img/icon.svg"><link rel="preload" as="font" type="font/woff2" crossorigin href="${BASE}/fonts/bodoni-i.woff2"><link rel="modulepreload" href="${BASE}/izzis.js">
 <style>${fs.readFileSync(__dirname+'/style.css','utf8').replaceAll('BASE',BASE)}.logo .s{fill:inherit;stroke:var(--milk);transition:stroke .6s}.logo .a .s{fill:inherit}body.ink .head .logo .s{stroke:var(--syrup)}</style></head><body>
@@ -55,4 +55,5 @@ ${layer}</body></html>`;
 const out=repo+'public/p/'+SLUG;fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+'/img/icon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#F5537F"/><circle cx="37" cy="15" r="8.5" fill="#2A0D12"/><path d="M27 27h12l-7 30H20z" fill="#FFF4E4"/></svg>');
 fs.writeFileSync(repo+'src/previews/sites/'+SLUG+'.html',html);
 require('esbuild').buildSync({entryPoints:[__dirname+'/page.js'],bundle:true,minify:true,format:'esm',outfile:out+'/izzis.js'});
+{const f=out+'/izzis.js',v=require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8);html=html.replaceAll('/izzis.js"','/izzis.js?v='+v+'"');fs.writeFileSync(repo+"src/previews/sites/"+SLUG+".html",html)}
 console.log(html.length,fs.statSync(out+'/izzis.js').size);

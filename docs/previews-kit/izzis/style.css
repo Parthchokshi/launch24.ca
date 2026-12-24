@@ -51,7 +51,6 @@ body.lt .hfoot{color:var(--milk)}body.lt .pick [aria-pressed=true] i{box-shadow:
 body:not(.room):not(.lt):not(.ink) .head nav a:not(.btn){color:var(--syrup)}
 body.nogl .course{grid-template-columns:0 minmax(0,900px)}
 body.dk .hero h1{color:var(--syrup)}body.dk:not(.room) .head .logo .a{fill:var(--syrup)}body.dk:not(.room) .head .logo .s{stroke:var(--syrup)}body.dk:not(.room) .head .logo .b{fill:#C21F50}
-.it.gone,.ch.gone{opacity:0}
 .it.edge,.ch.edge{-webkit-mask:linear-gradient(transparent calc(var(--m) - 14px),#000 calc(var(--m) + 14px));mask:linear-gradient(transparent calc(var(--m) - 14px),#000 calc(var(--m) + 14px))}
 /* menu */
 .menu{padding-top:12svh}
@@ -146,3 +145,6 @@ body.nogl .back{background:url(BASE/img/cup.webp) 88% 46%/auto 74% no-repeat}
 .l24-bar{opacity:.999}
 /* phones: the top bar already has this button, so the floating one steps aside in the menu */
 @media(max-width:860px){.l24-fab{transition:opacity .3s,visibility .3s}.room .l24-fab{opacity:0;visibility:hidden}}
+/* slanted letters poke out of the box; keep them inside so the fade covers them (WebKit left a speck) */
+.course .ch,.course .it{margin-left:-14px;padding-left:14px}
+.it.gone,.ch.gone{opacity:0;-webkit-mask:none;mask:none}

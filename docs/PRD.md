@@ -222,6 +222,7 @@ Newest first. Superseded entries are kept.
 - Confirm Resend sending domain `launch24.ca` is verified so lead emails deliver.
 
 ## 8. Change log
+- 2026-12-24 — Izzi's preview: jumps hold their spot when the phone toolbar resizes and a light touch no longer stops them short; script address is versioned (`izzis.js?v=`) so phones don't reuse an old copy; removed the stray dot iPhones showed. Checked in WebKit.
 - 2026-12-24 — Izzi's preview: "Goes with" links, menu tabs and Visit now land exactly on the item or heading (they stopped about 180px early or drifted with the phone toolbar); floating "Make it yours" hidden over the menu on phones (the top bar still has it).
 - 2026-12-24 — Izzi's preview: footer centred.
 - 2026-12-24 — Izzi's preview: cup no longer overlaps tabs or text, easier-to-read Bodoni cut, letters no longer clipped on iPhone, dark headline on light colours, reviews redesigned with speech bubbles and a one-time heart burst.
