@@ -206,6 +206,7 @@ Newest first. Superseded entries are kept.
 - Confirm Resend sending domain `launch24.ca` is verified so lead emails deliver.
 
 ## 8. Change log
+- 2026-12-24 — Brampton Eye Clinic preview: the exam-cost box keeps the same size at every age (the slider used to resize and jump at age 20); under 20 the condition checkboxes are greyed out instead of hidden.
 - 2026-12-24 — Brampton Eye Clinic preview: calmer navy and teal design, self-focusing hero photo (game removed), one Book button per screen, phone menu, labelled booking form, insurance section with pills.
 - 2026-12-24 — Brampton Eye Clinic preview rebuilt with a completely new design, need-based booking questions with a front-desk lead card, Instagram videos that lead to bookings, and a "What you gain" owner panel with before/after.
 - 2026-12-24 — Brampton Eye Clinic preview: removed the optometrists row from the hero (profiles stay in the doctors section) and fixed the hero photo, which was broken on high-resolution phones.
