@@ -4,8 +4,22 @@ import { guaranteeSentence } from "@/lib/guarantee";
 import { HERO_H1, HERO_KICKER } from "@/lib/hero";
 
 const HIGHLIGHT = "24 hours";
+/** Never split across lines on desktop. */
+const KEEP = "money-back";
 
-/** Puts "24 hours." in gold wherever it appears in the headline. */
+function KeepTogether({ text }: { text: string }) {
+  const at = text.indexOf(KEEP);
+  if (at < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, at)}
+      <span className="keep">{KEEP}</span>
+      {text.slice(at + KEEP.length)}
+    </>
+  );
+}
+
+/** Puts "24 hours" in gold wherever it appears in the headline. */
 function Headline({ text }: { text: string }) {
   const at = text.indexOf(HIGHLIGHT);
   if (at < 0) return <>{text}</>;
@@ -13,7 +27,7 @@ function Headline({ text }: { text: string }) {
     <>
       {text.slice(0, at)}
       <em>{HIGHLIGHT}</em>
-      {text.slice(at + HIGHLIGHT.length)}
+      <KeepTogether text={text.slice(at + HIGHLIGHT.length)} />
     </>
   );
 }
