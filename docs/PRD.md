@@ -67,6 +67,8 @@ Bespoke one-page sites for businesses that don't have a website, sent privately 
 - **Social videos** (first used on Lumiere Loft): official Instagram (`/reel/<code>/embed/`) and TikTok (`/player/v1/<id>`) players in a pop-up, loaded only when tapped; video files are never copied. Reels with licensed music only play on Instagram, so check each one plays inline first.
 - The drawer's "we added …" line can be changed per preview with `L24CFG.added` (default: "your hours, address and Google reviews").
 - **Lead questions** (first used on Trusted Key Auto): a guided request that branches by need (buy, sell, paint film, tint) and ends with one full lead summary. On a preview nothing is sent or stored; on a paid site it must be wired to the business's email or WhatsApp.
+- **Coverage checker and booking request** (first used on Brampton Eye Clinic): age + condition → whether OHIP covers the exam (rules from ontario.ca, checked 2026-12-24) → pre-filled appointment request. Nothing is sent or stored on a preview. A "Larger text" button is included for patients with poor sight.
+- **Regulated health clinics:** no testimonials, review scores, superlatives, comparisons or "specialist" wording on Ontario optometry pages (College of Optometrists of Ontario advertising rules, O. Reg. 119/94 Part I, s. 22). Check the profession's own rules before building for another regulated clinic.
 - Workflow: Claude finds leads, builds previews and drafts outreach; the owner approves every message before it is sent.
 
 ### 3.3 OLD design (parked) (`src/components/old/`)
@@ -115,6 +117,8 @@ Title "Launch24: Website live in 24 hours, money-back guarantee." Meta and OG de
 
 ## 5. Decisions
 Newest first. Superseded entries are kept.
+
+- **2026-12-24 — Brampton Eye Clinic redesign leaves out its testimonials and "4.9" rating, and shows every optometrist.** Ontario optometrists can't advertise with testimonials or superlatives, so business comes from answering patients' first questions instead: coverage, cost ($140, from the clinic's own article), languages, doctors and booking. Owner asked that all optometrists be shown: Dr. Carvalho, Dr. Pelia and Dr. Uzuana (the three on the clinic's site) appear in the hero and in full profiles, each with a booking button.
 
 - **2026-12-24 — Trusted Key Auto preview follows the brand guide the owner sent.** Charcoal `#0B0D12`, gold `#C8A348`, stone `#F5F6F7`, slate `#6B7280`, Montserrat headings, Inter body, its logo, service icons and wording. A client's own brand guide wins over the previews brief (which normally rules out Inter). Replaces the light silver look of 2026-12-23. The guide's business-card phone, email and website are not used: the number is a placeholder (555) and `trustedkeyauto.ca` returned 404 with no email set up.
 
@@ -179,6 +183,7 @@ Newest first. Superseded entries are kept.
 | Care plan prices (`careYearly`, `careMonthly`) | Removed with the old pricing config | Never shown on the site | Git history |
 
 ## 7. Open items
+- **Brampton Eye Clinic preview live until 2027-01-07** (`/p/k7wq3d-brampton-eye-clinic`): before a real launch confirm the doctor list and languages, the $140 fee, the insurer list, which dry-eye tests and OCT they have, holiday hours, and whether bookings should go to their LensCrafters booking page or to the clinic. Their 43 articles still link to the current site and need moving. Optometrist to approve all clinical wording.
 - **Social pages (owner to do):** create LinkedIn, X, Instagram, Facebook and Reddit profiles with the handle `launch24ca` (check availability) and fill them in from `brand/social/README.md`; then add them to the Google Business Profile.
 - **Trusted Key Auto preview live until 2027-01-06** (`/p/qstm4h-trusted-key-auto`): phone number, hours and dealer registration are unknown (the brand guide only shows a placeholder 555 number, and `trustedkeyauto.ca` returned 404 with no email set up on 2026-12-24); ask for the original logo file (ours is cut from the brand sheet image); confirm OMVIC registration and whether they do film and tint themselves before a real launch.
 - **Lumiere Loft preview live until 2027-01-06** (`/p/5wc1xk-lumiere-loft`): play the two TikTok videos on a normal phone or laptop (TikTok rate-limits our test server, so only the three Instagram ones were confirmed playing). Confirm with them whether tables and chairs are included (Eventective says yes, Tagvenue says extra).
@@ -196,6 +201,7 @@ Newest first. Superseded entries are kept.
 - Confirm Resend sending domain `launch24.ca` is verified so lead emails deliver.
 
 ## 8. Change log
+- 2026-12-24 — New preview `/p/k7wq3d-brampton-eye-clinic` (redesign of bramptoneyeclinic.com): OHIP coverage checker, all three optometrists with language picker, nine services, fees and insurers, booking / lens reorder / question form, 43-article library, larger-text button; expires 2027-01-07.
 - 2026-12-24 — Trusted Key Auto preview rebranded to their brand guide: dark hero and header with the real logo, six services with icons (trade-in and detailing added, each with its own questions), brand promises row, brand-only colour swatches.
 - 2026-12-24 — Bundled the parked old design's font (Hanken Grotesk) instead of downloading it at build time; the download failed two Vercel builds.
 - 2026-12-24 — Trusted Key Auto preview: hero text and buttons now line up with the headline and the services row below; softer shadow under the car.
