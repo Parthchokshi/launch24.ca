@@ -1,6 +1,6 @@
 # Launch24 — Product Requirements & Source of Truth
 
-> **Last updated:** 2026-12-23
+> **Last updated:** 2026-12-24
 > This is the single source of truth for what launch24.ca is, what it does today, and why.
 > **Claude Code must read this before working, and update it in the same commit as any
 > change that affects behavior, a decision, a setting, or a removed feature.**
@@ -193,6 +193,7 @@ Newest first. Superseded entries are kept.
 - Confirm Resend sending domain `launch24.ca` is verified so lead emails deliver.
 
 ## 8. Change log
+- 2026-12-24 — Trusted Key Auto preview: hero text and buttons now line up with the headline and the services row below; softer shadow under the car.
 - 2026-12-23 — New preview `/p/qstm4h-trusted-key-auto` (auto broker, GTA): light silver-and-gold design, tint and paint-film try-on, and a guided buy/sell/film/tint request that builds a full lead; expires 2027-01-06.
 - 2026-12-23 — New preview `/p/5wc1xk-lumiere-loft` (event loft, Scarborough): lit arches with a dimmer, five Instagram/TikTok videos, room planner; expires 2027-01-06. Kit layer: optional `L24CFG.added` text.
 - 2026-12-15 — Preview pay button: label shortened to "Pay $349.50 deposit →", padded and kept on one line (it overflowed on iPhone); KeyFades header fits 320px phones. All 10 previews checked at 320/375/1280 (no sideways scroll, images load, no JS errors, drawer, WhatsApp link, view/claim events).
