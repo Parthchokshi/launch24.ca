@@ -63,10 +63,10 @@ export function Dial() {
           </g>
         ))}
         <g className="hand">
-          <line x1="200" y1="200" x2="200" y2="40" stroke="#ffd60a" strokeWidth="3" strokeLinecap="round" />
+          {/* short hand near the rim, so it never crosses the countdown */}
+          <line x1="200" y1="78" x2="200" y2="40" stroke="#ffd60a" strokeWidth="3" strokeLinecap="round" />
           <circle cx="200" cy="40" r="6" fill="#ffd60a" />
         </g>
-        <circle cx="200" cy="200" r="5" fill="#ffd60a" />
       </svg>
       <div className="center">
         <span className="big" suppressHydrationWarning>
