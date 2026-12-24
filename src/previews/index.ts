@@ -18,6 +18,7 @@ export const previewSites: PreviewSite[] = [
   { slug: "5wc1xk-lumiere-loft", business: "Lumiere Loft", createdAt: "2026-12-23", expiresAt: "2027-01-06" },
   { slug: "k7wq3d-brampton-eye-clinic", business: "Brampton Eye Clinic", createdAt: "2026-12-24", expiresAt: "2027-01-07" },
   { slug: "qstm4h-trusted-key-auto", business: "Trusted Key Auto", createdAt: "2026-12-23", expiresAt: "2027-01-06" },
+  { slug: "v8ncke-izzis-bubble-tea", business: "Izzi's Bubble Tea + Corndogs", createdAt: "2026-12-24", expiresAt: "2027-01-07" },
 ];
 
 /** The live preview for a slug, or null if unknown or expired (expiresAt is the last day it shows). */
