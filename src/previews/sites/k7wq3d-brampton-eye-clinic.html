@@ -64,12 +64,6 @@ main :focus-visible,header :focus-visible,.top :focus-visible,.dock :focus-visib
 @keyframes focus{from{filter:blur(16px);transform:scale(1.06)}to{filter:blur(0);transform:none}}
 @media(min-width:900px){.hero .in{grid-template-columns:1.02fr 1fr;align-items:center;gap:60px;padding-top:52px}.eye{aspect-ratio:5/4}}
 
-.team{margin-top:30px}.team p{font-weight:600;color:var(--deep)}
-.team ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.team a{display:grid;gap:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.98rem;line-height:1.25}
-.team img{width:56px;height:56px;border-radius:50%;object-fit:cover}
-@media(min-width:1080px){.team a{grid-template-columns:56px 1fr;align-items:center;gap:11px}}
-@media(hover:hover){.team a:hover{color:var(--accent)}}
 /* coverage checker */
 .chk{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -34px rgba(8,59,74,.5);margin-top:40px;display:grid;position:relative}
 .chk>div{padding:26px 22px}
@@ -224,9 +218,8 @@ footer .ln{display:flex;flex-wrap:wrap;gap:0 26px}
 <section class="hero"><div class="w">
  <div class="in"><div><h1 data-l24-edit="Headline">Eye exams in Brampton, for every age.</h1>
  <p class="lead" data-l24-edit="Tagline">Children, parents and grandparents, looked after by three optometrists under one roof on Main Street South.</p>
- <div class="acts"><a class="btn" href="#book">Request an appointment</a><button class="btn o" type="button" data-l24-contact="Call the clinic">Call (647) 348-9926</button></div>
- <div class="team"><p>Your optometrists</p><ul><li><a href="#dr-carvalho"><img src="/p/k7wq3d-brampton-eye-clinic/img/carvalho-s.jpg" width="56" height="56" alt=""><span>Dr. Neil <br>Carvalho</span></a></li><li><a href="#dr-pelia"><img src="/p/k7wq3d-brampton-eye-clinic/img/pelia-s.jpg" width="56" height="56" alt=""><span>Dr. Gurpreet <br>Pelia</span></a></li><li><a href="#dr-uzuana"><img src="/p/k7wq3d-brampton-eye-clinic/img/uzuana-s.jpg" width="56" height="56" alt=""><span>Dr. Chikodi <br>Uzuana</span></a></li></ul></div></div>
- <div class="eye"><img src="/p/k7wq3d-brampton-eye-clinic/img/family.jpg" srcset="/p/k7wq3d-brampton-eye-clinic/img/family-s.jpg 900w,img/family.jpg 1600w" sizes="(min-width:900px) 560px,92vw" alt="Three generations of a family smiling together" fetchpriority="high"></div></div>
+ <div class="acts"><a class="btn" href="#book">Request an appointment</a><button class="btn o" type="button" data-l24-contact="Call the clinic">Call (647) 348-9926</button></div></div>
+ <div class="eye"><img src="/p/k7wq3d-brampton-eye-clinic/img/family.jpg" srcset="/p/k7wq3d-brampton-eye-clinic/img/family-s.jpg 900w, /p/k7wq3d-brampton-eye-clinic/img/family.jpg 1600w" sizes="(min-width:900px) 560px,92vw" alt="Three generations of a family smiling together" fetchpriority="high"></div></div>
 
  <form class="chk" id="chk" aria-label="OHIP coverage checker" onsubmit="return false"><div>
   <h2>Is my eye exam covered?</h2><p class="fine" style="margin:8px 0 22px">Two quick answers, based on Ontario’s current OHIP rules.</p>
