@@ -10,6 +10,7 @@ FD = os.environ.get('KIT_FONTS', 'fonts')
 REPO = os.path.abspath(HERE+'/../../../..')
 # name: hex, cmyk (0-100)
 C = {
+ 'rose': ('#F493A5', (0, 52, 17, 0)),  'maroon': ('#8A3C50', (24, 80, 38, 36)),
  'guava': ('#F5537F', (0, 82, 25, 0)), 'berry': ('#E22F63', (4, 95, 43, 0)),
  'milk': ('#FFF4E4', (0, 3, 9, 0)),    'syrup': ('#2A0D12', (45, 90, 60, 82)),
  'taro': ('#B79BEA', (30, 41, 0, 0)),  'matcha': ('#8FB04A', (48, 14, 91, 0)),
@@ -59,8 +60,8 @@ def _font(file, **axes):
     f = instancer.instantiateVariableFont(TTFont(os.path.join(FD, file)), axes); b = io.BytesIO(); f.save(b)
     f = TTFont(io.BytesIO(b.getvalue())); return f, hb.Font(hb.Face(b.getvalue()))
 FONTS = {'bodoni': _font('bodonimoda_BodoniModa-Italic%5Bopsz,wght%5D.ttf', opsz=6, wght=900),
-         'fam': _font('familjengrotesk_FamiljenGrotesk%5Bwght%5D.ttf', wght=600),
-         'famb': _font('familjengrotesk_FamiljenGrotesk%5Bwght%5D.ttf', wght=700)}
+         'fam': _font('inter_Inter%5Bopsz,wght%5D.ttf', opsz=14, wght=600),
+         'famb': _font('inter_Inter%5Bopsz,wght%5D.ttf', opsz=14, wght=700)}
 def glyphs(s, font, size, track=0):
     f, hf = FONTS[font]; b = hb.Buffer(); b.add_str(s); b.guess_segment_properties(); hb.shape(hf, b)
     k = size/f['head'].unitsPerEm; gs = f.getGlyphSet(); order = f.getGlyphOrder(); x = 0; out = []
@@ -81,16 +82,17 @@ def arc_text(s, font, size, r, mid, cx=0, cy=0, track=0, inside=False):
         else: t = math.radians(mid) + a; q = rot(move(p, -adv/2, 0), math.degrees(t)+90)
         out.append(move(q, cx+r*math.cos(t), cy+r*math.sin(t)))
     return union(*out)
-# ---------- the logo
-G = json.load(open(REPO+'/docs/previews-kit/izzis/glyphs.json'))
+# ---------- the logo: Izzi's own, redrawn as outlines
+def evenodd(d):
+    p = scale(P(d), 10); p.fillType = pathops.FillType.EVEN_ODD; p.simplify(fix_winding=True); return scale(p, .1)
+LJ = json.load(open(REPO+'/docs/previews-kit/izzis/logo.json'))
+LOGO = [evenodd(LJ['name']), evenodd(LJ['tag'])]
+NAME = [LOGO[0]]
+_i = sorted([x+'Z' for x in LJ['name'].split('Z') if x], key=lambda x: float(x[1:].split()[0]))[:2]
+ICON = [evenodd(''.join(_i))]
+# ---------- straw and corndog, for the pattern only
 straw = skew(P('M-40-930h260V-10q0 30-30 30H-10q-30 0-30-30z'))
 dog = skew(merge(rrect(2590, -960, 350, 985, 175), rrect(2727, 0, 76, 400, 38)))
-Z = stroked(P(G['z']), 22)
-WORD = [merge(straw, move(Z, 500, 0), move(Z, 1490, 0), dog,
-              move(scale(stroked(P(G['’']), 26), .6), 3080, -330), move(stroked(P(G['s']), 16), 3130, 0)),
-        add(circle(372, -1225, 200), circle(3050, -1225, 200))]
-# symbol: the two i's, straw and corndog, pulled together
-SYM = [merge(straw, move(dog, -2020, 0)), add(circle(372, -1225, 200), circle(3050-2020, -1225, 200))]
 def bbox(items):
     b = [i[0].bounds if isinstance(i, tuple) else i.bounds for i in items]
     return min(x[0] for x in b), min(x[1] for x in b), max(x[2] for x in b), max(x[3] for x in b)
