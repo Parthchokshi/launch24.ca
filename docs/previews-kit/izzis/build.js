@@ -2,9 +2,7 @@ const fs=require('fs'),menu=require('./menu.js'),l=require('./mklogo.js');
 const SLUG='v8ncke-izzis-bubble-tea',BASE='/p/'+SLUG,repo=require('path').join(__dirname,'../../../');
 const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),q=s=>e(s).replace(/’/g,'<span class="q">’</span>'),money=x=>'$'+x;
 const look={},name={};menu.forEach(c=>c.items.forEach(i=>{name[i[0]]=i[1];if(c.kind!=='side')look[i[0]]=i[6]}));
-const logoIn=l.body('A','B').replace(/fill="A"/g,'class="a"').replace(/stroke="A"/g,'').replace(/ stroke-width="\d+"/g,'').replace(/<g fill="B">(.*?)<\/g>/s,(m,x)=>x.replace(/<circle/g,'<circle class="b"'));
-// keep the hairline weight: stroke in currentFill via CSS var
-const logo=`<svg viewBox="${l.vb}" aria-hidden="true">${l.body('A','B').replace(/fill="A"/g,'class="a"').replace(/stroke="A"/g,'class="s"').replace(/<g fill="B">([\s\S]*?)<\/g>/,(m,x)=>x.replace(/<circle/g,'<circle class="b"'))}</svg>`;
+const logo=`<svg viewBox="${l.vb}" aria-hidden="true">${l.body('A','B').replace('fill="A"','class="a"').replace('fill="B"','class="b"')}</svg>`;
 const price=i=>i[2]?`<span class="pr">${money(i[2])}${i[3]?`<small>large ${money(i[3])}</small>`:''}</span>`:`<span class="pr">Price on the order page</span>`;
 const dot={};menu.forEach(c=>c.items.forEach(i=>dot[i[0]]=i[6]?.a||'#D9862B'));
 const SC={kimcheesy:['#fb9b19','#2A0D12'],kdog:['#ef5772','#2A0D12'],flamin:['#f9cf56','#2A0D12'],garlicky:['#ffa273','#2A0D12'],garpar:['#96ad45','#1d0b0e'],tenders:['#127976','#FFF4E4'],pierogi:['#b296e1','#2A0D12'],mac:['#9a1335','#FFF4E4'],rolls:['#31120d','#FFF4E4'],fries:['#76c3dd','#2A0D12']};
@@ -21,13 +19,13 @@ const pic=(...a)=>`<span class="pic" aria-hidden="true">${a.map(x=>`<img src="${
 const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const layer=fs.readFileSync(repo+'docs/previews-kit/l24-layer.html','utf8');
 const cfg={name:"Izzi's Bubble Tea + Corndogs",phone:'(705) 741-2990',tel:'+17057412990',address:'1135 Lansdowne St W, Unit 21, Peterborough',maps:MAPS,book:ORDER,bookName:'online ordering',added:'your full menu, prices, hours and Google reviews',
-noteOpen:"This is a whole new look for Izzi's",noteRest:"with a new logo, new colours and your real menu poured in. Scroll slowly and watch the cup.",
-checklist:['A new logo: one i is a straw, the other is a corndog','A 3D cup that pours and refills for 33 drinks','A corndog that changes its coating, all eight of them','51 menu items from your order page','Works on every phone'],
+noteOpen:"This is a whole new look for Izzi's",noteRest:"with your own logo, new colours and your real menu poured in. Scroll slowly and watch the cup.",
+checklist:['Your own logo, the same one as your sign and cups','A 3D cup that pours and refills for 33 drinks','A corndog that changes its coating, all eight of them','51 menu items from your order page','Works on every phone'],
 swatches:[{name:'Guava',dot:'#F5537F',vars:{'--accent':'#F5537F'}},{name:'Mango',dot:'#F98A1C',vars:{'--accent':'#F98A1C'}},{name:'Matcha',dot:'#93B04C',vars:{'--accent':'#93B04C'}},{name:'Taro',dot:'#A98BE6',vars:{'--accent':'#A98BE6'}}]};
 let html=`<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
 <title>Izzi’s Bubble Tea + Corndogs, Peterborough</title><meta name="description" content="Bubble tea and Korean corndogs at 1135 Lansdowne St W, Peterborough. See the full menu and order for pickup."><meta name="theme-color" content="#F5537F">
 <link rel="icon" type="image/svg+xml" href="${BASE}/img/icon.svg"><link rel="preload" as="font" type="font/woff2" crossorigin href="${BASE}/fonts/bodoni-i.woff2"><link rel="modulepreload" href="${BASE}/izzis.js">
-<style>${fs.readFileSync(__dirname+'/style.css','utf8').replaceAll('BASE',BASE)}.logo .s{fill:inherit;stroke:var(--milk);transition:stroke .6s}.logo .a .s{fill:inherit}body.ink .head .logo .s{stroke:var(--syrup)}</style></head><body>
+<style>${fs.readFileSync(__dirname+'/style.css','utf8').replaceAll('BASE',BASE)}</style></head><body>
 <a class="skip" href="#milk">Skip to the menu</a>
 <header class="head"><div><a class="logo" href="#top" aria-label="Izzi’s, back to top">${logo}</a><nav aria-label="Main"><a href="#milk">Bubble tea</a><a href="#corndogs">Corndogs</a><a href="#visit">Visit</a><a class="btn sm" href="${ORDER}" target="_blank" rel="noopener">Order now</a></nav></div></header>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -43,7 +41,7 @@ ${menu.map(course).join('')}</section>
 <li class="bub" style="--c:#FFF4E4;--r:-2deg">${pic('potato','matcha')}<blockquote>“The kids loved the <b class="d">potato corn/cheese dog!</b> My matcha and strawberry banana bubble tea was refreshing in this heat!”</blockquote><cite>Samantha T., Google review</cite></li>
 <li class="bub" style="--c:#C5DB8A;--r:1.6deg">${pic('honeydew','original')}<blockquote>“I just got a classic Izzi’s corn dog with garlic aioli, and a honeydew drink with lychee jelly (would recommend this btw it’s <b class="d">VERY good).”</b></blockquote><cite>H. C., Google review</cite></li>
 <li class="bub" style="--c:#C6AEF2;--r:-1.2deg">${pic('strawmilk','brownsugar')}<blockquote><b class="d">“Such a chill place</b> to hang out and enjoy excellent food and drinks with friends!! … So many options and ways to get creative!!!!”</blockquote><cite>Madeline C., Google review</cite></li></ul></section>
-<section class="visit" id="visit"><picture><source media="(max-width:760px)" srcset="${BASE}/img/b-kit-s.webp"><img class="kit" src="${BASE}/img/b-kit.webp" alt="Izzi’s cup, corndog sleeve and paper bag with the new logo" loading="lazy" width="1600" height="893"></picture>
+<section class="visit" id="visit"><picture><source media="(max-width:760px)" srcset="${BASE}/img/b-kit-s.webp"><img class="kit" src="${BASE}/img/b-kit.webp" alt="Izzi’s cup, corndog sleeve and paper bag with the Izzi’s logo" loading="lazy" width="1600" height="893"></picture>
 <div class="vg"><div><h2 class="d">Land here</h2><p class="big">Order online for pickup between 11:00 a.m. and 8:44 p.m., or walk in and point at something pink.</p><a class="btn" href="${ORDER}" target="_blank" rel="noopener">Order for pickup</a>
 <p class="also">Delivery<br><a href="https://www.ubereats.com/ca/store/izzis-bubble-tea-%2B-corndogs/OVC-_9dqTvmBnAEwJzAyUw" target="_blank" rel="noopener">Uber Eats</a><a href="https://www.doordash.com/store/izzis-bubble-tea-peterborough-26337915/" target="_blank" rel="noopener">DoorDash</a><a href="https://www.skipthedishes.com/izzi-s-bubble-tea-corndogs" target="_blank" rel="noopener">SkipTheDishes</a></p></div>
 <div><p class="now d" id="now">Open daily from 11 a.m.</p><table id="hrs">${days.map((d,i)=>`<tr data-d="${(i+1)%7}"><td>${d}</td><td>11 a.m. to ${i===4||i===5?'11':'9'} p.m.</td></tr>`).join('')}</table>
@@ -52,7 +50,8 @@ ${menu.map(course).join('')}</section>
 <script>window.IZ=${JSON.stringify({base:BASE,look,pick:picks})}</script><script type="module" src="${BASE}/izzis.js"></script>
 <script>window.L24CFG=${JSON.stringify(cfg)};</script>
 ${layer}</body></html>`;
-const out=repo+'public/p/'+SLUG;fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+'/img/icon.svg','<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><title>Izzi’s</title><path fill="#F5537F" d="M15 0L49 0C57.284 0 64 6.716 64 15L64 49C64 57.284 57.284 64 49 64L15 64C6.716 64 0 57.284 0 49L0 15C0 6.716 6.716 0 15 0Z"/><path fill="#FFF4E4" d="M41.558 20.475C44.047 20.475 45.599 22.493 45.024 24.982L41.249 41.336C40.744 43.522 38.766 45.345 36.605 45.756C36.636 45.884 36.638 46.026 36.603 46.177L34.676 54.521C34.552 55.062 34.012 55.5 33.472 55.5C32.931 55.5 32.594 55.062 32.719 54.521L34.645 46.177C34.68 46.026 34.747 45.884 34.838 45.756C32.867 45.345 31.73 43.522 32.235 41.336L36.01 24.982C36.585 22.493 39.069 20.475 41.558 20.475ZM21.163 21.248L27.859 21.248L22.389 44.941C22.27 45.456 21.953 45.714 21.438 45.714L16.287 45.714C16.035 45.714 15.859 45.652 15.759 45.529C15.654 45.4 15.632 45.204 15.693 44.941Z"/><path fill="#2A0D12" d="M26.244 8.5C29.089 8.5 31.395 10.806 31.395 13.651C31.395 16.495 29.089 18.801 26.244 18.801C23.399 18.801 21.093 16.495 21.093 13.651C21.093 10.806 23.399 8.5 26.244 8.5ZM43.19 8.5C46.034 8.5 48.34 10.806 48.34 13.651C48.34 16.495 46.034 18.801 43.19 18.801C40.345 18.801 38.039 16.495 38.039 13.651C38.039 10.806 40.345 8.5 43.19 8.5Z"/></svg>');
+const out=repo+'public/p/'+SLUG;fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+'/img/icon.svg',l.icon());
+fs.writeFileSync(out+'/img/logo.svg',l.cup('#FFF4E4','#FFF4E4'));fs.writeFileSync(out+'/img/logo-dark.svg',l.cup(l.colours.name,l.colours.tag));fs.writeFileSync(out+'/img/logo-one.svg',l.cup('#8A3C50','#8A3C50'));
 fs.writeFileSync(repo+'src/previews/sites/'+SLUG+'.html',html);
 require('esbuild').buildSync({entryPoints:[__dirname+'/page.js'],bundle:true,minify:true,format:'esm',outfile:out+'/izzis.js'});
 {const f=out+'/izzis.js',v=require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8);html=html.replaceAll('/izzis.js"','/izzis.js?v='+v+'"');fs.writeFileSync(repo+"src/previews/sites/"+SLUG+".html",html)}

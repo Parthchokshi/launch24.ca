@@ -1,13 +1,10 @@
-const g=JSON.parse(require('fs').readFileSync(__dirname+'/glyphs.json'));
-// baseline y=0, italic slant via skewX(-13)
-const k='transform="skewX(-13)"';
-exports.body=(a,b)=>`<g fill="${a}"><g ${k}><path d="M-40-930h260V-10q0 30-30 30H-10q-30 0-30-30z"/></g>
-<g stroke="${a}" stroke-width="22" stroke-linejoin="round"><path transform="translate(500 0)" d="${g.z}"/><path transform="translate(1490 0)" d="${g.z}"/></g>
-<g ${k}><rect x="2590" y="-960" width="350" height="985" rx="175"/><rect x="2727" y="0" width="76" height="400" rx="38"/></g>
-<path stroke="${a}" stroke-width="26" transform="translate(3080 -330) scale(.6)" d="${g['’']}"/><path stroke="${a}" stroke-width="16" transform="translate(3130 0)" d="${g.s}"/></g>
-<g fill="${b}"><circle cx="372" cy="-1225" r="200"/><circle cx="3050" cy="-1225" r="200"/></g>`;
-exports.vb='-90 -1480 4210 1920';
-if(require.main===module){
-const s=(bg,a,b)=>`<div style="background:${bg};padding:40px;display:inline-block"><svg width="560" viewBox="${exports.vb}">${exports.body(a,b)}</svg><br><svg width="120" viewBox="${exports.vb}">${exports.body(a,b)}</svg></div>`;
-require('fs').writeFileSync('logo.html','<body style="margin:0">'+s('#F5537F','#FFF4E4','#2A0D12')+s('#FFF4E4','#E22F63','#2A0D12')+s('#2A0D12','#FFF4E4','#F5537F'));
-const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1940,height:480}});await p.goto('file://'+__dirname+'/logo.html');await p.screenshot({path:'logo.png'});await b.close()})()}
+// Izzi's own logo (the one on the store sign, cups and packaging), redrawn as outlines from the PNG on their Square page.
+// logo.json: name = "izzi's", tag = "bubble tea + corndogs". Artboard 708 x 316.
+const L=JSON.parse(require('fs').readFileSync(__dirname+'/logo.json'));
+exports.vb='0 0 708 316';
+exports.body=(a,b)=>`<path fill="${a}" d="${L.name}"/><path fill="${b}" fill-rule="evenodd" d="${L.tag}"/>`;
+exports.colours={name:'#F493A5',tag:'#8A3C50'};
+// the 1400 x 630 pictures the 3D cup wears
+exports.cup=(a,b)=>`<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="630" viewBox="-14 -9 736 334" preserveAspectRatio="none">${exports.body(a,b)}</svg>`;
+// tab icon: the first letter
+exports.icon=()=>{const p=L.name.split('Z').filter(Boolean).map(s=>s+'Z'),x=s=>+s.match(/M([\d.]+)/)[1],i=p.sort((a,b)=>x(a)-x(b)).slice(0,2).join('');return `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><title>Izzi’s</title><rect width="64" height="64" rx="15" fill="#F5537F"/><path fill="#FFF4E4" transform="translate(32 32) scale(.232) translate(-38.4 -98.5)" d="${i}"/></svg>`};

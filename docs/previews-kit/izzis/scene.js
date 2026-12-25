@@ -24,7 +24,7 @@ vec3 m=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.);m=m*m;m
 vec3 x=2.*fract(p*C.www)-1.;vec3 h=abs(x)-.5;vec3 ox=floor(x+.5);vec3 a0=x-ox;m*=1.79284291400159-.85373472095314*(a0*a0+h*h);
 vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;return 130.*dot(m,g);}`;
 
-export function start({ canvas, logo, logoDark, small }) {
+export function start({ canvas, logo, logoDark, logoOne, small }) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = NeutralToneMapping;
@@ -139,10 +139,11 @@ export function start({ canvas, logo, logoDark, small }) {
   const dome = new Mesh(domeG, domeMat); dome.position.y = H - 0.12; dome.renderOrder = 3; inner.add(dome);
 
   /* logo printed on the cup */
+  const pinkLost = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); return Math.hypot(c[0] - 244, c[1] - 147, c[2] - 165) < 78 || (c[0] > 235 && c[2] < 130); };
   const mkT = (c) => { const x = new CanvasTexture(c); x.colorSpace = SRGBColorSpace; x.anisotropy = 8; return x; };
-  const texL = mkT(logo), texD = mkT(logoDark), logoMat = new MeshBasicMaterial({ map: texL, transparent: true, depthWrite: false, side: DoubleSide, toneMapped: false });
+  const texL = mkT(logo), texD = mkT(logoDark), texO = mkT(logoOne), logoMat = new MeshBasicMaterial({ map: texL, transparent: true, depthWrite: false, side: DoubleSide, toneMapped: false });
   {
-    const arc = 1.8, g = new CylinderGeometry(1.155, 1.06, 1.06, 40, 1, true, -arc / 2, arc);
+    const arc = 1.62, g = new CylinderGeometry(1.15, 1.065, 0.95, 40, 1, true, -arc / 2, arc);
     const m = new Mesh(g, logoMat);
     m.position.y = 1.98; m.renderOrder = 8; m.scale.setScalar(1.018); m.scale.y = 1; inner.add(m);
   }
@@ -265,7 +266,7 @@ export function start({ canvas, logo, logoDark, small }) {
     liqU.uA.value.set(d.a); liqU.uB.value.set(d.b); liqU.uS.value.set(d.s || d.b); liqU.uStreak.value = d.streak ?? 0; liqU.uClear.value = d.clear ?? 0;
     liqU.uWipe.value = instant ? 1 : 0;
     ice.material.color.set(d.a).lerp(new Color(1, 1, 1), 0.62);
-    logoMat.map = d.ink === "dark" ? texD : texL;
+    logoMat.map = d.ink === "dark" ? (pinkLost(d.a) ? texO : texD) : texL; // their pink + maroon; all maroon on pink, peach and orange drinks; cream on dark drinks
     kindT = { pearl: d.in === "pearl" ? 1 : 0, jelly: d.in === "jelly" ? 1 : 0, ice: d.top === "ice" ? 1 : 0, dome: d.top === "ice" ? 0 : 1 };
     domeU.uGrain.value = d.top === "slush" ? 1 : 0;
     if (instant) kindW = { ...kindT };
