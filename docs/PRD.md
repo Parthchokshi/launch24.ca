@@ -226,6 +226,7 @@ Newest first. Superseded entries are kept.
 - Confirm Resend sending domain `launch24.ca` is verified so lead emails deliver.
 
 ## 8. Change log
+- 2026-12-25 — Izzi's brand kit rebuilt around the shop's own logo (full, name only, icon, round badge) with Inter; source in `docs/previews-kit/izzis/brand/`.
 - 2026-12-25 — Izzi's preview: back to the shop's own logo everywhere (header, footer, 3D cup, review cups, packaging picture, tab icon, wording); body text now Inter instead of Familjen Grotesk; unused pictures and fonts removed.
 - 2026-12-24 — Izzi's brand kit made for the client (logos for light, dark, pink and one-colour use, print PDFs, fonts, pattern, guide); source in `docs/previews-kit/izzis/brand/`. The Izzi's preview's tab icon is now the kit's symbol (straw i + corndog i).
 - 2026-12-24 — Brampton Eye Clinic preview: removed the glasses and blur effect; the hero is now a plain, still photo. Headline changed from "Brampton, in focus." to "Eye care for your whole family."; before/after picture updated.
