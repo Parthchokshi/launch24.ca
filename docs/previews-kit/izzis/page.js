@@ -101,8 +101,8 @@ if(!still){B.classList.add("anim");let burst=false;const io=new IntersectionObse
 const load=async s=>{const i=new Image();i.src=s;await i.decode();const c=document.createElement("canvas");c.width=1400;c.height=630;c.getContext("2d").drawImage(i,0,0,1400,630);return c};
 let vis=true;
 (async()=>{
- try{const[a,b]=await Promise.all([load(D.base+"/img/logo.svg"),load(D.base+"/img/logo-dark.svg")]);
-  g=start({canvas:$("#gl"),logo:a,logoDark:b,small:mq.matches})}catch(e){B.classList.add("nogl")}
+ try{const[a,b,o]=await Promise.all(["logo","logo-dark","logo-one"].map(n=>load(D.base+"/img/"+n+".svg")));
+  g=start({canvas:$("#gl"),logo:a,logoDark:b,logoOne:o,small:mq.matches})}catch(e){B.classList.add("nogl")}
  await document.fonts.ready;measure();addEventListener("resize",measure);choose(pick.id);vis=layout();if(g){g.setDrink({id:pick.id,...D.look[pick.id]},true);g.snap()}window.__g=g;B.classList.add("ready");
  if(!still&&g){g.cur.y=-1.9;g.cur.spin=-5}
  addEventListener("pointermove",e=>{if(g&&e.pointerType==="mouse"){g.S.px=e.clientX/innerWidth*2-1;g.S.py=e.clientY/innerHeight*2-1}},{passive:true});
