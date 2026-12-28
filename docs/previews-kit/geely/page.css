@@ -39,6 +39,7 @@ p{text-wrap:pretty}
 /* the morning */
 .stage{height:620svh;position:relative;background:var(--night)}
 .pin{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));overflow:hidden;background:linear-gradient(#1b2558,#6d5b8c 38%,#f2a184 58%,#4a4a72 60%,#2b3056)}
+.pin.nosky.day{background:linear-gradient(#84b9ec,#d3e8f5 57%,#8d9299 58%,#a9adb2)}
 .pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #car{touch-action:pan-y;cursor:grab}#car:active{cursor:grabbing}
 .beat{position:absolute;left:var(--gl);right:var(--gr);top:clamp(84px,13svh,132px);max-width:660px;color:#fff;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s,transform .6s var(--ease);transform:translateY(14px)}
