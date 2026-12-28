@@ -1,6 +1,6 @@
 # Launch24 — Product Requirements & Source of Truth
 
-> **Last updated:** 2026-12-25
+> **Last updated:** 2026-12-28
 > This is the single source of truth for what launch24.ca is, what it does today, and why.
 > **Claude Code must read this before working, and update it in the same commit as any
 > change that affects behavior, a decision, a setting, or a removed feature.**
@@ -73,6 +73,7 @@ Bespoke one-page sites for businesses that don't have a website, sent privately 
 - **Redesigns of an existing site** must look and work nothing like it (owner's rule 2026-12-24), and must show the owner what the business gains. First used on Brampton Eye Clinic: a **What you gain** button in the preview bar opens an owner-only panel with a sample lead, an extra-exams calculator (their own published price × a number they choose, labelled as arithmetic, never a forecast), and a swipe before/after of their real home page. The booking form asks different questions for each need, sends sudden symptoms to a phone call instead, and shows the lead the front desk would get. The clinic's own Instagram videos each have a booking button; `?from=instagram` opens them and marks the lead as from Instagram.
 - **Regulated health clinics:** no testimonials, review scores, superlatives, comparisons or "specialist" wording on Ontario optometry pages (College of Optometrists of Ontario advertising rules, O. Reg. 119/94 Part I, s. 22). Check the profession's own rules before building for another regulated clinic.
 - **Full rebrand with a 3D scene** (Izzi's Bubble Tea + Corndogs, `/p/v8ncke-izzis-bubble-tea`, first used 2026-12-24): their own existing logo (bubbly "izzi's" with "bubble tea + corndogs", redrawn as a vector in `docs/previews-kit/izzis/logo.json`; on the cup it's their pink and maroon, all maroon on pink, peach and orange drinks, cream on dark drinks), guava pink / milk / syrup palette, Bodoni Moda Black Italic at its smallest optical size (`opsz` 6, thicker thin strokes, owner's pick 2026-12-24) + Inter for body text (owner's pick 2026-12-25). The cup and corndog are scaled to the free space (`fit()` in `page.js`) so they never touch the headline, tabs, names or buttons; the headline turns dark on light backgrounds. In-page jumps use `goTo()` in `page.js`, which re-measures the target while scrolling; don't go back to `scroll-margin`. On phones the floating "Make it yours" button hides over the menu. Reviews are speech bubbles with 3D renders, plus one burst of 320–460 hearts the first time the section is reached (none with reduced motion). A live three.js cup pours and floods the screen on scroll, then refills for each of 33 drinks and swaps to a corndog that changes coating for the 8 corndogs. 51 items from their Square order page. Reduced motion shows still renders with no pour; without WebGL a still cup image is used. Food photos and packaging are AI-made and labelled as illustrations in the footer. Source and rebuild steps: `docs/previews-kit/izzis/` (client brand kit source in `brand/`; the finished ZIP is sent to the owner, not stored in the repo); the script and fonts sit in `public/p/<slug>/`.
+- **Dealership before it opens** (Geely Scarborough, `/p/m6xr2t-geely-scarborough`, first used 2026-12-28): a sunrise over the Scarborough Bluffs (drawn live in WebGL, colour gradient if WebGL is missing) follows the scroll while the real Geely E5 turns through 48 steps in five colours. 24 steps are Geely's own photos, the 24 between them were made with frame interpolation; captions always rest on a real photo. Visitors type a name and it appears on the licence plate in every view and on a picture they can save. A waiting list asks language, current car, timing, home charging, what they're waiting for and consent, then shows the lead the sales desk would get. "What you gain" opens the owner panel (parked domain before/after, sign-ups × weeks as arithmetic, what we need to go live). Colour swatches in the drawer repaint the car (`--body`). Only confirmed Canadian facts; anything Geely hasn't announced is a "tell me when" button, and international figures are labelled. Source and rebuild steps: `docs/previews-kit/geely/`.
 - Workflow: Claude finds leads, builds previews and drafts outreach; the owner approves every message before it is sent.
 
 ### 3.3 OLD design (parked) (`src/components/old/`)
@@ -123,6 +124,8 @@ Title "Launch24: Website live in 24 hours, money-back guarantee." Meta and OG de
 
 ## 5. Decisions
 Newest first. Superseded entries are kept.
+
+- **2026-12-28 — Geely Scarborough preview sells the months before opening day.** A salesperson contact spotted that the dealership's web address is a parked page with ads. With no address, phone, hours, price or range announced, the site collects a waiting list instead of pretending to be an open store. No Geely logo is used in the header, only the name in plain type, until Geely Auto Canada approves branding.
 
 - **2026-12-25 — Izzi's keeps its current logo.** The shop already has it on its sign, wall and packaging, so a different logo on the website would be a disconnect. Everything else in the new look stays. SUPERSEDES the new straw-and-corndog logo in the "complete rebrand" entry of 2026-12-24.
 
@@ -207,6 +210,7 @@ Newest first. Superseded entries are kept.
 | Lawn-sign hero variants (`utm_source=lawn_sign` kicker "SAW OUR SIGN?", `utm_content=v2b` H1 "No website? We'll build it in 24 hours. Or it's free.") | **Removed** 2026-11-17 | Lawn signs not used anymore | Git history: `src/lib/hero.ts` before 2026-11-17 (`heroCopy(query)`) and `Hero`/`NewHome` taking `query` |
 
 ## 7. Open items
+- **Geely Scarborough preview live until 2027-01-11** (`/p/m6xr2t-geely-scarborough`): find out who owns geelyscarborough.ca and .com (both parked at GoDaddy; may not be the dealer); get address, phone, hours, opening date, where leads go and staff languages; Geely Auto Canada must approve logo, photos and wording before a real launch; Geely hasn't publicly named its dealers yet, so keep the link private. Re-check price, range, warranty and colours when Geely announces them (expected early 2027), and have native speakers check the greetings.
 - **Izzi's preview live until 2027-01-07** (`/p/v8ncke-izzis-bubble-tea`): ask the shop for the original vector file of their logo (ours is redrawn from an 864 px PNG); supply real food photos; give the prices for Pineapple Slush and Strawberry Slush (cut off in our copy of the order page); confirm item descriptions and allergens; send the categories we don't have (SpecialTeas, Fuzion Teas, Creme Cloud, desserts, sauces). 3D smoothness was only checked in a software renderer: try it on a real phone.
 - **Cloudflare domain purchases:** the API token in the Claude environment can create Pages projects but gets an authentication error on Registrar. Buy domains in the Cloudflare dashboard, or add the Registrar permission to the token.
 - **Old Stripe maintenance prices still active:** $99/year Payment Link (`buy.stripe.com/4gM5kCdPsbBw0HB2Z8e7m06`) and a $9.99/month price. Owner chose to keep them for now (2026-12-24).
@@ -226,6 +230,7 @@ Newest first. Superseded entries are kept.
 - Confirm Resend sending domain `launch24.ca` is verified so lead emails deliver.
 
 ## 8. Change log
+- 2026-12-28 — New preview `/p/m6xr2t-geely-scarborough`: sunrise scroll with a turning Geely E5, name-on-the-plate picture, waiting list and owner panel; expires 2027-01-11.
 - 2026-12-25 — Izzi's brand kit rebuilt around the shop's own logo (full, name only, icon, round badge) with Inter; source in `docs/previews-kit/izzis/brand/`.
 - 2026-12-25 — Izzi's preview: back to the shop's own logo everywhere (header, footer, 3D cup, review cups, packaging picture, tab icon, wording); body text now Inter instead of Familjen Grotesk; unused pictures and fonts removed.
 - 2026-12-24 — Izzi's brand kit made for the client (logos for light, dark, pink and one-colour use, print PDFs, fonts, pattern, guide); source in `docs/previews-kit/izzis/brand/`. The Izzi's preview's tab icon is now the kit's symbol (straw i + corndog i).

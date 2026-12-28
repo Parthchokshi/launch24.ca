@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Geely Scarborough: the electric Geely E5 is coming</title>
+<meta name="theme-color" content="#08090c">
+<link rel="icon" href="/p/m6xr2t-geely-scarborough/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Mona+Sans:wdth,wght@75..125,300..800&display=swap">
+<link rel="preload" as="image" href="/p/m6xr2t-geely-scarborough/spin/green-04.webp">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#13203a;--soft:#4b5872;--ice:#eef4f9;--white:#fff;--line:#c9d5e2;--night:#10173a;--dawn:#ffb98c;--rose:#e98f8c;
+  --accent:#2457d6;--body:green;
+  --gl:max(20px,env(safe-area-inset-left,0px));--gr:max(20px,env(safe-area-inset-right,0px));
+  --bar:calc(var(--l24-h,44px) + env(safe-area-inset-top,0px));--hd:64px;
+  --f:"Mona Sans","Segoe UI",Arial,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);
+}
+@media (min-width:900px){:root{--gl:max(5vw,env(safe-area-inset-left,0px));--gr:max(5vw,env(safe-area-inset-right,0px))}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+body{margin:0;background:var(--ice);color:var(--ink);font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3{font-stretch:112%;font-weight:650;letter-spacing:-.028em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(36px,5.4vw,76px)}
+h3{font-size:clamp(20px,1.7vw,24px);line-height:1.2;letter-spacing:-.015em}
+p{text-wrap:pretty}
+.lead{font-size:clamp(17px,1.35vw,20px);color:var(--soft);max-width:46ch;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}
+.btn.q{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.top{position:sticky;top:var(--bar);z-index:60;height:var(--hd);margin-bottom:calc(var(--hd)*-1);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--gr) 0 var(--gl);color:#fff;transition:color .4s,background .4s}
+.top.day{color:var(--ink)}
+.top.solid{background:rgba(238,244,249,.94);color:var(--ink)}
+.mark{font-size:18px;font-stretch:112%;font-weight:500;letter-spacing:-.01em;text-decoration:none;color:inherit;min-height:48px;display:inline-flex;align-items:center;gap:.32em;white-space:nowrap}
+.mark b{font-weight:750}
+.top nav{display:flex;align-items:center;gap:28px}
+.top nav a:not(.btn){color:inherit;text-decoration:none;font-weight:500;padding:12px 0}
+.top nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
+.top .btn{min-height:44px;padding:0 18px;font-size:16px}
+@media (max-width:820px){.top nav a:not(.btn){display:none}}
+
+/* the morning */
+.stage{height:620svh;position:relative;background:var(--night)}
+.pin{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));overflow:hidden;background:linear-gradient(#1b2558,#6d5b8c 38%,#f2a184 58%,#4a4a72 60%,#2b3056)}
+.pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#car{touch-action:pan-y;cursor:grab}#car:active{cursor:grabbing}
+.beat{position:absolute;left:var(--gl);right:var(--gr);top:clamp(84px,13svh,132px);max-width:660px;color:#fff;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s,transform .6s var(--ease);transform:translateY(14px)}
+.beat.on{opacity:1;visibility:visible;transform:none}
+.beat.on a,.beat.on button{pointer-events:auto}
+.beat.ink{color:var(--ink)}
+.beat p{font-size:clamp(17px,1.4vw,20px);line-height:1.5;margin-top:16px;max-width:42ch}
+.beat h2{font-size:clamp(34px,5vw,72px)}
+h1{font-size:clamp(43px,7vw,104px);line-height:.96;letter-spacing:-.04em}
+.beat small{display:block;font-size:14px;margin-top:10px;opacity:.86}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.r{left:auto;right:var(--gr);width:min(500px,calc(100% - var(--gl) - var(--gr)))}
+.b0 p,.b0 h1{text-shadow:0 1px 26px rgba(20,24,66,.5)}
+.pinpt{position:absolute;width:0;height:0;opacity:0;transition:opacity .3s;pointer-events:none}
+.pinpt.on{opacity:1}
+.pinpt::before{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px var(--accent),0 0 0 11px rgba(36,87,214,.28)}
+.cols{position:absolute;z-index:3;left:var(--gl);bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:4px}
+.cols span{margin-left:10px;font-size:15px;color:#fff}
+.pin.day .cols span{color:var(--ink)}
+.dot{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+.dot i{width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px rgba(255,255,255,.75),0 0 0 2.5px rgba(19,32,58,.25);transition:transform .2s var(--ease)}
+.dot[aria-pressed=true] i{transform:scale(.8);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--accent)}
+@media (min-width:900px){.beat{top:clamp(100px,17svh,170px)}}
+@media (max-width:899px){.beat .acts{gap:8px}.beat .btn{padding:0 16px}.beat p{font-size:17px}.r{left:var(--gl);right:var(--gr);width:auto}.cols span{display:none}}
+@media (max-height:640px){.beat{top:74px}.beat p{margin-top:10px}.acts{margin-top:14px}}
+
+@media (max-width:899px) and (max-height:710px) and (min-height:481px){.beat{top:70px}h1{font-size:40px}.beat p{font-size:16px;margin-top:10px}.beat .acts{margin-top:12px}.beat .btn{min-height:48px}}
+@media (max-width:385px){.beat .btn.q{display:none}}
+@media (min-width:900px) and (max-height:820px){.beat{top:86px}h1{font-size:clamp(43px,6.2vw,84px)}.beat p{margin-top:12px}.acts{margin-top:18px}}
+@media (max-width:374px){h1{font-size:36px}.top .btn{padding:0 12px;font-size:15px}.mark{font-size:15px}.cols{gap:0}.gain-b{padding:0 9px}}
+@media (max-width:899px) and (max-height:480px){.beat{max-width:46%;top:66px}h1{font-size:36px}.beat h2{font-size:30px}.beat p{font-size:15px;margin-top:8px}.beat .acts{margin-top:10px}.beat .btn{min-height:46px}.beat .btn.q{display:none}.l24-fab{bottom:16px!important}}
+
+/* plate */
+.plate{position:relative;padding:clamp(72px,9vw,130px) var(--gr) 0 var(--gl);background:linear-gradient(#e6eff7,#f6fafc 46%,#d3dfe9 80%,#dbe5ee);overflow:hidden}
+.plate-t{display:grid;gap:26px}.plate-t>*{min-width:0}
+@media (max-width:760px){.past .l24-fab{opacity:0;visibility:hidden}}
+.plate form{display:grid;gap:10px;align-content:end}
+.plate label{font-weight:600}
+.pf{display:flex;gap:10px}
+.pf input{flex:1;min-width:0;height:64px;border-radius:10px;border:2px solid var(--ink);background:#1d2029;color:#fff;font:400 20px/1 Michroma,var(--f);text-transform:uppercase;padding:0 18px;letter-spacing:.02em}
+.pf input::placeholder{color:#99a3b8;opacity:1}
+.pf .btn{min-height:64px}
+.plate .cols{position:static;margin-left:-8px}.plate .cols span{color:var(--ink);display:inline}
+#front{display:block;width:min(1000px,112%);margin:clamp(6px,2vw,24px) 50% 0;transform:translateX(-50%);aspect-ratio:1640/1220;height:auto}
+@media (min-width:900px){.plate-t{grid-template-columns:1.15fr 1fr;align-items:end;gap:6vw}#front{margin-top:-10px}}
+
+@media (max-width:559px){.pf{flex-direction:column}.pf input{flex:none;width:100%}.pf .btn{min-height:54px}}
+
+/* inside */
+.in{padding:clamp(80px,10vw,150px) 0 0}
+.in>div{padding:0 var(--gr) 0 var(--gl)}
+.shots{display:grid;gap:12px;margin-top:clamp(34px,4vw,60px)}
+.shots figure{position:relative;overflow:hidden;background:#cbd6e0}
+.shots img{width:100%;height:100%;object-fit:cover}
+.shots figcaption{position:absolute;left:0;bottom:0;background:var(--ice);padding:12px 18px 2px 20px;font-weight:600;border-radius:0 12px 0 0;max-width:88%}
+@media (min-width:760px){.shots{grid-template-columns:1.45fr 1fr;grid-template-rows:1fr 1fr;height:min(62vw,820px)}.shots figure:first-child{grid-row:1/3}.shots figcaption{padding-left:22px}.shots figure:first-child figcaption{padding-left:var(--gl)}}
+@media (max-width:759px){.shots figure{aspect-ratio:4/3}}
+
+/* dates */
+.see{padding:clamp(84px,10vw,150px) var(--gr) clamp(84px,10vw,140px) var(--gl);display:grid;gap:40px}
+.road{list-style:none;position:relative}
+.road li{position:relative;display:grid;grid-template-columns:28px 1fr;gap:4px 18px;padding-bottom:34px}
+.road li::before{content:"";width:16px;height:16px;border-radius:50%;margin:7px 0 0 6px;background:var(--ice);box-shadow:inset 0 0 0 3px var(--accent);z-index:1}
+.road li.done::before{background:var(--accent)}
+.road li:not(:last-child)::after{content:"";position:absolute;left:13px;top:14px;bottom:-8px;width:2px;background:var(--line)}
+.road li.done:not(:last-child)::after{background:var(--accent)}
+.road div{grid-column:2;grid-row:1}
+.road time,.road .d{font-weight:500;color:var(--accent)}
+.road p{color:var(--soft);max-width:48ch;margin-top:4px}
+.road .btn{margin-top:14px;min-height:46px;padding:0 18px;font-size:16px;color:var(--ink)}
+@media (min-width:900px){.see{grid-template-columns:1fr 1.1fr;gap:7vw}.see>div{position:sticky;top:calc(var(--bar) + 110px);align-self:start}}
+
+/* answers */
+.ans{background:var(--white);padding:clamp(80px,9vw,140px) var(--gr) clamp(80px,9vw,140px) var(--gl)}
+.two{display:grid;gap:56px;margin-top:clamp(36px,4vw,64px)}
+.two h3{font-size:clamp(23px,2.2vw,31px);margin-bottom:12px}
+.kn details{border-top:1px solid var(--line)}
+.kn details:last-of-type{border-bottom:1px solid var(--line)}
+.kn summary{list-style:none;cursor:pointer;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;font-size:18px}
+.kn summary::-webkit-details-marker{display:none}
+.kn summary::after{content:"";flex:none;width:12px;height:12px;border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s}
+.kn details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.kn details p{padding:0 30px 22px 0;color:var(--soft)}
+.wait{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 26px}
+.chip{min-height:52px;padding:0 20px;border-radius:26px;border:1.5px solid #8798ae;background:#fff;font-weight:600;transition:background .2s,color .2s,border-color .2s}
+.chip[aria-pressed=true],.chip:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+.two p{max-width:52ch}.dim{color:var(--soft)}
+@media (min-width:900px){.two{grid-template-columns:1.1fr 1fr;gap:8vw}}
+
+/* the line */
+.line{background:var(--night);color:#fff;padding:clamp(80px,9vw,140px) var(--gr) clamp(90px,10vw,150px) var(--gl);position:relative}
+.line .lead{color:#c5cdea}
+.lg{display:grid;gap:40px}
+.f{display:grid;gap:22px}
+.f>div>label,.f legend{display:block;font-weight:600;margin-bottom:8px;padding:0}
+.f fieldset{border:0;margin:0;padding:0;min-width:0}
+.f input:not([type=radio]):not([type=checkbox]),.f select{width:100%;height:56px;border-radius:10px;border:1.5px solid #6b78ad;background:#1a2350;color:#fff;padding:0 16px;font-size:17px}
+.f select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23fff' stroke-width='2.4'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center}
+.f ::placeholder{color:#a7b1d8;opacity:1}
+.line :focus-visible,.f input:focus{outline:3px solid var(--dawn);outline-offset:2px}
+.row{display:grid;gap:22px}@media (min-width:560px){.row{grid-template-columns:1fr 1fr}}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.line .chip{position:relative;display:inline-flex;align-items:center;background:transparent;border-color:#6b78ad;color:#fff;min-height:48px;padding:0 17px;font-weight:500;cursor:pointer}
+.line .chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.line .chip:has(input:checked){background:var(--dawn);border-color:var(--dawn);color:#1b1a35;font-weight:650}
+.line .chip:has(input:focus-visible){outline:3px solid var(--dawn);outline-offset:3px}
+.ok{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;font-size:16px;color:#d6dcf2;cursor:pointer;min-height:48px}
+.ok input{width:26px;height:26px;margin:0;accent-color:var(--dawn)}
+.line .btn.go{background:var(--dawn);color:#1b1a35;min-height:60px;font-size:18px;font-weight:700}
+.err{color:#ffc2b5;font-weight:600;min-height:1.6em;margin:-8px 0 0}
+.pass{position:relative;border-radius:18px;overflow:hidden;color:#fff;background:linear-gradient(#232c66,#77618f 42%,#f3a383 68%,#ffcf9f 78%,#5a5a80 78.3%,#3b3f6c);aspect-ratio:4/5;width:100%;max-width:470px}
+.pass canvas{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.pass div{position:relative;padding:26px 26px 0}
+.pass .gm{font-size:clamp(28px,3.4vw,42px);font-stretch:108%;font-weight:650;letter-spacing:-.025em;line-height:1.15;overflow-wrap:anywhere}
+.pass .w{margin-top:8px;font-size:16px}
+.after{display:none}.sent .after{display:block}.sent .f{display:none}
+.lead-card{background:#fff;color:var(--ink);border-radius:14px;padding:24px;margin-top:24px}
+.lead-card dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin-top:14px;font-size:16px}
+.lead-card dt{color:var(--soft)}.lead-card dd{font-weight:600;overflow-wrap:anywhere}
+@media (min-width:960px){.lg{grid-template-columns:1.15fr 1fr;gap:7vw}.lg aside{position:sticky;top:calc(var(--bar) + 100px);align-self:start;justify-self:end;width:100%;max-width:470px}}
+
+/* close */
+.end{position:relative;color:#fff;background:#141a1f;min-height:min(92svh,860px);display:flex;align-items:flex-start;padding:clamp(64px,8vw,110px) var(--gr) 0 var(--gl);overflow:hidden}
+.end img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 100%}
+.end::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(13,18,40,.86),rgba(13,18,40,.55) 34%,transparent 62%)}
+.end>div{position:relative;z-index:1}
+footer{background:#0c1124;color:#c3cbe0;padding:46px var(--gr) 170px var(--gl);font-size:15px;display:grid;gap:22px}
+footer .mark{color:#fff}
+footer p{max-width:78ch}
+@media (min-width:900px){footer{grid-template-columns:1fr 2fr;padding-bottom:110px}}
+
+/* owner panel */
+.gain-b{height:32px;padding:0 12px;border-radius:999px;border:1px solid #3a4050;background:transparent;color:#eef0f5;font-weight:600;white-space:nowrap}
+.l24-bar .gain-w{display:flex;gap:8px;flex:none}
+.gain{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:0;background:#f6f8fb;color:var(--ink);z-index:1100;overflow-y:auto;overscroll-behavior:contain}
+.gain[open]{animation:gi .35s var(--ease)}@keyframes gi{from{opacity:0;transform:translateY(18px)}}
+.gw{max-width:1080px;margin:0 auto;padding:clamp(28px,5vw,64px) 20px 90px}
+.gx{position:sticky;top:12px;float:right;z-index:2;min-height:48px;padding:0 20px;border-radius:24px;border:0;background:var(--ink);color:#fff;font-weight:600}
+.gain h2{font-size:clamp(32px,4.6vw,58px);max-width:15ch}
+.gain section{margin-top:clamp(48px,6vw,80px)}
+.gain h3{font-size:clamp(22px,2.4vw,30px)}
+.gain section>p{color:var(--soft);max-width:62ch;margin-top:10px}
+.ba{display:grid;gap:18px;margin-top:24px}.ba figure{margin:0}.ba img{width:100%;border:1px solid var(--line);border-radius:10px;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.ba figcaption{margin-top:10px;font-weight:600}
+@media (min-width:760px){.ba{grid-template-columns:1fr 1fr}}
+.calc{display:grid;gap:24px;margin-top:24px;background:#fff;border-radius:16px;padding:clamp(20px,3vw,36px)}
+.calc label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.calc input{width:100%;height:44px;accent-color:var(--accent);margin:4px 0 0}
+.calc output{font-variant-numeric:tabular-nums}
+.big{font-size:clamp(52px,8vw,104px);font-stretch:112%;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--accent)}
+@media (min-width:760px){.calc{grid-template-columns:1fr 1fr;align-items:center;gap:50px}}
+.need{list-style:none;margin-top:18px;display:grid;gap:0}.need li{border-top:1px solid var(--line);padding:15px 0}.need b{display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <a class="mark" href="#stage" aria-label="Geely Scarborough, back to top"><b>Geely</b> Scarborough</a>
+  <nav aria-label="Main"><a href="#plate">Your plate</a><a href="#see">Dates</a><a href="#answers">Answers</a><a class="btn" href="#line">Save my place</a></nav>
+</header>
+<main>
+<section class="stage" id="stage" aria-label="The Geely E5">
+  <div class="pin" id="pin">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <canvas id="car" role="img" aria-label="Geely E5 electric SUV. Drag sideways to turn it around."></canvas>
+    <span class="pinpt" id="port"></span>
+    <div class="beat b0 on" data-beat>
+      <h1 data-l24-edit="Headline">Morning, Scarborough.</h1>
+      <p data-l24-edit="Tagline">The all-electric Geely E5 goes on sale in Canada in 2027. Get in line for it now, close to home.</p>
+      <div class="acts"><a class="btn" href="#line">Save my place</a><a class="btn q" href="#plate">Put my name on it</a></div>
+    </div>
+    <div class="beat" data-beat><h2>No gas.<br>No engine noise.</h2><p>One 160 kW electric motor, about 215 horsepower. Cold-weather tested in Canada.</p></div>
+    <div class="beat ink" data-beat><h2>Room for the hockey bags.</h2><p>461 litres in the back. Fold the seats and it’s 1,877.</p><small>Figures for the international model.</small></div>
+    <div class="beat ink" data-beat><h2>Plugs in right here.</h2><p>It fits CCS fast chargers. For Tesla Superchargers, the adapter comes with the car.</p></div>
+    <div class="beat ink" data-beat><h2>Warm hands in February.</h2><p>Heated front seats and a heated steering wheel. In July, the seats cool you down.</p></div>
+    <div class="cols" id="cols" role="group" aria-label="Car colour"></div>
+  </div>
+</section>
+
+<section class="plate" id="plate">
+  <div class="plate-t">
+    <div><h2>Put your name on it.</h2><p class="lead">Type a name and watch the plate. Then save the picture and send it to whoever you’re trying to convince.</p></div>
+    <form id="pform">
+      <label for="pname">Your plate, up to 8 characters</label>
+      <div class="pf"><input id="pname" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="YOUR NAME"><button class="btn" type="submit">Save picture</button></div>
+      <div class="cols" role="group" aria-label="Car colour"></div>
+    </form>
+  </div>
+  <canvas id="front" width="1640" height="1220" role="img" aria-label="Front of the Geely E5 with your name on the plate"></canvas>
+</section>
+
+<section class="in">
+  <div><h2>Bright inside, even in January.</h2><p class="lead">A glass roof overhead, pale seats, and a wide back bench for three. International model shown.</p></div>
+  <div class="shots" style="padding:0">
+    <figure><img src="/p/m6xr2t-geely-scarborough/img/console.webp" width="1200" height="708" loading="lazy" alt="Front console with open storage underneath and a wide screen"><figcaption>A shelf for the big bag</figcaption></figure>
+    <figure><img src="/p/m6xr2t-geely-scarborough/img/rear.webp" width="900" height="670" loading="lazy" alt="Pale rear seats in the E5"><figcaption>Three across</figcaption></figure>
+    <figure><img src="/p/m6xr2t-geely-scarborough/img/roof.webp" width="900" height="670" loading="lazy" alt="Looking up through the E5's glass roof from the back seat"><figcaption>Glass roof, front to back</figcaption></figure>
+  </div>
+</section>
+
+<section class="see" id="see">
+  <div><h2>See it before the doors open.</h2><p class="lead">You don’t have to wait for the showroom. The E5 is coming to downtown Toronto first.</p></div>
+  <ol class="road">
+    <li class="done"><div><time datetime="2026-12-06">December 6, 2026</time><h3>The first cars reach Canada</h3><p>73 of them, off the ship in Vancouver.</p></div></li>
+    <li><div><time datetime="2027-01-15">January 15, 2027</time><h3>First public look, Montreal</h3><p>The E5 makes its Canadian debut at the Montreal auto show.</p></div></li>
+    <li><div><time datetime="2027-02-12">From February 12, 2027</time><h3>Toronto auto show</h3><p>Canadian International AutoShow, Metro Toronto Convention Centre. Go sit in one.</p><button class="btn q" type="button" id="ics">Add to my calendar</button></div></li>
+    <li><div><span class="d">2027</span><h3>E5 goes on sale in Canada</h3><p>Geely says prices and versions come first, early in the year.</p></div></li>
+    <li><div><span class="d">Date to be announced</span><h3>Scarborough opens</h3><p>People in line hear the date before anyone else.</p></div></li>
+  </ol>
+</section>
+
+<section class="ans" id="answers">
+  <h2>Straight answers.</h2>
+  <div class="two">
+    <div class="kn">
+      <h3>What’s confirmed</h3>
+      <details open><summary>Who is Geely?</summary><p>A carmaker founded in China that has been building cars since 1997 and sells them in more than 120 countries and regions. The E5 is the first car it’s selling in Canada under its own name.</p></details>
+      <details><summary>Is it fully electric?</summary><p>Yes. No gas engine, no oil changes. You can charge at home, at CCS fast chargers, and at Tesla Superchargers with the included adapter.</p></details>
+      <details><summary>Is it safe?</summary><p>The international model earned five stars from Euro NCAP and ANCAP in 2025. Transport Canada approved the car for sale here in November 2026.</p></details>
+      <details><summary>Will it handle winter?</summary><p>Geely tested it in Canadian cold. Front seats and steering wheel are heated. It’s front-wheel drive. Every electric car loses some range in deep cold, and we’ll give you real numbers once the Canadian ones are out.</p></details>
+      <details><summary>Does it get the federal EV rebate?</summary><p>No, the E5 isn’t eligible.</p></details>
+      <details><summary>Will I have to haggle?</summary><p>Geely’s plan for Canada is simple: what you see is what you pay.</p></details>
+    </div>
+    <div>
+      <h3>What Geely hasn’t announced yet</h3>
+      <p class="dim">We won’t guess. Tap what you’re waiting for and we’ll message you when that answer lands.</p>
+      <div class="wait" id="wait" role="group" aria-label="Tell me about"></div>
+      <a class="btn" href="#line" id="waitgo">Tell me when I know more</a>
+    </div>
+  </div>
+</section>
+
+<section class="line" id="line">
+  <div class="lg">
+    <div id="lwrap">
+      <h2>Save your place.</h2>
+      <p class="lead">One minute now. When test drives open in Scarborough, you get the call first. No deposit.</p>
+      <form class="f" id="lform" novalidate style="margin-top:36px">
+        <div class="row">
+          <div><label for="ln">First name</label><input id="ln" name="name" autocomplete="given-name" required></div>
+          <div><label for="lp">Mobile number</label><input id="lp" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+        </div>
+        <fieldset><legend>Talk to me in</legend><div class="pick" id="lang"></div></fieldset>
+        <div class="row">
+          <div><label for="lc">What do you drive now?</label><input id="lc" name="now" autocomplete="off" placeholder="2017 RAV4, or nothing yet"></div>
+          <div><label for="lt">When would you buy?</label><select id="lt" name="when"><option>As soon as it’s here</option><option>Within 6 months</option><option>Within a year</option><option>Just curious</option></select></div>
+        </div>
+        <fieldset><legend>Can you charge at home?</legend><div class="pick" id="home"></div></fieldset>
+        <label class="ok"><input type="checkbox" id="lok"><span>Geely Scarborough can call or text me about the E5. I can stop any time.</span></label>
+        <p class="err" id="lerr" role="alert"></p>
+        <button class="btn go" type="submit">Save my place</button>
+      </form>
+      <div class="after" id="after" tabindex="-1">
+        <p class="lead" id="thanks"></p>
+        <div class="acts"><button class="btn go" type="button" id="passdl">Save my pass</button><button class="btn q" type="button" id="again">Change my answers</button></div>
+        <div class="lead-card"><h3>What your sales desk receives</h3><p class="dim">Shown on this preview only. Nothing was sent or stored.</p><dl id="lcard"></dl></div>
+      </div>
+    </div>
+    <aside aria-label="Your first-drive pass"><div class="pass" id="pass"><canvas id="passc" width="940" height="1175" aria-hidden="true"></canvas><div><p class="gm" id="gm" lang="en">Good morning</p><p class="w">First-drive pass, Geely Scarborough</p></div></div></aside>
+  </div>
+</section>
+
+<section class="end"><img src="/p/m6xr2t-geely-scarborough/img/driveway.webp" width="1707" height="821" loading="lazy" alt="A green Geely E5 parked in a Canadian driveway in the evening"><div><h2>Be the first on your street.</h2><div class="acts"><a class="btn" href="#line">Save my place</a></div></div></section>
+</main>
+<footer>
+  <a class="mark" href="#stage"><b>Geely</b> Scarborough</a>
+  <div><p>Showroom address, phone number and hours will be posted here when they’re announced.</p>
+  <p style="margin-top:14px">This is a website idea made by Launch24. It isn’t published by, or approved by, Geely Auto Canada or the dealership. Car photos: Geely. International model shown, and some turning views are filled in between Geely’s photos. Plate text is added for fun. Facts are from Geely Canada and Canadian news reports, checked December 27, 2026.</p></div>
+</footer>
+
+<dialog class="gain" id="gain" aria-labelledby="gh"><div class="gw">
+  <button class="gx" type="button" id="gx">Close</button>
+  <h2 id="gh">What this does for you before you open.</h2>
+  <section><h3>People are already typing your name</h3><p>Today, geelyscarborough.ca shows a parked page full of ads. This page turns the same visit into a name and a phone number.</p>
+    <div class="ba"><figure><img src="/p/m6xr2t-geely-scarborough/img/today.webp" loading="lazy" alt="geelyscarborough.ca showing a GoDaddy parked page with ads"><figcaption>geelyscarborough.ca on December 27, 2026</figcaption></figure><figure><img src="/p/m6xr2t-geely-scarborough/img/after.webp" loading="lazy" alt="The new Geely Scarborough home page"><figcaption>The same address with this website</figcaption></figure></div></section>
+  <section><h3>Open with a list, not an empty showroom</h3><p>Set your own numbers. This is simple multiplication, not a forecast.</p>
+    <div class="calc"><div><label for="c1">People who sign up each week <output id="o1">15</output></label><input id="c1" type="range" min="1" max="100" value="15"><label for="c2" style="margin-top:18px">Weeks until you open <output id="o2">12</output></label><input id="c2" type="range" min="1" max="40" value="12"></div><div><div class="big" id="o3" aria-live="polite">180</div><p>people to call on opening day</p></div></div></section>
+  <section><h3>Every lead arrives ready to work</h3><p>Name, number, preferred language, current car for the trade-in, timing, home charging, colour they liked, and permission to call or text. Try it: fill in “Save your place” on the site and see the card your sales desk would get.</p></section>
+  <section><h3>What we need from you to go live</h3><ul class="need"><li><b>Showroom address, phone, hours and opening date</b>We left them blank instead of guessing.</li><li><b>Where leads should go</b>An email address, or your dealer system.</li><li><b>The languages your team speaks</b>We’ll show only those.</li><li><b>Geely Auto Canada’s sign-off</b>For the logo, photos and wording.</li></ul>
+  <div class="acts"><button class="btn" type="button" data-l24-open id="gopen">Make it yours</button></div></section>
+</div></dialog>
+<script>
+window.L24CFG={name:"Geely Scarborough",noteOpen:"This is a website idea for Geely Scarborough",noteRest:"built to start your customer list before the doors open. Scroll to watch the sun come up, then tap What you gain.",
+added:"the car from every angle, the launch dates and a waiting list",
+checklist:["The E5 from every angle in five colours","Name-on-the-plate picture people can share","A waiting list with trade-in, language and timing","Confirmed facts only, with sources checked"],
+swatches:[{name:"Teal",dot:"#4f8a8c",vars:{"--body":"green"}},{name:"White",dot:"#eef0f3",vars:{"--body":"white"}},{name:"Silver",dot:"#a9bccb",vars:{"--body":"silver"}},{name:"Grey",dot:"#77797c",vars:{"--body":"grey"}},{name:"Black",dot:"#2c2d30",vars:{"--body":"black"}}]};
+</script>
+<!-- ===== Launch24 preview layer (shared, do not edit). Needs window.L24CFG defined BEFORE this block. ===== -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Onest:wght@400;500;600&display=swap">
+<style>
+:root{--l24-h:44px}
+.l24,.l24 *{box-sizing:border-box}
+.l24{font-family:"Onest","Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.5;color:#eef0f5;-webkit-font-smoothing:antialiased}
+.l24 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.l24 :focus-visible{outline:3px solid #ffd60a;outline-offset:2px}
+.l24-bar{position:sticky;top:0;z-index:1000;height:var(--l24-h);background:#08090c;color:#eef0f5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px));font-family:"Onest","Segoe UI",Arial,sans-serif;font-size:13px;border-bottom:1px solid #1d2029}
+.l24-bar .l24-id{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l24-logo{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#ffd60a;color:#000;font:800 10px "Bricolage Grotesque",sans-serif}
+.l24-bar b{font-weight:600}
+.l24-bar .l24-sub{color:#8f97a8}
+@media (max-width:620px){.l24-bar .l24-sub{display:none}}
+.l24-keep{flex:none;height:32px;padding:0 14px;border-radius:999px;border:0;background:#ffd60a;color:#000;font-weight:700!important}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:1001;background:#08090c}
+.l24-bar{top:env(safe-area-inset-top,0px)}
+.l24-note{position:fixed;z-index:1002;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 32px));background:#08090c;border:1px solid #232733;border-radius:20px;padding:18px 18px 14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform:translateY(16px);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.2,1),opacity .7s}
+.l24-note.in{transform:none;opacity:1}
+.l24-note[hidden]{display:none}
+.l24-note .l24-k{font:600 11px/1 "Onest",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffd60a}
+.l24-note p{margin:10px 0 0;font-size:14.5px}
+.l24-note p b{color:#fff}
+.l24-note .l24-s{color:#9aa1b1;font-size:13.5px}
+.l24-acts{display:flex;gap:8px;margin-top:14px}
+.l24-acts button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2c313d;background:transparent;color:#eef0f5;font-weight:600}
+.l24-acts .l24-y{background:#ffd60a;border-color:#ffd60a;color:#000}
+@media (max-width:560px){.l24-note .l24-s{display:none}}
+.l24-fab{position:fixed;z-index:999;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 18px;border-radius:999px;border:1px solid #232733;background:#08090c;color:#fff;font-weight:600;box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
+.l24-fab i{width:16px;height:16px;border-radius:50%;background:conic-gradient(#ffd60a 0 50%,var(--accent,#ffd60a) 0)}
+@media (max-width:760px){.l24-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+.l24-scrim{position:fixed;inset:0;z-index:1003;background:rgba(5,6,8,.55);opacity:0;pointer-events:none;transition:opacity .35s}
+.l24-scrim.open{opacity:1;pointer-events:auto}
+.l24-drawer{position:fixed;z-index:1004;top:0;right:0;bottom:0;width:min(410px,100vw);background:#101218;color:#eef0f5;border-left:1px solid #232733;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.9,.2,1);overflow-y:auto;padding:calc(22px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) 22px}
+.l24-drawer.open{transform:none}
+.l24-x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid #2c313d;background:#161922;display:grid;place-items:center;padding:0}
+.l24-x svg{width:18px;height:18px;stroke:#eef0f5}
+.l24-h{font:700 30px/1.05 "Bricolage Grotesque",sans-serif;margin:8px 48px 0 0;letter-spacing:-.01em}
+.l24-p{color:#a3aab9;margin:10px 0 0}
+.l24-p b{color:#fff}
+.l24-lbl{display:block;font:600 11px/1 "Onest",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8f97a8;margin-top:22px}
+.l24-sw{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.l24-sw button{width:46px;height:46px;border-radius:50%;border:3px solid #101218;box-shadow:0 0 0 1.5px #2c313d;padding:0;transition:transform .2s}
+.l24-sw button[aria-pressed=true]{box-shadow:0 0 0 2.5px #ffd60a;transform:scale(1.06)}
+.l24-in{width:100%;min-height:48px;margin-top:8px;border-radius:12px;border:1.5px solid #2c313d;background:#08090c;color:#eef0f5;padding:0 12px;font:inherit;font-size:16px}
+.l24-in:focus{outline:none;border-color:#ffd60a}
+.l24-box{margin-top:24px;padding:20px;border-radius:18px;background:#08090c;border:1px solid #232733}
+.l24-box .l24-t{font:700 24px/1.1 "Bricolage Grotesque",sans-serif;color:#fff}
+.l24-done{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.l24-done li{display:flex;gap:10px;align-items:flex-start}
+.l24-done li::before{content:"";flex:none;margin-top:2px;width:18px;height:18px;border-radius:50%;background:#25d366 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='m6 12 4 4 8-8'/></svg>") center/11px no-repeat}
+.l24-price{font:700 40px/1 "Bricolage Grotesque",sans-serif;color:#fff;margin-top:14px}
+.l24-price span{font:400 15px "Onest",sans-serif;color:#9aa1b1}
+.l24-pay{display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none;width:100%;min-height:56px;margin-top:14px;padding:12px 16px;border-radius:999px;border:0;background:#ffd60a;color:#000;font-weight:700!important;font-size:clamp(15px,4.6vw,17px)!important;line-height:1.2!important;letter-spacing:0!important;text-align:center;white-space:nowrap;animation:l24nudge 2.8s 1.4s ease-in-out infinite}.l24-pay i{font-style:normal;margin-left:8px}
+@keyframes l24nudge{0%,86%,100%{transform:none}90%{transform:scale(1.03)}95%{transform:scale(.99)}}
+.l24-g{color:#9aa1b1;font-size:13.5px;margin:10px 0 0}
+.l24-wa{display:inline-flex;align-items:center;min-height:44px;color:#eef0f5;text-underline-offset:3px;font-size:14px}
+.l24-sheet{position:fixed;z-index:1004;left:50%;bottom:0;width:min(520px,100vw);max-height:88vh;overflow-y:auto;transform:translate(-50%,105%);transition:transform .5s cubic-bezier(.2,.9,.2,1);background:#101218;color:#eef0f5;border:1px solid #232733;border-radius:24px 24px 0 0;padding:14px max(20px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+.l24-sheet.open{transform:translate(-50%,0)}
+.l24-grab{width:44px;height:5px;border-radius:3px;background:#2c313d;margin:0 auto 16px}
+.l24-sheet .l24-x{top:14px}
+.l24-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:#161922;margin-top:10px}
+.l24-row>div:first-child{min-width:0}
+.l24-row b{display:block}
+.l24-row span{color:#9aa1b1;font-size:13.5px}
+.l24-row .l24-num{color:#fff;font-size:16px;font-variant-numeric:tabular-nums;user-select:all}
+.l24-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border-radius:999px;border:0;background:#ffd60a;color:#000!important;font-weight:700;text-decoration:none}
+.l24-btn.l24-gh{background:transparent;color:#eef0f5!important;box-shadow:inset 0 0 0 1.5px #2c313d}
+.l24-toast{position:fixed;z-index:1005;left:50%;top:calc(var(--l24-h) + 14px + env(safe-area-inset-top,0px));transform:translate(-50%,-14px);opacity:0;width:max-content;max-width:calc(100vw - 32px);text-align:center;background:#08090c;color:#fff;border:1px solid #232733;padding:11px 16px;border-radius:16px;font-size:14px;transition:opacity .3s,transform .3s;pointer-events:none}
+.l24-toast.show{opacity:1;transform:translate(-50%,0)}
+.l24-drawer,.l24-sheet{visibility:hidden}
+.l24-drawer.open,.l24-sheet.open{visibility:visible}
+@media (prefers-reduced-motion:reduce){.l24 *,.l24-pay{animation:none!important;transition:none!important}}
+</style>
+<div class="l24" id="l24"></div>
+<script>
+(function(){
+  var C=window.L24CFG||{}, root=document.getElementById('l24'), doc=document.documentElement;
+  var PAY='https://buy.stripe.com/5kQaEWfXA6hcaibfLUe7m0n?client_reference_id='+encodeURIComponent((C.name||'preview').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,''));
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var X='<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  // bar goes first in <body>
+  var bar=document.createElement('div');bar.className='l24 l24-bar';
+  bar.innerHTML='<span class="l24-id"><span class="l24-logo">24</span><span><b>Preview made for '+esc(C.name)+'</b><span class="l24-sub"> by Launch24. Not live yet.</span></span></span><button class="l24-keep" type="button" data-l24-open>Make it yours</button>';
+  document.body.insertBefore(bar,document.body.firstChild);
+  var edits=[].slice.call(document.querySelectorAll('[data-l24-edit]'));
+  var sw=(C.swatches||[]);
+  root.innerHTML=
+   '<aside class="l24-note" id="l24-note" aria-label="Note from Launch24"><div class="l24-k">A note from Launch24</div><p>Hi! <b>'+esc(C.noteOpen)+'</b>, '+esc(C.noteRest)+'</p><p class="l24-s">It\'s built and ready. You\'re one click away from making it yours.</p><div class="l24-acts"><button class="l24-y" type="button" data-l24-open>Make it yours</button><button type="button" id="l24-look">Take a look</button></div></aside>'+
+   '<button class="l24-fab" type="button" data-l24-open><i aria-hidden="true"></i>Make it yours</button>'+
+   '<div class="l24-scrim" id="l24-scrim"></div>'+
+   '<aside class="l24-drawer" id="l24-drawer" aria-label="Make it yours" aria-hidden="true"><button class="l24-x" type="button" id="l24-dx" aria-label="Close">'+X+'</button>'+
+     '<span class="l24-lbl" style="margin-top:0;color:#ffd60a">Make it yours</span><h2 class="l24-h">Your website is ready.</h2>'+
+     '<p class="l24-p">We designed it, wrote it and added '+esc(C.added||'your hours, address and Google reviews')+'. Try a colour or change the words if you like. Then you\'re <b>one click away</b> from making it yours.</p>'+
+     (sw.length?'<span class="l24-lbl">Colour</span><div class="l24-sw" id="l24-sw">'+sw.map(function(s,i){return '<button type="button" aria-pressed="'+(i===0)+'" aria-label="'+esc(s.name)+'" data-i="'+i+'" style="background:'+esc(s.dot)+'"></button>'}).join('')+'</div>':'')+
+     edits.map(function(el,i){var id='l24e'+i;return '<label class="l24-lbl" for="'+id+'">'+esc(el.getAttribute('data-l24-edit'))+'</label><input class="l24-in" id="'+id+'" data-i="'+i+'" value="'+esc(el.textContent.trim())+'">'}).join('')+
+     '<div class="l24-box"><div class="l24-t">You\'re one click away.</div><p class="l24-g" style="margin-top:6px">Already done for you:</p><ul class="l24-done">'+(C.checklist||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+     '<p class="l24-p" style="color:#eef0f5"><b>All that\'s left:</b> tap Pay. We add your real photos and details, and put it live on your own domain within 24 hours.</p>'+
+     '<div class="l24-price">$699 <span>+ HST, one-time</span></div><p class="l24-g" style="margin-top:8px;color:#eef0f5"><b>First year of domain, hosting and care included</b>, with 30 small updates (worth $360).</p><a class="l24-pay" id="l24-pay" target="_blank" rel="noopener" href="'+esc(PAY)+'">Pay $349.50 deposit <i aria-hidden="true">→</i></a><p class="l24-g" style="margin-top:8px">Half now to start, half before your site goes live. Plus 13% HST. Secure checkout by Stripe.</p>'+
+     '<p class="l24-g">Money-back guarantee: if we miss the 24 hours, your deposit is refunded in full.</p><a class="l24-wa" id="l24-wa" target="_blank" rel="noopener" href="#">Questions first? WhatsApp us</a></div></aside>'+
+   '<div class="l24-sheet" id="l24-sheet" role="dialog" aria-modal="true" aria-labelledby="l24-st" aria-hidden="true"><div class="l24-grab"></div><button class="l24-x" type="button" id="l24-sx" aria-label="Close">'+X+'</button><span class="l24-lbl" style="margin-top:0;color:#ffd60a" id="l24-se">Contact</span><h2 class="l24-h" id="l24-st" style="font-size:26px">How would you like to reach us?</h2>'+
+     (C.phone?'<div class="l24-row"><div><b>Call</b><span class="l24-num" id="l24-num">'+esc(C.phone)+'</span></div><div style="display:flex;gap:8px"><a class="l24-btn" href="tel:'+esc(C.tel)+'">Call</a><button class="l24-btn l24-gh" type="button" id="l24-copy">Copy</button></div></div>':'')+
+     (C.book?'<div class="l24-row"><div><b>Book online</b><span>Your existing '+esc(C.bookName||'booking')+' page</span></div><a class="l24-btn" href="'+esc(C.book)+'" target="_blank" rel="noopener">Open</a></div>':'')+
+     (C.instagram?'<div class="l24-row"><div><b>Instagram</b><span>Send a DM</span></div><a class="l24-btn l24-gh" href="'+esc(C.instagram)+'" target="_blank" rel="noopener">Open</a></div>':'')+
+     (C.address?'<div class="l24-row"><div><b>Visit</b><span>'+esc(C.address)+'</span></div><a class="l24-btn l24-gh" href="'+esc(C.maps)+'" target="_blank" rel="noopener">Directions</a></div>':'')+
+     '<p class="l24-g">On the live site these buttons call, book or open directions straight away.</p></div>'+
+   '<div class="l24-toast" id="l24-toast" role="status"></div>';
+  var $=function(id){return document.getElementById(id)};
+  var tt;function toast(m){var t=$('l24-toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},3400)}
+  var note=$('l24-note');setTimeout(function(){note.classList.add('in')},700);
+  $('l24-look').onclick=function(){note.hidden=true};
+  var dr=$('l24-drawer'),sh=$('l24-sheet'),sc=$('l24-scrim');
+  function openD(){closeS();dr.classList.add('open');sc.classList.add('open');dr.setAttribute('aria-hidden','false');note.hidden=true;setTimeout(function(){$('l24-dx').focus()},200)}
+  function closeD(){dr.classList.remove('open');dr.setAttribute('aria-hidden','true');if(!sh.classList.contains('open'))sc.classList.remove('open')}
+  function openS(t){closeD();$('l24-st').textContent=t?t:'How would you like to reach us?';sh.classList.add('open');sc.classList.add('open');sh.setAttribute('aria-hidden','false');setTimeout(function(){$('l24-sx').focus()},200)}
+  function closeS(){sh.classList.remove('open');sh.setAttribute('aria-hidden','true');if(!dr.classList.contains('open'))sc.classList.remove('open')}
+  document.addEventListener('click',function(e){var o=e.target.closest('[data-l24-open]');if(o){e.preventDefault();openD();return}var c=e.target.closest('[data-l24-contact]');if(c){e.preventDefault();openS(c.getAttribute('data-l24-contact'))}});
+  $('l24-dx').onclick=closeD;$('l24-sx').onclick=closeS;sc.onclick=function(){closeD();closeS()};
+  addEventListener('keydown',function(e){if(e.key==='Escape'){closeD();closeS()}});
+  var cp=$('l24-copy');if(cp)cp.onclick=function(){var n=$('l24-num').textContent;try{navigator.clipboard.writeText(n).then(function(){toast('Number copied')},sel)}catch(_){sel()}function sel(){var r=document.createRange();r.selectNodeContents($('l24-num'));var s=getSelection();s.removeAllRanges();s.addRange(r);toast('Number selected')}};
+  var choice=sw[0]?sw[0].name:'Original';
+  [].forEach.call(document.querySelectorAll('#l24-sw button'),function(b){b.onclick=function(){var s=sw[+b.dataset.i];[].forEach.call(document.querySelectorAll('#l24-sw button'),function(x){x.setAttribute('aria-pressed',x===b)});Object.keys(s.vars||{}).forEach(function(k){doc.style.setProperty(k,s.vars[k])});choice=s.name;wa();if(matchMedia('(max-width: 767px)').matches){setTimeout(function(){closeD();toast(s.name+' it is. Tap Make it yours to try another.')},180)}else{toast(s.name+' it is')}}});
+  [].forEach.call(document.querySelectorAll('.l24-in'),function(inp){inp.oninput=function(){edits[+inp.dataset.i].textContent=inp.value;wa()}});
+  function wa(){var m='Hi Launch24! I saw the website preview for '+C.name+" and I'd like to make it mine.\nColour: "+choice+edits.map(function(el){return '\n'+el.getAttribute('data-l24-edit')+': '+el.textContent.trim()}).join('');$('l24-wa').href='https://wa.me/14373652475?text='+encodeURIComponent(m)}
+  wa();
+  window.L24={toast:toast,contact:openS,open:openD};
+})();
+</script>
+<!-- ===== end Launch24 layer ===== -->
+<script>
+(function(){
+'use strict';
+var BASE='/p/m6xr2t-geely-scarborough/',$=function(i){return document.getElementById(i)},root=document.documentElement;
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var COL=[['green','Teal','#4f8a8c'],['white','White','#eef0f3'],['silver','Silver','#a9bccb'],['grey','Grey','#77797c'],['black','Black','#2c2d30']];
+var color='green',plate='GEELY E5',named=false;
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+function lerp(a,b,t){return a+(b-a)*t}
+function ss(a,b,x){x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)}
+
+/* ---------- pictures: 24 photos plus the half steps between them ---------- */
+var N=48,sets={};
+function load(c,first){
+  var s=sets[c]||(sets[c]={im:[],ok:[]});if(s.go)return s;s.go=true;
+  var order=[first],k,st;
+  [8,4,2,1].forEach(function(st){for(k=0;k<N;k+=st)if(order.indexOf(k)<0)order.push(k)});
+  var i=0;function next(){if(i>=order.length)return;var f=order[i++],im=new Image();
+    im.onload=function(){(im.decode?im.decode():Promise.resolve()).catch(function(){}).then(function(){s.ok[f]=1;dirty=true;next()})};
+    im.onerror=next;im.src=BASE+'spin/'+c+'-'+(f<10?'0':'')+f+'.webp';s.im[f]=im}
+  next();if(document.readyState==='complete')for(k=0;k<5;k++)next();else addEventListener('load',function(){for(var j=0;j<5;j++)next()});
+  return s}
+function near(s,f){for(var d=0;d<N/2;d++){var a=(f+d)%N,b=(f-d+N)%N;if(s.ok[a])return a;if(s.ok[b])return b}return -1}
+
+/* where the plate text sits in each photo: top-left, top-right, bottom-left (frame is 1200 x 488) */
+var Q={"1":[[548.8,306.4],[643.2,306.4],[548.8,316.8]],"2":[[428.0,302.4],[515.2,302.4],[428.0,312.0]],"3":[[260.8,300.0],[334.4,301.1],[260.8,313.3]],"4":[[164.8,301.8],[216.8,303.0],[164.8,308.8]],"5":[[76.0,301.1],[106.4,302.6],[76.0,310.7]],"21":[[1093.6,303.7],[1124.0,301.4],[1093.6,311.5]],"22":[[984.0,303.6],[1034.4,301.8],[984.0,310.7]],"23":[[865.6,304.4],[939.2,302.6],[865.6,312.6]],"24":[[684.8,303.2],[772.0,303.2],[684.8,312.8]],"9":[[1064.0,288.4],[1095.2,286.9],[1064.0,297.7]],"10":[[962.4,289.1],[1014.4,287.1],[962.4,298.2]],"11":[[838.4,293.2],[908.8,291.4],[838.4,303.0]],"12":[[678.4,294.2],[762.4,292.7],[678.4,304.6]],"13":[[552.8,297.6],[643.2,297.2],[552.8,307.2]],"14":[[437.6,293.3],[522.4,294.3],[437.6,303.1]],"15":[[290.4,292.5],[360.0,293.7],[290.4,300.5]],"16":[[185.6,286.2],[238.4,287.5],[185.6,295.6]],"17":[[104.8,286.3],[135.2,289.4],[104.8,294.7]]};
+function quad(f){if(f%2===0)return Q[f/2+1];var a=Q[(f-1)/2+1],b=Q[((f+1)/2)%24+1];if(!a||!b)return a||b?null:null;return a.map(function(p,i){return[(p[0]+b[i][0])/2,(p[1]+b[i][1])/2]})}
+function text(c,q,t,bare){ /* plate space: text is 94 wide and 10.4 tall */
+  c.save();c.transform((q[1][0]-q[0][0])/94,(q[1][1]-q[0][1])/94,(q[2][0]-q[0][0])/10.4,(q[2][1]-q[0][1])/10.4,q[0][0],q[0][1]);
+  if(!bare){c.fillStyle='#20252b';c.fillRect(-7,-5,108,21)}
+  c.fillStyle='#fff';c.textAlign='center';c.textBaseline='alphabetic';c.font='14.2px Michroma, sans-serif';
+  var z=t==='GEELY E5'?1:1.42,w=c.measureText(t).width*z,k=Math.min(1,112/w),v=Math.max(k,.72)*z;c.translate(47,5.2+5.2*v);c.scale(k*z,v);c.lineWidth=.42;c.strokeStyle='#fff';c.lineJoin='round';c.strokeText(t,0,0);c.fillText(t,0,0);c.restore()}
+
+/* headlight centres in each photo (0-based half steps, 1200 x 488) */
+var HL={0:[[388,208],[804,208]],2:[[316,206],[696,204]],4:[[204,204],[524,206]],6:[[152,206],[404,208]],8:[[256,212]],10:[[160,218]],38:[[1040,220]],40:[[952,214]],42:[[800,206],[1052,206]],44:[[668,204],[1000,204]],46:[[500,204],[880,204]]};
+function lamps(f){var a=HL[f];if(a)return a;if(f%2){var p=HL[f-1],q=HL[(f+1)%N];if(p&&q&&p.length===q.length)return p.map(function(v,i){return[(v[0]+q[i][0])/2,(v[1]+q[i][1])/2]});return p||q||[]}return[]}
+
+/* ---------- sky ---------- */
+var VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+var FS='precision highp float;uniform vec2 r;uniform float p,t,hz,gy;'+
+'float h(vec2 v){v=fract(v*vec2(123.34,456.21));v+=dot(v,v+45.32);return fract(v.x*v.y);}'+
+'float n(vec2 v){vec2 i=floor(v),f=fract(v);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}'+
+'float fb(vec2 v){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(v);v=v*2.03+17.1;a*=.5;}return s;}'+
+'vec3 k3(vec3 a,vec3 b,vec3 c){return p<.34?mix(a,b,smoothstep(0.,.34,p)):mix(b,c,smoothstep(.34,.8,p));}'+
+'vec2 sun(){float as=r.x/r.y;return vec2(as*.5-mix(.095,.20,smoothstep(.5,1.6,as)),mix(-.035,mix(.27,.60,smoothstep(.6,1.2,as)),pow(p,1.15)));}'+
+'vec3 sky(vec2 q){float y=max(q.y,0.);'+
+' vec3 T=k3(vec3(.075,.10,.29),vec3(.27,.38,.67),vec3(.47,.72,.93)),M=k3(vec3(.35,.29,.53),vec3(.80,.60,.70),vec3(.67,.83,.94)),H=k3(vec3(1.,.55,.36),vec3(1.,.80,.56),vec3(.94,.97,.97));'+
+' vec3 c=mix(H,M,smoothstep(0.,.24,y));c=mix(c,T,smoothstep(.12,.74,y));'+
+' vec2 s=sun();float d=length((q-s)*vec2(1.,(1.-hz)/.9));vec3 W=k3(vec3(1.,.50,.26),vec3(1.,.74,.42),vec3(1.,.97,.88));'+
+' c+=W*(exp(-d*3.4)*.42+exp(-d*13.)*.36)*mix(1.,.45,p);'+
+' float cl=smoothstep(.47,.82,fb(vec2(q.x*1.5+t*.004+3.,y*7.5+1.)))*smoothstep(.03,.2,y)*smoothstep(1.1,.4,y);'+
+' c=mix(c,k3(vec3(.93,.50,.48),vec3(1.,.80,.70),vec3(1.)),cl*mix(.42,.6,p));'+
+' vec2 g=floor(q*150.);float st=step(.9965,h(g))*smoothstep(.22,.75,y)*(1.-smoothstep(0.,.16,p));c+=st*(.5+.5*sin(t*1.6+h(g+3.)*40.))*.8*smoothstep(.55,.05,length(fract(q*150.)-.5));return c;}'+
+'void main(){vec2 u=gl_FragCoord.xy/r;float as=r.x/r.y;vec2 q=vec2((u.x-.5)*as,(u.y-hz)/(1.-hz)*.9);vec3 amb=k3(vec3(.34,.36,.60),vec3(1.,.82,.76),vec3(1.));vec3 c;'+
+' if(u.y>=hz){c=sky(q);float sd=length((q-sun())*vec2(1.,(1.-hz)/.9));c=mix(c,k3(vec3(1.,.62,.36),vec3(1.,.90,.66),vec3(1.,1.,.96)),smoothstep(.034,.031,sd));}else{float dp=(hz-u.y);float w=(n(vec2(q.x*26./(1.+dp*14.),dp*210.-t*.35))-.5);'+
+'  c=sky(vec2(q.x+w*.05,dp*2.3+abs(w)*.10))*vec3(.80,.86,.92);c=mix(c,vec3(.12,.25,.36)*amb,.18+.25*smoothstep(0.,.12,dp));'+
+'  vec2 s=sun();float gl=smoothstep(.62,.9,n(vec2(q.x*46.,dp*340.-t*.8)))*exp(-abs(q.x-s.x)*(9.-dp*24.));c+=k3(vec3(1.,.5,.28),vec3(1.,.78,.5),vec3(1.))*gl*1.1;}'+
+/* the Bluffs: far wall, then near wall */
+' float x=q.x+as*.5;for(int i=0;i<2;i++){float fi=float(i);float len=mix(.95,.40,fi)*min(as,1.45);float e=1.-x/len;float top=mix(.060,.135,fi)*pow(clamp(e,0.,1.),mix(.55,.42,fi));'+
+'  float rd=abs(n(vec2(x*mix(19.,11.,fi)+fi*9.,2.))-.5)*2.;top*=.74+.34*rd+.10*n(vec2(x*60.,fi));float y=u.y-hz+fi*.012;float base=-fi*.03*clamp(e*3.,0.,1.);'+
+'  float tr=.0075*(1.+fi*.7)*(.55+.6*n(vec2(x*mix(210.,120.,fi),fi))+.35*n(vec2(x*mix(420.,300.,fi),fi)))*step(.02,e);'+
+'  if(e>0.&&y<top+tr&&y>base){float gy2=abs(fb(vec2(x*mix(90.,58.,fi)+y*9.,y*13.))-.47)*3.4;float str=n(vec2(x*3.,y*130.));'+
+'   vec3 cl=mix(vec3(.55,.47,.40),vec3(.97,.90,.78),gy2*.72+.28*str);vec3 li=k3(vec3(.50,.36,.52),vec3(1.12,.82,.66),vec3(1.02,1.,.97));cl*=li*(.80+.32*smoothstep(0.,top,y));'+
+'   float tree=smoothstep(-.004,.004,y-top);float sc=smoothstep(.45,.75,fb(vec2(x*34.,y*46.+4.)))*smoothstep(.42,.0,y/max(top,.001));cl=mix(cl,vec3(.17,.23,.21)*amb*1.05,max(tree,sc*.75));'+
+'   vec3 hzc=sky(vec2(q.x,.03));c=mix(cl,hzc,mix(.40,.10,fi));}}'+
+/* lookout pavement */
+' float ed=gy+.0035*n(vec2(x*90.,1.))+.002*n(vec2(x*300.,4.));if(u.y<ed){float d=(gy-u.y)/gy;float pz=1./(d+.09);vec2 g=vec2(q.x*pz*1.4,pz*3.);'+
+'  float s=fb(g*9.)*.5+n(g*60.)*.5*smoothstep(0.,.5,d);vec3 gr=vec3(.60,.62,.66)*(.80+.30*s);gr*=amb;vec3 rf=sky(vec2(q.x,.02+d*.5));c=mix(gr,rf,mix(.30,.14,smoothstep(0.,.7,d)));'+
+'  c*=mix(.74,1.,smoothstep(0.,.05,d));c*=1.-.20*smoothstep(.5,1.,d);}'+
+' c+=(h(gl_FragCoord.xy)-.5)/140.;gl_FragColor=vec4(c,1.);}';
+var pin=$('pin'),sky=$('sky'),gl=null,U={};
+try{gl=sky.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'})}catch(_){}
+if(gl){var mk=function(k,s){var o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o};
+  var a=mk(gl.VERTEX_SHADER,VS),b=mk(gl.FRAGMENT_SHADER,FS);
+  if(a&&b){var P=gl.createProgram();gl.attachShader(P,a);gl.attachShader(P,b);gl.linkProgram(P);gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var l=gl.getAttribLocation(P,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);['r','p','t','hz','gy'].forEach(function(k){U[k]=gl.getUniformLocation(P,k)})}else gl=null}
+if(!gl)sky.style.display='none';
+sky.addEventListener('webglcontextlost',function(e){e.preventDefault();gl=null;sky.style.display='none'});
+
+/* ---------- the car ---------- */
+var car=$('car'),cx=car.getContext('2d'),off=document.createElement('canvas');off.width=1200;off.height=488;var ox=off.getContext('2d');
+var W=0,H=0,D=1,HZ=.45,GY=.33,dirty=true;
+function size(){var b=pin.getBoundingClientRect();W=b.width;H=b.height;D=Math.min(devicePixelRatio||1,2);car.width=Math.round(W*D);car.height=Math.round(H*D);var s=W<700?Math.min(D,1.5)*.8:Math.min(1,1500/W);sky.width=Math.round(W*s);sky.height=Math.round(H*s);
+  var wide=W>=900;HZ=wide?.43:.41;GY=wide?.32:.335;dirty=true}
+var FR=[.44,.56,.71,.81,.89,.93,.95,.93,.88,.81,.69,.54,.44];
+function frac(f){var a=f/2,k=a>12?24-a:a,i=Math.floor(k);return lerp(FR[i],FR[Math.min(12,i+1)],k-i)}
+/* scroll position -> turn of the car (half steps), with a rest at every caption */
+var KEY=[[0,4],[.13,4],[.235,12],[.33,12],[.43,20],[.52,20],[.62,36],[.72,36],[.80,44],[.90,44],[1,48]];
+function turn(p){for(var i=1;i<KEY.length;i++)if(p<=KEY[i][0]){var a=KEY[i-1],b=KEY[i];return lerp(a[1],b[1],ss(a[0],b[0],p))}return 48}
+var SK=[[0,0],[.13,.03],[.25,.17],[.35,.27],[.44,.62],[.7,.85],[1,1]];function light(p){for(var i=1;i<SK.length;i++)if(p<=SK[i][0])return lerp(SK[i-1][1],SK[i][1],(p-SK[i-1][0])/(SK[i][0]-SK[i-1][0]));return 1}
+var target=0,cur=-1,drag=0,vel=0,beats=[].slice.call(document.querySelectorAll('[data-beat]')),CUT=[0,.165,.375,.565,.765,1.01];
+var lampOn=RM?1:0,intro=RM?0:-5,wipe=1,old=null;
+function box(f){var wide=W>=900,land=H<480&&W>=600,low=!wide&&H<660;if(land){var lw=Math.min(W*.56/frac(f),H*.6/.275);return{w:lw,h:lw*488/1200,x:W*.70-lw/2,y:H-40-lw*.9*488/1200}}var fw=Math.min(W*(wide?.9:low?.86:.95)/frac(f),(wide?.405:.37)*H/.275,1700);return{w:fw,h:fw*488/1200,x:W*.5+(wide?W*.105:0)-fw/2,y:H-(wide?64:low?122:148)-fw*.9*488/1200}}
+function paint(c,s,f,p){ /* one graded frame into the off-screen canvas */
+  ox.globalCompositeOperation='source-over';ox.clearRect(0,0,1200,488);ox.drawImage(s.im[f],0,0,1200,488);var q=quad(f);if(q)text(ox,q,plate);
+  var n=1-ss(0,.36,p),w=ss(0,.2,p)*(1-ss(.36,.72,p));
+  if(n>.01||w>.01){ox.globalCompositeOperation='source-atop';
+    if(n>.01){var m=function(v){return Math.round(255-(255-v)*n)};ox.globalCompositeOperation='multiply';ox.fillStyle='rgb('+m(122)+','+m(128)+','+m(174)+')';ox.fillRect(0,0,1200,488);ox.globalCompositeOperation='destination-in';ox.drawImage(s.im[f],0,0,1200,488);ox.globalCompositeOperation='source-atop';var g=ox.createLinearGradient(0,40,0,330);g.addColorStop(0,'rgba(255,150,110,'+(.20*n)+')');g.addColorStop(1,'rgba(255,150,110,0)');ox.fillStyle=g;ox.fillRect(0,0,1200,488)}
+    if(w>.01){g=ox.createLinearGradient(1200,0,0,300);g.addColorStop(0,'rgba(255,170,110,'+(.26*w)+')');g.addColorStop(1,'rgba(90,70,140,'+(.07*w)+')');ox.fillStyle=g;ox.fillRect(0,0,1200,488)}}
+  ox.globalCompositeOperation='source-over'}
+function draw(sp){var p=light(sp);
+  var fx=turn(sp)+intro+drag,f=((Math.round(fx)%N)+N)%N,s=sets[color],k=near(s,f);cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
+  if(k<0&&old&&near(sets[old],f)>=0){s=sets[old];k=near(s,f)}if(k<0)return;
+  var b=box(((fx%N)+N)%N);cx.imageSmoothingQuality='high';
+  /* soft reflection on the pavement */
+  function put(set,fr,clip){paint(null,set,fr,p);cx.save();if(clip!=null){cx.beginPath();var e=b.x+b.w*clip;cx.moveTo(b.x-20,-10);cx.lineTo(e+60,-10);cx.lineTo(e-60,H+10);cx.lineTo(b.x-20,H+10);cx.clip()}
+    var base=b.y+b.h*.905;cx.save();cx.globalAlpha=.10;cx.translate(0,base*2);cx.scale(1,-1);cx.beginPath();cx.rect(b.x,base-b.h*.5,b.w,b.h*.49);cx.clip();cx.drawImage(off,b.x,b.y,b.w,b.h);cx.restore();cx.drawImage(off,b.x,b.y,b.w,b.h);cx.restore()}
+  if(wipe<1&&old){var o=near(sets[old],f);if(o>=0)put(sets[old],o,null);cx.save();put(s,k,wipe);cx.restore()}else put(s,k,null);
+  var L=lampOn*(1-ss(.16,.40,p));
+  if(L>.01){var S=b.w/1200;cx.globalCompositeOperation='lighter';lamps(k).forEach(function(v){var x=b.x+v[0]*S,y=b.y+v[1]*S,r=150*S*(.8+.2*L);var g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,255,255,'+L+')');g.addColorStop(.07,'rgba(235,242,255,'+.85*L+')');g.addColorStop(.22,'rgba(190,212,255,'+.28*L+')');g.addColorStop(1,'rgba(150,180,255,0)');cx.fillStyle=g;cx.fillRect(x-r,y-r,r*2,r*2);
+      cx.save();cx.translate(x,y);cx.scale(1,.014);g=cx.createRadialGradient(0,0,0,0,0,r*1.2);g.addColorStop(0,'rgba(220,232,255,'+.5*L+')');g.addColorStop(1,'rgba(160,190,255,0)');cx.fillStyle=g;cx.fillRect(-r*2.1,-r*2.1,r*4.2,r*4.2);cx.restore();
+      cx.save();cx.translate(x+(v[0]-600)*S*.16,b.y+b.h*1.0);cx.scale(1,.17);g=cx.createRadialGradient(0,0,0,0,0,r*2.2);g.addColorStop(0,'rgba(225,232,255,'+.40*L+')');g.addColorStop(1,'rgba(160,190,255,0)');cx.fillStyle=g;cx.fillRect(-r*2.2,-r*2.2,r*4.4,r*4.4);cx.restore()});cx.globalCompositeOperation='source-over'}
+  /* charge port marker rides on the front fender in photos 19 and 20 */
+  var pt=$('port'),show=sp>.585&&sp<.755&&Math.abs(fx-37)<3.4;pt.classList.toggle('on',show);if(show){var px=lerp(990,768,(fx-34)/8);pt.style.left=(b.x+px*b.w/1200)+'px';pt.style.top=(b.y+212*b.w/1200)+'px'}
+}
+function beat(p){var i=0;while(p>=CUT[i+1])i++;beats.forEach(function(b,k){b.classList.toggle('on',k===i)});pin.classList.toggle('day',p>.4)}
+var stage=$('stage'),top_=$('top'),last=0,tl=0;
+function read(){var r=stage.getBoundingClientRect(),bar=pin.offsetTop!==undefined?parseFloat(getComputedStyle(pin).top)||44:44;target=clamp((bar-r.top)/(r.height-H),0,1);var past=r.bottom<bar+70;top_.classList.toggle('solid',past);top_.classList.toggle('day',!past&&target>.4);document.body.classList.toggle('past',past);return r.bottom>0}
+var t0=performance.now();
+function tick(now){requestAnimationFrame(tick);if(document.hidden)return;var vis=read();if(!vis&&cur>=0)return;
+  var dt=Math.min(50,now-last)/16.7;last=now;if(cur<0||RM)cur=target;
+  var d=target-cur;if(Math.abs(d)>.0002){cur+=d*(1-Math.pow(.86,dt));dirty=true}else cur=target;
+  var e=now-t0;if(!RM&&e<2600){lampOn=e<500?0:e<580?.9:e<700?.15:clamp((e-700)/500,0,1);intro=-5*(1-ss(500,2500,e));dirty=true}else if(!RM&&intro!==0){intro=0;lampOn=1;dirty=true}
+  if(!grab&&(Math.abs(vel)>.01||drag)){drag+=vel*dt;vel*=Math.pow(.93,dt);if(Math.abs(d)>.002)drag*=Math.pow(.9,dt);if(Math.abs(drag)<.05&&Math.abs(vel)<.02)drag=vel=0;dirty=true}
+  if(!grab&&drag&&Math.abs(vel)<.02&&Math.abs(d)<.0002){var full=turn(cur)+drag,ev=Math.round(full/2)*2;if(Math.abs(ev-full)>.01){drag+=(ev-full)*.2;dirty=true}}
+  if(wipe<1){wipe=Math.min(1,wipe+.03*dt);dirty=true}
+  if(gl&&(dirty||(!RM&&now-tl>50))){tl=now;gl.viewport(0,0,sky.width,sky.height);gl.uniform2f(U.r,sky.width,sky.height);gl.uniform1f(U.p,light(cur));gl.uniform1f(U.t,(now-t0)/1000);gl.uniform1f(U.hz,HZ);gl.uniform1f(U.gy,GY);gl.drawArrays(gl.TRIANGLES,0,3)}
+  if(dirty){dirty=false;beat(cur);draw(cur)}}
+var grab=null;
+car.addEventListener('pointerdown',function(e){grab={x:e.clientX,d:drag};vel=0;car.setPointerCapture(e.pointerId)});
+car.addEventListener('pointermove',function(e){if(!grab)return;var n=grab.d-(e.clientX-grab.x)/(W<700?11:22);vel=(n-drag)*.6;drag=n;dirty=true});
+['pointerup','pointercancel'].forEach(function(k){car.addEventListener(k,function(){grab=null})});
+addEventListener('resize',size);if(window.ResizeObserver)new ResizeObserver(size).observe(pin);
+
+/* ---------- colour ---------- */
+document.querySelectorAll('.cols').forEach(function(g){g.innerHTML=COL.map(function(c){return '<button type="button" class="dot" aria-label="'+c[1]+'" aria-pressed="'+(c[0]===color)+'" data-c="'+c[0]+'"><i style="--c:'+c[2]+'"></i></button>'}).join('')+'<span>'+COL[0][1]+'</span>'});
+function setColor(c){if(c===color||!COL.some(function(x){return x[0]===c}))return;old=color;color=c;load(c,((Math.round(turn(Math.max(cur,0))+drag)%N)+N)%N);wipe=RM?1:0;dirty=true;
+  document.querySelectorAll('.dot').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===c)});var nm=COL.filter(function(x){return x[0]===c})[0][1];document.querySelectorAll('.cols span').forEach(function(s){s.textContent=nm});root.style.setProperty('--body',c);front(true)}
+document.addEventListener('click',function(e){var b=e.target.closest('.dot');if(b)setColor(b.dataset.c)});
+new MutationObserver(function(){var v=root.style.getPropertyValue('--body').trim();if(v)setColor(v)}).observe(root,{attributes:true,attributeFilter:['style']});
+
+/* ---------- name plate ---------- */
+var fc=$('front'),fx2=fc.getContext('2d'),pc=$('passc'),px2=pc.getContext('2d'),FI={},started=false;
+function fimg(c,cb){var i=FI[c];if(i&&i.ready)return cb(i);if(!i){i=FI[c]=new Image();i.src=BASE+'front/'+c+'.webp'}i.addEventListener('load',function(){i.ready=true;cb(i)},{once:true})}
+function carOn(c,im,x,y,w){ /* front photo with the name, 1640 x 1220 */
+  var k=w/1640;c.save();c.translate(x,y);c.scale(k,k);c.drawImage(im,0,0,1640,1220);
+  text(c,[[692,764],[928,764],[692,790]],plate,1);
+  c.globalCompositeOperation='lighter';[[300,515],[1322,515]].forEach(function(v){var g=c.createRadialGradient(v[0],v[1],0,v[0],v[1],210);g.addColorStop(0,'rgba(255,255,255,.75)');g.addColorStop(.12,'rgba(220,232,255,.30)');g.addColorStop(.45,'rgba(190,212,255,.06)');g.addColorStop(1,'rgba(180,205,255,0)');c.fillStyle=g;c.fillRect(v[0]-210,v[1]-210,420,420)});c.restore()}
+function front(){if(!started)return;var c=color;fimg(c,function(im){if(c!==color)return;fx2.clearRect(0,0,1640,1220);carOn(fx2,im,0,0,1640);px2.clearRect(0,0,940,1175);carOn(px2,im,-30,430,1000)})}
+new IntersectionObserver(function(en,o){if(en[0].isIntersecting){started=true;front();o.disconnect()}},{rootMargin:'900px'}).observe(fc);
+function clean(s){return s.toUpperCase().replace(/[^A-Z0-9 .\-ÀÂÇÉÈÊËÎÏÔÛÙÜÑ]/g,'').slice(0,8)}
+function setPlate(s,from){var c=clean(s);named=!!c.trim();plate=named?c.trim():'GEELY E5';if(from!=='p')$('pname').value=c;dirty=true;front()}
+$('pname').addEventListener('input',function(){var c=clean(this.value);if(c!==this.value)this.value=c;setPlate(c,'p');if(!lnTouched)$('ln').value=c?c.charAt(0)+c.slice(1).toLowerCase():'';greet()});
+$('pform').addEventListener('submit',function(e){e.preventDefault();card(function(b){give(b,'my-geely-e5.png')},false)});
+function give(blob,name){var f;try{f=new File([blob],name,{type:'image/png'})}catch(_){}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){navigator.share({files:[f]}).catch(function(){});return}
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);L24.toast('Picture saved')}
+function card(cb,isPass){fimg(color,function(im){var c=document.createElement('canvas');c.width=1080;c.height=1350;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,1350);[[0,'#232c66'],[.42,'#77618f'],[.68,'#f3a383'],[.779,'#ffcf9f'],[.78,'#5a5a80'],[1,'#3b3f6c']].forEach(function(s){g.addColorStop(s[0],s[1])});x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  carOn(x,im,-30,500,1140);x.fillStyle='#fff';x.textBaseline='top';var l1=isPass?$('gm').textContent:(named?plate.charAt(0)+plate.slice(1).toLowerCase()+' is in line.':'Morning, Scarborough.');var z=92;do{x.font='650 '+z+'px "Mona Sans", sans-serif';z-=4}while(x.measureText(l1).width>960&&z>30);x.fillText(l1,60,78);x.font='500 36px "Mona Sans", sans-serif';x.fillText(isPass?'First-drive pass, Geely Scarborough':'The all-electric Geely E5. Geely Scarborough.',62,200);
+  c.toBlob(cb,'image/png')})}
+
+/* ---------- waiting for ---------- */
+var WAIT=['Price','Range','Versions and colours','Warranty','Opening day','Test drives'];
+$('wait').innerHTML=WAIT.map(function(w){return '<button type="button" class="chip" aria-pressed="false">'+w+'</button>'}).join('');
+$('wait').onclick=function(e){var b=e.target.closest('.chip');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
+function waits(){return [].filter.call($('wait').children,function(b){return b.getAttribute('aria-pressed')==='true'}).map(function(b){return b.textContent})}
+
+/* ---------- the line ---------- */
+var LG=[['English','English','Good morning','en'],['Tamil','தமிழ்','காலை வணக்கம்','ta'],['Cantonese','廣東話','早晨','zh-HK'],['Mandarin','普通话','早上好','zh-CN'],['Tagalog','Tagalog','Magandang umaga','tl'],['Hindi','हिन्दी','सुप्रभात','hi'],['Urdu','اردو','صبح بخیر','ur'],['Gujarati','ગુજરાતી','સુપ્રભાત','gu'],['French','Français','Bonjour','fr']];
+$('lang').innerHTML=LG.map(function(l,i){return '<label class="chip" lang="'+l[3]+'"><input type="radio" name="lang" value="'+i+'"'+(i?'':' checked')+' aria-label="'+l[0]+'">'+l[1]+'</label>'}).join('');
+$('home').innerHTML=['Yes','No','Condo or apartment','Not sure'].map(function(v){return '<label class="chip"><input type="radio" name="home" value="'+v+'">'+v+'</label>'}).join('');
+var form=$('lform'),lnTouched=false;
+function lang(){return LG[+form.elements.lang.value||0]}
+function greet(){var l=lang(),nm=$('ln').value.trim(),g=$('gm');g.textContent=l[2]+(nm?(l[3]==='ur'?'، ':/^zh/.test(l[3])?'，':', ')+nm:'');g.lang=l[3];g.dir=l[3]==='ur'?'rtl':'ltr'}
+$('ln').addEventListener('input',function(){lnTouched=true;greet();setPlate(this.value.trim().split(' ')[0])});
+$('lang').addEventListener('change',greet);
+form.addEventListener('submit',function(e){e.preventDefault();var n=$('ln').value.trim(),p=$('lp').value,er=$('lerr'),bad=null;$('ln').removeAttribute('aria-invalid');$('lp').removeAttribute('aria-invalid');
+  if(!n){er.textContent='Add your first name.';bad=$('ln')}else if(p.replace(/\D/g,'').length<10){er.textContent='Add a 10-digit mobile number so we can reach you.';bad=$('lp')}else if(!$('lok').checked){er.textContent='Tick the box so we’re allowed to call or text you.';bad=$('lok')}
+  if(bad){bad.setAttribute('aria-invalid','true');bad.focus();return}er.textContent='';
+  var c=COL.filter(function(x){return x[0]===color})[0][1],w=waits(),h=form.elements.home.value;
+  var rows=[['Name',n],['Mobile',p],['Language',lang()[0]],['Drives now',$('lc').value.trim()||'Not given'],['Buying',$('lt').value],['Home charging',h||'Not given'],['Colour',c],['Waiting for',w.length?w.join(', '):'Nothing picked'],['Consent','Call and text']];
+  $('lcard').innerHTML='';rows.forEach(function(r){var a=document.createElement('dt'),b=document.createElement('dd');a.textContent=r[0];b.textContent=r[1];$('lcard').append(a,b)});
+  $('thanks').textContent='On the live site, '+n+' would now be in line. Here’s the pass to keep or share.';$('lwrap').classList.add('sent');$('after').focus({preventScroll:true});$('line').scrollIntoView();L24.toast('Preview only: nothing was sent')});
+$('again').onclick=function(){$('lwrap').classList.remove('sent');$('ln').focus()};
+$('passdl').onclick=function(){card(function(b){give(b,'first-drive-pass.png')},true)};
+
+/* calendar file for the Toronto show */
+$('ics').onclick=function(){var t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Geely Scarborough//EN','BEGIN:VEVENT','UID:cias-2027@geely-scarborough','DTSTAMP:20261228T000000Z','DTSTART;VALUE=DATE:20270212','DTEND;VALUE=DATE:20270213','SUMMARY:See the Geely E5 at the Toronto auto show (opening day)','LOCATION:Metro Toronto Convention Centre\\, 255 Front St W\\, Toronto','DESCRIPTION:Check autoshow.ca for hours and tickets.','END:VEVENT','END:VCALENDAR'].join('\r\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='toronto-auto-show.ics';a.click();L24.toast('Saved. Open it to add the date.')};
+
+/* owner panel */
+var gd=$('gain');function openG(){gd.showModal();gd.scrollTop=0;root.style.overflow='hidden'}gd.addEventListener('close',function(){root.style.overflow=''});$('gx').onclick=function(){gd.close()};$('gopen').addEventListener('click',function(){gd.close()});
+function calc(){var a=+$('c1').value,b=+$('c2').value;$('o1').textContent=a;$('o2').textContent=b;$('o3').textContent=(a*b).toLocaleString('en-CA')}$('c1').oninput=$('c2').oninput=calc;
+addEventListener('DOMContentLoaded',function(){var k=document.querySelector('.l24-bar .l24-keep');if(!k)return;var w=document.createElement('span');w.className='gain-w';k.parentNode.insertBefore(w,k);var b=document.createElement('button');b.type='button';b.className='gain-b';b.textContent='What you gain';b.onclick=openG;w.append(b,k)});
+
+size();load('green',4);greet();
+if(document.fonts&&document.fonts.load)document.fonts.load('14px Michroma').then(function(){dirty=true;front()});
+requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* Launch24: count preview opens and clicks (first-party, /api/event). */
+(function(){
+  var vid='';try{vid=localStorage.getItem('l24_vid')||'';if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('l24_vid',vid)}}catch(_){}
+  var q=new URLSearchParams(location.search);
+  function send(name){try{var b=JSON.stringify({name:name,visitor_id:vid,path:location.pathname,utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||''});
+    if(navigator.sendBeacon)navigator.sendBeacon('/api/event',new Blob([b],{type:'application/json'}));else fetch('/api/event',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true})}catch(_){}}
+  send('preview_view');
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#l24-pay,#l24-wa');if(a)send(a.id==='l24-pay'?'preview_claim_click':'preview_changes_click')},true);
+})();
+</script>
+</body>
+</html>
