@@ -1,63 +1,67 @@
-<header class="top"><div class="w"><a href="#year" aria-label="Pinnacle Consultant, top of page"><img src="/p/@@SLUG/img/logo.svg" width="271" height="69" alt="Pinnacle Consultant"></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tk" viewBox="0 0 17 14"><path d="M2 7.500l4.300 4.300L15 2.200"/></symbol></svg>
+<header class="top" id="top"><div class="w"><a href="#home" aria-label="Pinnacle Consultant, top of page"><img src="/p/@@SLUG/img/logo.svg" width="271" height="69" alt="Pinnacle Consultant"></a>
 <nav aria-label="Main"><a href="#services">Services</a><a href="#industries">Industries</a><a href="#start">Getting started</a><a href="#questions">Questions</a></nav><a class="btn" href="#book">Book a call</a></div></header>
-<main>
-<section id="year" aria-labelledby="h">
-<div class="sky"><div class="w say"><div><h1 id="h" data-l24-edit="Headline">See every tax date your business owes this year</h1></div>
-<div><p data-l24-edit="Tagline">Tell us how your business is set up. Then let Pinnacle handle the climb: bookkeeping, payroll and tax filing across Canada.</p><p class="peak" id="peak" aria-live="polite"></p></div></div>
-<div class="ridge" id="ridge"><svg aria-hidden="true" focusable="false"></svg><div class="cols" id="cols" role="group" aria-label="Show what is due in a month"></div></div></div>
-<div class="ground"><div class="w">
-<form id="set" class="set" style="display:block" onsubmit="return false">
-<fieldset><legend>Your business is</legend><div class="seg"><label><input type="radio" name="t" value="corp" checked><span>A corporation</span></label><label><input type="radio" name="t" value="self"><span>Self-employed</span></label></div></fieldset>
-<fieldset id="fye"><label class="lb" for="ye">Your year ends in</label><select id="ye"></select></fieldset>
-<fieldset><legend>You file GST/HST</legend><div class="seg"><label><input type="radio" name="g" value="m"><span>Monthly</span></label><label><input type="radio" name="g" value="q" checked><span>Quarterly</span></label><label><input type="radio" name="g" value="y"><span>Yearly</span></label><label><input type="radio" name="g" value="n"><span>Not registered</span></label></div></fieldset>
-<fieldset style="margin:0"><legend>Choose all that apply</legend><div class="seg"><label><input type="checkbox" name="pay" checked><span>I have employees</span></label><label><input type="checkbox" name="sub"><span>I pay construction subcontractors</span></label><label><input type="checkbox" name="div"><span>I pay dividends</span></label><label><input type="checkbox" name="law"><span>Law firm with a trust account</span></label><label><input type="checkbox" name="nr"><span>I pay rent, interest or royalties abroad</span></label></div></fieldset>
-</form>
-<div class="due"><h2 id="dh" tabindex="-1"></h2><p id="ds"></p><ul class="list" id="list" tabindex="0" aria-labelledby="dh"></ul>
-<button class="txt" id="all" type="button"></button></div>
-<div class="acts"><a class="btn" href="#book">Hand this list to Pinnacle</a><button class="btn ln" id="ics" type="button">Add dates to my calendar</button></div>
-<p class="fine" style="grid-column:1/-1;margin-top:0">General dates for 2027 from the Canada Revenue Agency, Ontario and the Law Society of Ontario, checked January 2, 2027. CRA dates that land on a weekend or holiday show the next business day. Tax instalments aren't included, and your payroll schedule can differ by remitter type. We confirm your exact dates on the call.</p>
-</div></div></section>
+<main id="home">
+<div class="hero"><svg class="eng" id="eng" aria-hidden="true" focusable="false" preserveAspectRatio="none"></svg><div class="w"><h1 data-l24-edit="Headline">Your whole tax year, kept in order</h1>
+<p data-l24-edit="Tagline">Pinnacle looks after bookkeeping, payroll and tax filing for businesses across Canada. Set up your year below to see what's due and when.</p>
+<div class="row"><a class="btn" href="#book">Book a call</a><a class="btn gh" href="#services">What we do</a></div></div></div>
+<section id="year" aria-labelledby="yh"><div class="w"><div class="yr">
+<form class="set" id="set" onsubmit="return false"><button class="sumry" id="chg" type="button" aria-expanded="false" aria-controls="setin"><span><b>Your setup</b><span id="ss"></span></span><u>Change</u></button><div class="in" id="setin">
+<fieldset><legend>Your business</legend><div class="sg"><label><input type="radio" name="t" value="corp" checked><span>Corporation</span></label><label><input type="radio" name="t" value="self"><span>Self-employed</span></label></div></fieldset>
+<fieldset id="fye"><label class="lb" for="ye">Year-end</label><select id="ye"></select></fieldset>
+<fieldset><legend>GST/HST filing</legend><div class="sg"><label><input type="radio" name="g" value="m"><span>Month</span></label><label><input type="radio" name="g" value="q" checked><span>Quarter</span></label><label><input type="radio" name="g" value="y"><span>Year</span></label><label><input type="radio" name="g" value="n"><span>None</span></label></div></fieldset>
+<fieldset style="margin:0"><legend style="margin-bottom:2px">Also part of your year</legend><div class="ck" id="ck"><label><input type="checkbox" name="pay" checked><span>Employees</span></label><label><input type="checkbox" name="sub"><span>Construction subcontractors</span></label><label><input type="checkbox" name="div"><span>Dividends</span></label><label><input type="checkbox" name="law"><span>Law firm trust account</span></label><label><input type="checkbox" name="nr"><span>Payments to non-residents</span></label></div></fieldset></div></form>
+<div class="brd"><div class="hd"><h2 id="yh">Your 2027 tax year</h2><div class="key" id="key"></div></div>
+<div class="cols" id="cols" role="group" aria-label="Show what is due in a month"></div>
+<div class="led"><h3 id="dh" aria-live="polite"></h3><div class="scr" id="scr" tabindex="0" aria-labelledby="dh"><table><tbody id="list"></tbody></table></div><p class="tot"><span id="tl"></span><span class="dbl" id="tn"></span></p></div>
+<div class="act"><a class="btn" href="#book">Hand this to Pinnacle</a><button class="btn wh" id="ics" type="button">Add to my calendar</button><button class="lk" id="all" type="button"></button></div></div></div>
+<p class="fine">General 2027 dates from the Canada Revenue Agency, Ontario and the Law Society of Ontario, checked January 2, 2027. CRA dates that land on a weekend or holiday show the next business day. Tax instalments aren't included, and payroll dates can differ by remitter type. We confirm your exact dates on the call.</p></div></section>
 
-<section class="p keep"><div class="w"><h2>The apps are on our bill. The data is always yours.</h2><div><p>We work in Xero, QuickBooks Online and QuickBooks Desktop, and collect your paperwork with Dokka and Hubdoc. Their fees are included in our service fee.</p><p>If you ever leave, every app and everything in it is transferred back to you.</p></div></div></section>
+<section class="p" id="services"><div class="w"><div class="intro"><h2>The work behind a clean set of books</h2><p>Take one piece or the whole thing. Most of it happens online, with on-site bookkeeping available in Toronto.</p></div>
+<div class="ben">
+<article class="t l"><div class="v"><div class="pp rec" data-see><table><thead><tr><th scope="col">Entry</th><th scope="col" class="num">Bank</th><th scope="col" class="num">Books</th><td style="border:0"></td></tr></thead><tbody id="rec"></tbody><tfoot><tr><td>Difference</td><td></td><td class="num"><span class="dbl">0.00</span></td><td></td></tr></tfoot></table></div></div><div class="c"><h3>Bookkeeping</h3><p>Bank and credit card reconciliation, deferred revenue and expenses, department books, and reporting for Stripe, PayPal, Shopify and Amazon.</p><button class="lk" type="button" data-ask="Bookkeeping">Ask about bookkeeping</button></div></article>
+<article class="t"><div class="v"><div class="forms" aria-hidden="true"><div class="pp fm"><b>T4</b><span>Pay slips and summary</span></div><div class="pp fm"><b>GST/HST</b><span>Return and payment</span></div><div class="pp fm"><b>T2</b><span>Corporate income tax return</span></div><span class="stp">Filed</span></div></div><div class="c"><h3>Tax filing</h3><p>T1, T2 and GST/HST returns, plus T4, T4A, T5, T5018 and NR4 slips.</p><button class="lk" type="button" data-ask="Tax filing">Ask about tax filing</button></div></article>
+<article class="t"><div class="v"><div class="pp stub"><p><span>Gross pay</span><span>3,200.00</span></p><p><span>Income tax</span><span>(512.30)</span></p><p><span>CPP</span><span>(176.40)</span></p><p><span>EI</span><span>(52.20)</span></p><p><span>Net pay</span><span class="dbl">2,459.10</span></p></div></div><div class="c"><h3>Payroll</h3><p>Every pay run, WSIB and Employer Health Tax filings, and year-end T4s.</p><button class="lk" type="button" data-ask="Payroll">Ask about payroll</button></div></article>
+<article class="t l dk"><div class="v" style="padding-bottom:0"><div class="cash" id="cash"><p><span id="cm"></span><b id="cv"></b></p><svg id="cs" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="Sample chart of cash in the bank rising over a year"></svg></div></div><div class="c"><h3>Financial controller</h3><p>Month-end closing, cash flow projections, budgets, job costing, inventory, financial controls and audit preparation.</p><button class="lk" type="button" data-ask="Financial controller">Ask about a controller</button></div></article>
+<article class="t l"><div class="v"><div class="tri" data-see><div class="pp"><span>Trust bank statement</span><b>48,250.00</b></div><i aria-hidden="true">=</i><div class="pp"><span>Trust ledger</span><b>48,250.00</b></div><i aria-hidden="true">=</i><div class="pp"><span>Client balances</span><b>48,250.00</b></div><div class="pp df"><svg class="tk" aria-hidden="true"><use href="#tk"/></svg>Difference this month<span class="dbl">0.00</span></div></div></div><div class="c"><h3>Law firm bookkeeping</h3><p>Three-way trust reconciliation every month, internal reviews, and support in your office if an audit is coming.</p><button class="lk" type="button" data-ask="Law firm bookkeeping">Ask about trust accounts</button></div></article>
+<article class="t"><div class="v"><ul class="pp bill"><li>Supplier invoice<span class="num">1,480.00</span><small>Due Friday</small><em>Scheduled</em></li><li>US software bill<span class="num">US$240.00</span><small>Due the 15th</small><em>Scheduled</em></li><li>Board report<span></span><small>Budget against actual</small><em>Ready</em></li></ul></div><div class="c"><h3>Payables and CFO services</h3><p>Vendor payments, foreign exchange, cash planning, budgets and board reports.</p><button class="lk" type="button" data-ask="Payables and CFO services">Ask about CFO services</button></div></article>
+</div><p class="ex">The figures shown here are samples.</p></div></section>
 
-<section class="p" id="services"><div class="w"><h2>What we take off your desk</h2><p class="lead">One piece or the whole thing. Most of it happens online, and we offer on-site bookkeeping in Toronto.</p>
-<ul class="svc" id="svc"></ul></div></section>
+<section class="p inv"><div class="w"><div><h2>The apps are on our bill. The data is always yours.</h2><p class="lead">We work in Xero and QuickBooks, and collect your paperwork with Dokka and Hubdoc. Their fees are already part of our service fee.</p><p class="lead">If you ever leave, every app and everything in it is transferred back to you.</p></div>
+<div class="pp iv" data-see><h3>Your apps <span>Sample</span></h3><ul id="apps"></ul><p class="tot"><span>Billed to you separately</span><span class="dbl">$0.00</span></p></div></div></section>
 
-<section class="p ind" id="industries"><div class="w"><h2>Your industry has its own tricky parts</h2><div class="g"><div class="tabs" id="tabs" role="tablist" aria-label="Industries"></div><div class="pan" id="pan" role="tabpanel" tabindex="0"><h3></h3><p></p><button class="btn" type="button"></button></div></div></div></section>
+<section class="p ind" id="industries"><div class="w"><div class="intro"><h2>Your industry keeps different books</h2><p>Choose yours to see what needs extra care.</p></div><div class="g"><div class="tabs" id="tabs" role="tablist" aria-label="Industries"><i></i></div><div class="pan" id="pan" role="tabpanel" tabindex="0"><div><h3></h3><p class="d"></p><button class="btn wh" type="button">See a tax year like this</button></div><div class="acc"><p>Accounts to watch</p><ul></ul></div><div class="mini" id="mini" aria-hidden="true"></div></div></div></div></section>
 
-<section class="p" id="start"><div class="w"><h2>From first call to first day</h2><ol class="st">
-<li><h3>Discovery call</h3><p>You tell us where things stand, what's going wrong and where you want to go.</p></li>
-<li><h3>Your plan and price</h3><p>As little as one business day. Large, complex companies take four or five.</p></li>
-<li><h3>You say yes</h3><p>We go through the plan, the timing and the price together. Nothing starts before you agree.</p></li>
-<li><h3>We start</h3><p>Our team can begin within 24 hours of your go-ahead.</p></li></ol></div></section>
+<section class="p stepw" id="start"><div class="w"><h2>From first call to first day</h2><ol class="st">
+<li><b>One call</b><h3>Tell us where things stand</h3><p>What's working, what isn't and where you want the business to go.</p></li>
+<li><b>1 to 5 business days</b><h3>Get your plan and price</h3><p>Most of that time is for large, complex companies.</p></li>
+<li><b>Your yes</b><h3>Go through it with us</h3><p>Plan, timing and price. Nothing starts before you agree.</p></li>
+<li><b>Within 24 hours</b><h3>We can begin</h3><p>Our team is ready to start once you give the go-ahead.</p></li></ol></div></section>
 
-<section class="p who"><div class="w"><h2>Led by a Chartered Accountant</h2><div><p>Hiren Zinzuwadia leads Pinnacle, with more than ten years in accounting and long-standing clients across Canadian industries.</p><p>More than 100 recurring clients rely on the team for bookkeeping, payroll, tax and financial control.</p></div></div></section>
-
-<section class="p book" id="book"><div class="w"><div><h2>Book your discovery call</h2><p class="lead">Your answers go ahead of you, so the call starts with your business.</p>
-<div class="att"><b>We'll include your 2027 dates</b><p id="att"></p></div>
+<section class="p book" id="book"><div class="w"><div><h2>Start with a discovery call</h2><p class="lead">You'll be working with a team led by Hiren Zinzuwadia, a Chartered Accountant. They look after more than 100 recurring clients.</p>
+<div class="pp slip" aria-hidden="true"><h3>Your call request</h3><div id="slip"></div><p class="tot"><span>Tax dates attached</span><span class="dbl" id="sn"></span></p></div>
 <p class="call">Rather talk now?<button type="button" data-l24-contact="Call Pinnacle">647-550-0132</button></p></div>
-<div><form id="f" novalidate>
+<div class="fb"><form class="f" id="f" novalidate>
 <div class="full"><label class="lb" for="s">What do you need?</label><select id="s"></select></div>
-<fieldset class="full"><legend class="lb">Where are your books now?</legend><div class="seg" id="sw"></div></fieldset>
-<fieldset class="full"><legend class="lb">Are they up to date?</legend><div class="seg" id="bh"></div></fieldset>
+<fieldset class="full"><legend>Where are your books now?</legend><div class="op" id="sw"></div></fieldset>
+<fieldset class="full"><legend>Are they up to date?</legend><div class="op" id="bh"></div></fieldset>
 <div><label class="lb" for="n">Your name</label><input id="n" type="text" autocomplete="name" aria-describedby="e1"><p class="err" id="e1" hidden>Add your name so we know who to ask for.</p></div>
 <div><label class="lb" for="c">Company</label><input id="c" type="text" autocomplete="organization"></div>
 <div class="full"><label class="lb" for="p">Phone or email</label><input id="p" type="text" autocomplete="tel" aria-describedby="e2"><p class="err" id="e2" hidden>Add a phone number or email so we can reach you.</p></div>
-<fieldset class="full"><legend class="lb">Best time to call</legend><div class="seg" id="tm"></div></fieldset>
+<fieldset class="full"><legend>Best time to call</legend><div class="op" id="tm"></div></fieldset>
 <button class="btn full" type="submit">Request my call</button></form>
-<div class="msg" id="done" tabindex="-1" hidden><h3>What Pinnacle would receive</h3><pre id="lead"></pre><p style="margin-bottom:12px;color:var(--soft)">This is a preview, so nothing was sent.</p><button class="txt" type="button" id="again">Change my answers</button></div></div></div></section>
+<div class="ok" id="done" tabindex="-1" hidden><svg viewBox="0 0 46 46" fill="none" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="var(--tint)"/><path d="M14 23.500l6.500 6.500L33 17" stroke="var(--strong)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>This is what Pinnacle would receive</h3><div class="slip" style="padding:0;margin:0 0 18px;max-width:none" id="lead"></div><p>This is a preview, so nothing was sent.</p><button class="lk" type="button" id="again">Change my answers</button></div></div></div></section>
 
-<section class="p" id="questions"><div class="w qa"><h2>Questions we hear first</h2><div class="d">
-<details><summary>What does it cost?</summary><p>It depends on what you need. A company that wants only payroll pays for only payroll. You get the price with your plan, before anything starts.</p></details>
+<section class="p" id="questions"><div class="w qa"><h2>Questions we hear first</h2><div>
+<details open><summary>What does it cost?</summary><p>It depends on what you need. A company that only wants payroll pays only for payroll. You get the price with your plan, before anything starts.</p></details>
 <details><summary>How do you get my documents if you work remotely?</summary><p>Through Dokka, Hubdoc and similar apps that collect your paperwork. If those don't suit you, we set up another way that does.</p></details>
 <details><summary>Can someone come to my office?</summary><p>Yes, in the Toronto area. On-site bookkeeping covers organizing records, reconciling accounts and setting up your processes. We also support law firms on site.</p></details>
 <details><summary>Do you work with online stores?</summary><p>Yes. Our bookkeeping includes reporting for Stripe, PayPal, Shopify and Amazon.</p></details>
 <details><summary>Which other apps do you use?</summary><p>CosmoLex and Clio for law firms, Wagepoint and Ceridian for payroll, and Slack to stay in touch.</p></details></div></div></section>
 </main>
 <footer><div class="w"><img src="/p/@@SLUG/img/logo.svg" width="271" height="69" alt="Pinnacle Consultant" loading="lazy"><p>647-550-0132<br>info@pinnacleconsultant.ca</p><p>Serving businesses across Canada<br>On-site bookkeeping in Toronto</p></div></footer>
-
 <dialog id="own" aria-labelledby="oh"><div class="ow"><button class="x" type="button" aria-label="Close">×</button><h2 id="oh">What you gain</h2>
-<div class="ba"><figure><img src="/p/@@SLUG/img/before.webp" width="960" height="600" alt="The current Pinnacle home page with a stock photo and a Learn More button" loading="lazy"><figcaption>Today: visitors are told to learn more.</figcaption></figure><figure><img src="/p/@@SLUG/img/after.webp" width="960" height="600" alt="The new home page with a mountain ridge of tax dates" loading="lazy"><figcaption>New: visitors see their own deadlines.</figcaption></figure></div>
+<div class="ba"><figure><img src="/p/@@SLUG/img/before.webp" width="960" height="600" alt="The current Pinnacle home page with a stock photo and a Learn More button" loading="lazy"><figcaption>Today: visitors are told to learn more.</figcaption></figure><figure><img src="/p/@@SLUG/img/after.webp" width="960" height="600" alt="The new home page with a dashboard of tax dates" loading="lazy"><figcaption>New: visitors see their own deadlines.</figcaption></figure></div>
 <h3>Problems on your current site, checked January 2, 2027</h3><ul class="fx">
 <li><span>"Book a Time With US" opens Calendly's own home page</span><span>Booking form on your page</span></li>
 <li><span>Home page links for Tax Compliance and Financial Controller open a "Not Found" page</span><span>Every service on one page</span></li>
