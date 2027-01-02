@@ -30,6 +30,7 @@ function calc(s){var o=[];function add(d,t,n,raw){d=raw?d:biz(d);if(d.getUTCFull
  if(s.sub)add(dt(Y,6,30),'T5018 contract payments','For 2026, if you report by calendar year.');
  return o.sort(function(a,b){return a.d-b.d})}
 function fm(d){return M[d.getUTCMonth()].slice(0,3)+' '+d.getUTCDate()}
+var tt;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},3600)}
 function today(){return new Date().toLocaleDateString('en-CA',{timeZone:'America/Toronto'})}
 function iso(d){return d.toISOString().slice(0,10)}
 function mon(i){return items.filter(function(x){return x.d.getUTCMonth()===i})}
@@ -55,7 +56,7 @@ F.addEventListener('change',upd);$('all').onclick=function(){all=!all;sel=null;l
 $('chg').onclick=function(){var o=F.classList.toggle('open');this.setAttribute('aria-expanded',o);this.querySelector('u').textContent=o?'Done':'Change'};
 $('ics').onclick=function(){var z=function(d){return iso(d).replace(/-/g,'')},o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pinnacle Consultant//Tax dates//EN'];
  items.forEach(function(x,i){var e=new Date(x.d);e.setUTCDate(e.getUTCDate()+1);o.push('BEGIN:VEVENT','UID:'+z(x.d)+'-'+i+'@pinnacleconsultant.ca','DTSTAMP:'+Y+'0102T000000Z','DTSTART;VALUE=DATE:'+z(x.d),'DTEND;VALUE=DATE:'+z(e),'SUMMARY:Due: '+x.t,'DESCRIPTION:'+x.n.replace(/,/g,'\\,'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+x.t,'TRIGGER:-P7D','END:VALARM','END:VEVENT')});o.push('END:VCALENDAR','');
- var a=el('a');a.href=URL.createObjectURL(new Blob([o.join('\r\n')],{type:'text/calendar'}));a.download='tax-dates-'+Y+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},9e3);L24.toast('Calendar file saved. Open it to add '+items.length+' dates, each with a reminder a week before.')};
+ var a=el('a');a.href=URL.createObjectURL(new Blob([o.join('\r\n')],{type:'text/calendar'}));a.download='tax-dates-'+Y+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},9e3);toast('Calendar file saved. Open it to add '+items.length+' dates, each with a reminder a week before.')};
 /* engraved summit: fine stacked lines, like the security print on a cheque */
 function eng(){var W=innerWidth,H=$('eng').parentNode.clientHeight,m=W<860,c=m?.84:.77,N=m?26:44,o='',n=m?190:440,k,x;
  var P=m?[[c,.17,1],[c-.24,.13,.42],[c+.2,.12,.5]]:[[c,.1,1],[c-.135,.075,.56],[c-.25,.08,.27],[c+.115,.07,.66],[c+.225,.08,.4]];
@@ -109,12 +110,5 @@ $('f').onsubmit=function(e){e.preventDefault();var p=$('p').value.trim(),a=bad('
  var h=$('lead');put(h);var q=el('p'),nx=items.filter(function(x){return iso(x.d)>=today()})[0];if(nx){q.append(el('span','','Next due'),el('span','',fm(nx.d)+', '+nx.t));h.append(q)}var t=el('p','tot');t.append(el('span','','Tax dates attached'),el('span','dbl',items.length));h.append(t);
  $('f').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center',behavior:RM.matches?'auto':'smooth'})};
 $('again').onclick=function(){$('done').hidden=true;$('f').hidden=false;$('n').focus()};
-/* owner panel */
-var bar=document.querySelector('.l24-bar'),g=el('button','gain','What you gain'),o=$('own');g.type='button';bar.insertBefore(g,bar.querySelector('.l24-keep'));
-g.onclick=function(){o.showModal();o.scrollTop=0};o.querySelector('.x').onclick=function(){o.close()};o.onclick=function(e){if(e.target===o)o.close()};
-[1,2,3,5,10].forEach(function(n){$('k1').add(new Option(n,n,n===3,n===3))});[200,300,500,800,1200].forEach(function(n){$('k2').add(new Option('$'+n.toLocaleString('en-CA'),n,n===300,n===300))});
-function k(){$('k3').textContent='$'+($('k1').value*$('k2').value*12).toLocaleString('en-CA')}$('k1').onchange=$('k2').onchange=k;k();
-/* keep floating buttons away from the tool and form on phones */
-var vis={},io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});document.body.classList.toggle('busy',!!(vis.year||vis.book))},{rootMargin:'-20% 0px -20% 0px'});io.observe($('year'));io.observe($('book'));
 upd(true);
 })();
