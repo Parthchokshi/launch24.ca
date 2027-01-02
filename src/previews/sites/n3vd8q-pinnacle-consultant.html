@@ -11,7 +11,7 @@
 <style>
 :root{color-scheme:light;--accent:#0d2f28;--tone:#1f8a78;--deep:color-mix(in srgb,var(--accent) 88%,#000);--ink:#10211d;--soft:#53645f;--line:color-mix(in srgb,var(--tone) 17%,#fff);--hair:color-mix(in srgb,var(--tone) 10%,#fff);--wash:color-mix(in srgb,var(--tone) 5%,#fbfcfc);--tint:color-mix(in srgb,var(--tone) 14%,#fff);--tint2:color-mix(in srgb,var(--tone) 30%,#fff);--strong:color-mix(in srgb,var(--tone) 72%,var(--accent));--gold:#efab1f;--g:max(20px,env(safe-area-inset-left,0px));--out:cubic-bezier(.2,.8,.2,1);
 --paper:0 1px 1px #0d2f280d,0 2px 5px #0d2f280d,0 14px 30px -8px #0d2f2826;--float:0 0 0 1px #0d2f2814,0 2px 4px #0d2f280a,0 18px 36px -10px #0d2f2826,0 50px 90px -30px #0d2f2847}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:136px;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
@@ -25,7 +25,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 .lk{background:none;border:0;padding:0;min-height:44px;font-weight:550;color:var(--strong);text-decoration:underline;text-decoration-color:var(--tint2);text-decoration-thickness:1.5px;text-underline-offset:5px;transition:text-decoration-color .2s}
 @media(hover:hover){.btn:hover{filter:brightness(1.05)}.btn.gh:hover{background:#ffffff21}.btn.wh:hover{background:var(--wash);filter:none}.lk:hover{text-decoration-color:currentColor}}
 /* header and hero */
-.top{position:sticky;margin-bottom:-70px;top:calc(var(--l24-h,44px) + env(safe-area-inset-top,0px));z-index:20;color:#fff;transition:background .25s,box-shadow .25s}.top.on{background:var(--accent);box-shadow:0 1px 0 #ffffff1f,0 10px 30px -12px #0006}
+.top{position:sticky;margin-bottom:-70px;top:0;padding-top:env(safe-area-inset-top,0px);z-index:20;color:#fff;transition:background .25s,box-shadow .25s}.top.on{background:var(--accent);box-shadow:0 1px 0 #ffffff1f,0 10px 30px -12px #0006}
 .top .w{display:flex;align-items:center;gap:30px;height:70px}.top img{display:block;height:36px;width:auto}
 .top nav{display:flex;gap:30px;margin-left:auto;font-size:15.5px;color:#ffffffd1}.top nav a{text-decoration:none;padding:12px 0;transition:color .15s}.top nav a:hover{color:#fff}.top .btn{min-height:44px;padding:0 17px;font-size:15.5px}
 .hero{position:relative;background:radial-gradient(90% 120% at 78% 6%,color-mix(in srgb,var(--tone) 46%,var(--accent)),transparent 62%),linear-gradient(var(--accent),var(--deep));color:#fff;padding:calc(70px + clamp(40px,5.6vw,74px)) 0 210px;overflow:hidden}
@@ -95,20 +95,14 @@ section.p{padding:clamp(76px,9.5vw,132px) 0}.intro{display:grid;grid-template-co
 /* booking */
 .book{position:relative;background:radial-gradient(70% 90% at 12% 0,color-mix(in srgb,var(--tone) 40%,var(--accent)),transparent 65%),var(--accent);color:#fff;overflow:hidden}.book .w{position:relative;display:grid;grid-template-columns:1fr 1.12fr;gap:44px 76px;align-items:start}.book .lead{color:#ffffffd1;margin-top:20px}
 .slip{margin-top:30px;color:var(--ink);padding:22px 26px 24px;max-width:430px;border-radius:5px;font-size:15.5px}.slip h3{font-size:20px;margin-bottom:10px}.slip p{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--hair)}.slip p span:first-child{color:var(--soft)}.slip p span:last-child{overflow-wrap:anywhere}.slip .tot{display:flex;margin:0;padding:12px 0 2px;border-top:1px solid var(--ink)}.slip .tot span{color:var(--ink)!important;flex:none}.slip .nil{color:#70817c}
-.call{margin-top:26px;color:#ffffffd1}.call button{display:block;min-height:44px;padding:0;background:none;border:0;color:#fff;font:500 29px "Host Grotesk",sans-serif;letter-spacing:-.03em}
+.call{margin-top:26px;color:#ffffffd1}.call a{display:flex;align-items:center;width:max-content;min-height:44px;text-decoration:none;color:#fff;font:500 29px "Host Grotesk",sans-serif;letter-spacing:-.03em}
 .fb{background:#fff;color:var(--ink);border-radius:16px;padding:34px 36px 36px;box-shadow:0 30px 70px -20px #0006}form.f{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}.full{grid-column:1/-1}.fb fieldset{margin:0}
 .op{display:flex;flex-wrap:wrap;gap:8px}.op label{position:relative;display:flex}.op span{display:flex;align-items:center;min-height:44px;padding:0 15px;border-radius:9px;box-shadow:inset 0 0 0 1px #a9bab5;font-size:15.5px;transition:background .18s,color .18s,box-shadow .18s}.op input:checked+span{background:var(--accent);color:#fff;box-shadow:none}@media(hover:hover){.op input:not(:checked):hover+span{background:var(--wash)}}
 .err{color:#a3180f;font-weight:550;font-size:15px;margin-top:6px}[aria-invalid=true]{border-color:#a3180f!important}.ok h3{font-size:29px;margin-bottom:12px}.ok p{color:var(--soft);margin-bottom:12px}.ok svg{width:46px;height:46px;margin-bottom:18px;display:block}
 /* questions, footer */
 .qa{display:grid;grid-template-columns:1fr 1.6fr;gap:30px 76px}.qa details{border-top:1px solid var(--line)}.qa details:last-child{border-bottom:1px solid var(--line)}.qa summary{cursor:pointer;font-weight:550;font-size:18.5px;padding:20px 44px 20px 0;position:relative;list-style:none}.qa summary::-webkit-details-marker{display:none}
 .qa summary:before,.qa summary:after{content:"";position:absolute;right:6px;top:33px;width:14px;height:1.75px;background:var(--strong);border-radius:2px;transition:transform .3s var(--out)}.qa summary:after{transform:rotate(90deg)}.qa [open] summary:after{transform:none}.qa p{color:var(--soft);padding:0 44px 22px 0;max-width:62ch}
-footer{background:var(--deep);color:#ffffffc9;padding:56px 0 116px;font-size:16px}footer .w{display:flex;flex-wrap:wrap;gap:24px 60px;align-items:center}footer img{height:44px;width:auto;margin-right:auto}
-/* owner panel */
-.gain{flex:none;height:32px;padding:0 13px;border-radius:999px;border:1px solid #4a5160;background:none;color:#fff;font:600 13px Onest,sans-serif;margin-left:auto}
-dialog{border:0;padding:0;width:min(940px,calc(100vw - 24px));max-height:calc(100dvh - 32px);border-radius:16px;color:var(--ink);overflow:auto}dialog::backdrop{background:#071512c7}
-.ow{padding:clamp(22px,4vw,44px)}.ow .x{position:sticky;top:0;float:right;width:44px;height:44px;border:0;border-radius:50%;background:var(--tint);font-size:24px;line-height:1;z-index:2}.ow h2{font-size:clamp(29px,3.6vw,42px);padding-right:56px}.ow h3{margin:34px 0 12px}
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}.ba img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 0 0 1px var(--line)}.ba figcaption{font-size:15px;color:var(--soft);margin-top:8px}
-.fx li{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;padding:13px 0;border-top:1px solid var(--line)}.fx span:last-child{font-weight:550}.fx span:first-child{color:var(--soft)}.calc{display:grid;grid-template-columns:1fr 1fr;gap:16px}.sum{margin-top:18px;font-size:18px}.sum b{font:500 34px "Host Grotesk",sans-serif;letter-spacing:-.03em}
+footer{background:var(--deep);color:#ffffffc9;padding:56px 0 44px;font-size:16px}footer .w{display:flex;flex-wrap:wrap;gap:24px 60px;align-items:center}footer img{height:44px;width:auto;margin-right:auto}
 .sumry{display:none}
 @media(max-width:1060px){.top nav{display:none}.top .btn{margin-left:auto}.yr{grid-template-columns:270px minmax(0,1fr)}.cols b{font-size:0}.pan{grid-template-columns:1fr;min-height:0}.ind .g{grid-template-columns:250px minmax(0,1fr);gap:28px 40px}}
 @media(max-width:860px){.book .w>div>.slip{display:none}.btn.gh{background:color-mix(in srgb,var(--tone) 34%,var(--accent))}.intro,.inv .w,.book .w,.qa,.ind .g{grid-template-columns:minmax(0,1fr)}.yr{grid-template-columns:minmax(0,1fr);border-radius:16px}.brd{order:-1;padding:22px 20px}.set{border:0;border-top:1px solid var(--line);border-radius:0 0 16px 16px;padding:0 20px}
@@ -117,8 +111,9 @@ dialog{border:0;padding:0;width:min(940px,calc(100vw - 24px));max-height:calc(10
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scrollbar-width:none}.tabs i{display:none}.tabs button{background:var(--wash);box-shadow:inset 0 0 0 1px var(--line);flex:none}.tabs [aria-selected=true]{background:var(--accent);color:#fff;box-shadow:none}}
 @media(max-width:560px){body{font-size:16.5px}.top{margin-bottom:-62px}.top .w{height:62px;gap:12px}.top img{height:30px}.top .btn{padding:0 14px}.hero{padding:94px 0 176px}.hero p{margin:16px 0 22px}#year{margin-top:-146px}#year>.w{padding-inline:12px}.hd h2{font-size:24px}.key{margin-left:0;font-size:13.5px;gap:4px 13px}
 .cols{height:calc(42px + var(--n,4)*19px);margin-inline:-4px}.cols button{padding:0 2px;gap:3px}.cols b{height:16px;border-radius:4px}.cols em{font-size:11.5px;margin-inline:-2px}.led td:last-child{font-size:14px}.act .btn{width:100%}.act .lk{margin:0}.fine{padding-inline:8px}
-.t .v{padding:26px 16px 6px;min-height:0}.t .c{padding:20px 20px 14px}.forms{margin-bottom:6px}.rec{padding-inline:14px;font-size:14.5px}.tri{gap:4px}.tri .pp{padding:13px 9px}.tri .df{padding:13px 14px}.tri b{font-size:14px}.tri span{font-size:12.5px}.tri i{font-size:17px}.pan{padding:26px 22px}.pan h3{font-size:29px}.iv{padding:24px 20px}.fb{padding:24px 20px 26px;margin-inline:-6px}form.f,.ba,.fx li,.calc{grid-template-columns:minmax(0,1fr)}footer .w{display:grid}footer img{margin:0;width:180px;height:auto}}
-body.busy .l24-note{opacity:0!important;pointer-events:none!important}@media(max-width:860px){body.busy .l24-fab{opacity:0!important;pointer-events:none!important}}
+.t .v{padding:26px 16px 6px;min-height:0}.t .c{padding:20px 20px 14px}.forms{margin-bottom:6px}.rec{padding-inline:14px;font-size:14.5px}.tri{gap:4px}.tri .pp{padding:13px 9px}.tri .df{padding:13px 14px}.tri b{font-size:14px}.tri span{font-size:12.5px}.tri i{font-size:17px}.pan{padding:26px 22px}.pan h3{font-size:29px}.iv{padding:24px 20px}.fb{padding:24px 20px 26px;margin-inline:-6px}form.f{grid-template-columns:minmax(0,1fr)}footer .w{display:grid}footer img{margin:0;width:180px;height:auto}}
+.pv{flex-basis:100%;font-size:14.5px;color:#ffffffa8;border-top:1px solid #ffffff24;padding-top:20px}footer a{text-decoration:none;display:inline-block;padding:3px 0}
+.toast{position:fixed;z-index:50;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);opacity:0;width:max-content;max-width:calc(100vw - 32px);text-align:center;background:var(--deep);color:#fff;padding:12px 18px;border-radius:10px;font-size:15px;box-shadow:0 12px 34px -8px #0007;transition:opacity .25s,transform .25s var(--out);pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -127,8 +122,8 @@ body.busy .l24-note{opacity:0!important;pointer-events:none!important}@media(max
 <header class="top" id="top"><div class="w"><a href="#home" aria-label="Pinnacle Consultant, top of page"><img src="/p/n3vd8q-pinnacle-consultant/img/logo.svg" width="271" height="69" alt="Pinnacle Consultant"></a>
 <nav aria-label="Main"><a href="#services">Services</a><a href="#industries">Industries</a><a href="#start">Getting started</a><a href="#questions">Questions</a></nav><a class="btn" href="#book">Book a call</a></div></header>
 <main id="home">
-<div class="hero"><svg class="eng" id="eng" aria-hidden="true" focusable="false" preserveAspectRatio="none"></svg><div class="w"><h1 data-l24-edit="Headline">Your whole tax year, kept in order</h1>
-<p data-l24-edit="Tagline">Pinnacle looks after bookkeeping, payroll and tax filing for businesses across Canada. Set up your year below to see what's due and when.</p>
+<div class="hero"><svg class="eng" id="eng" aria-hidden="true" focusable="false" preserveAspectRatio="none"></svg><div class="w"><h1>Your whole tax year, kept in order</h1>
+<p>Pinnacle looks after bookkeeping, payroll and tax filing for businesses across Canada. Set up your year below to see what's due and when.</p>
 <div class="row"><a class="btn" href="#book">Book a call</a><a class="btn gh" href="#services">What we do</a></div></div></div>
 <section id="year" aria-labelledby="yh"><div class="w"><div class="yr">
 <form class="set" id="set" onsubmit="return false"><button class="sumry" id="chg" type="button" aria-expanded="false" aria-controls="setin"><span><b>Your setup</b><span id="ss"></span></span><u>Change</u></button><div class="in" id="setin">
@@ -165,7 +160,7 @@ body.busy .l24-note{opacity:0!important;pointer-events:none!important}@media(max
 
 <section class="p book" id="book"><div class="w"><div><h2>Start with a discovery call</h2><p class="lead">You'll be working with a team led by Hiren Zinzuwadia, a Chartered Accountant. They look after more than 100 recurring clients.</p>
 <div class="pp slip" aria-hidden="true"><h3>Your call request</h3><div id="slip"></div><p class="tot"><span>Tax dates attached</span><span class="dbl" id="sn"></span></p></div>
-<p class="call">Rather talk now?<button type="button" data-l24-contact="Call Pinnacle">647-550-0132</button></p></div>
+<p class="call">Rather talk now?<a href="tel:+16475500132">647-550-0132</a></p></div>
 <div class="fb"><form class="f" id="f" novalidate>
 <div class="full"><label class="lb" for="s">What do you need?</label><select id="s"></select></div>
 <fieldset class="full"><legend>Where are your books now?</legend><div class="op" id="sw"></div></fieldset>
@@ -184,153 +179,8 @@ body.busy .l24-note{opacity:0!important;pointer-events:none!important}@media(max
 <details><summary>Do you work with online stores?</summary><p>Yes. Our bookkeeping includes reporting for Stripe, PayPal, Shopify and Amazon.</p></details>
 <details><summary>Which other apps do you use?</summary><p>CosmoLex and Clio for law firms, Wagepoint and Ceridian for payroll, and Slack to stay in touch.</p></details></div></div></section>
 </main>
-<footer><div class="w"><img src="/p/n3vd8q-pinnacle-consultant/img/logo.svg" width="271" height="69" alt="Pinnacle Consultant" loading="lazy"><p>647-550-0132<br>info@pinnacleconsultant.ca</p><p>Serving businesses across Canada<br>On-site bookkeeping in Toronto</p></div></footer>
-<dialog id="own" aria-labelledby="oh"><div class="ow"><button class="x" type="button" aria-label="Close">×</button><h2 id="oh">What you gain</h2>
-<div class="ba"><figure><img src="/p/n3vd8q-pinnacle-consultant/img/before.webp" width="960" height="600" alt="The current Pinnacle home page with a stock photo and a Learn More button" loading="lazy"><figcaption>Today: visitors are told to learn more.</figcaption></figure><figure><img src="/p/n3vd8q-pinnacle-consultant/img/after.webp" width="960" height="600" alt="The new home page with a dashboard of tax dates" loading="lazy"><figcaption>New: visitors see their own deadlines.</figcaption></figure></div>
-<h3>Problems on your current site, checked January 2, 2027</h3><ul class="fx">
-<li><span>"Book a Time With US" opens Calendly's own home page</span><span>Booking form on your page</span></li>
-<li><span>Home page links for Tax Compliance and Financial Controller open a "Not Found" page</span><span>Every service on one page</span></li>
-<li><span>Your phone number first appears at the very bottom of the home page</span><span>"Book a call" stays on screen</span></li>
-<li><span>10+ years on one page, 25 years on another</span><span>One number, once you confirm it</span></li>
-<li><span>No description for Google, and the newsletter button says "Subscibe"</span><span>Written and checked for you</span></li></ul>
-<h3>Every request arrives ready to quote</h3><p>You see the type of company, year-end, GST/HST schedule, software, how far behind the books are, and their full list of filings. Fill in the form on this page to see one.</p>
-<h3>What is one new client worth?</h3><div class="calc"><div><label class="lb" for="k1">New monthly clients this year</label><select id="k1"></select></div><div><label class="lb" for="k2">What each pays a month</label><select id="k2"></select></div></div><p class="sum"><b id="k3"></b> over 12 months</p><p style="color:var(--soft);font-size:15.5px">Simple multiplication with numbers you pick. It isn't a forecast.</p></div></dialog>
-<script>
-window.L24CFG={name:"Pinnacle Consultant",phone:"647-550-0132",tel:"+16475500132",address:"Serving businesses across Canada",maps:"",
-noteOpen:"Your Book a Time button opens the wrong page",noteRest:"so people ready to hire you can't book. We rebuilt the site around the question every owner has: what do I owe, and when?",
-added:"your services, industries and answers",
-checklist:["Designed for Pinnacle","A tax calendar that turns visitors into leads","Your own logo, services and answers","Works on every phone"],
-swatches:[{name:"Evergreen",dot:"#0d2f28",vars:{"--accent":"#0d2f28","--tone":"#1f8a78"}},{name:"Your blue",dot:"#174a7b",vars:{"--accent":"#174a7b","--tone":"#2f86cf"}},{name:"Slate",dot:"#2b3644",vars:{"--accent":"#2b3644","--tone":"#5f7f9f"}},{name:"Burgundy",dot:"#4f1a2b",vars:{"--accent":"#4f1a2b","--tone":"#b0506b"}}]};
-</script>
-<!-- ===== Launch24 preview layer (shared, do not edit). Needs window.L24CFG defined BEFORE this block. ===== -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Onest:wght@400;500;600&display=swap">
-<style>
-:root{--l24-h:44px}
-.l24,.l24 *{box-sizing:border-box}
-.l24{font-family:"Onest","Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.5;color:#eef0f5;-webkit-font-smoothing:antialiased}
-.l24 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.l24 :focus-visible{outline:3px solid #ffd60a;outline-offset:2px}
-.l24-bar{position:sticky;top:0;z-index:1000;height:var(--l24-h);background:#08090c;color:#eef0f5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px));font-family:"Onest","Segoe UI",Arial,sans-serif;font-size:13px;border-bottom:1px solid #1d2029}
-.l24-bar .l24-id{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.l24-logo{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#ffd60a;color:#000;font:800 10px "Bricolage Grotesque",sans-serif}
-.l24-bar b{font-weight:600}
-.l24-bar .l24-sub{color:#8f97a8}
-@media (max-width:620px){.l24-bar .l24-sub{display:none}}
-.l24-keep{flex:none;height:32px;padding:0 14px;border-radius:999px;border:0;background:#ffd60a;color:#000;font-weight:700!important}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:1001;background:#08090c}
-.l24-bar{top:env(safe-area-inset-top,0px)}
-.l24-note{position:fixed;z-index:1002;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 32px));background:#08090c;border:1px solid #232733;border-radius:20px;padding:18px 18px 14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform:translateY(16px);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.2,1),opacity .7s}
-.l24-note.in{transform:none;opacity:1}
-.l24-note[hidden]{display:none}
-.l24-note .l24-k{font:600 11px/1 "Onest",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffd60a}
-.l24-note p{margin:10px 0 0;font-size:14.5px}
-.l24-note p b{color:#fff}
-.l24-note .l24-s{color:#9aa1b1;font-size:13.5px}
-.l24-acts{display:flex;gap:8px;margin-top:14px}
-.l24-acts button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2c313d;background:transparent;color:#eef0f5;font-weight:600}
-.l24-acts .l24-y{background:#ffd60a;border-color:#ffd60a;color:#000}
-@media (max-width:560px){.l24-note .l24-s{display:none}}
-.l24-fab{position:fixed;z-index:999;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 18px;border-radius:999px;border:1px solid #232733;background:#08090c;color:#fff;font-weight:600;box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
-.l24-fab i{width:16px;height:16px;border-radius:50%;background:conic-gradient(#ffd60a 0 50%,var(--accent,#ffd60a) 0)}
-@media (max-width:760px){.l24-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
-.l24-scrim{position:fixed;inset:0;z-index:1003;background:rgba(5,6,8,.55);opacity:0;pointer-events:none;transition:opacity .35s}
-.l24-scrim.open{opacity:1;pointer-events:auto}
-.l24-drawer{position:fixed;z-index:1004;top:0;right:0;bottom:0;width:min(410px,100vw);background:#101218;color:#eef0f5;border-left:1px solid #232733;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.9,.2,1);overflow-y:auto;padding:calc(22px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) 22px}
-.l24-drawer.open{transform:none}
-.l24-x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid #2c313d;background:#161922;display:grid;place-items:center;padding:0}
-.l24-x svg{width:18px;height:18px;stroke:#eef0f5}
-.l24-h{font:700 30px/1.05 "Bricolage Grotesque",sans-serif;margin:8px 48px 0 0;letter-spacing:-.01em}
-.l24-p{color:#a3aab9;margin:10px 0 0}
-.l24-p b{color:#fff}
-.l24-lbl{display:block;font:600 11px/1 "Onest",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8f97a8;margin-top:22px}
-.l24-sw{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
-.l24-sw button{width:46px;height:46px;border-radius:50%;border:3px solid #101218;box-shadow:0 0 0 1.5px #2c313d;padding:0;transition:transform .2s}
-.l24-sw button[aria-pressed=true]{box-shadow:0 0 0 2.5px #ffd60a;transform:scale(1.06)}
-.l24-in{width:100%;min-height:48px;margin-top:8px;border-radius:12px;border:1.5px solid #2c313d;background:#08090c;color:#eef0f5;padding:0 12px;font:inherit;font-size:16px}
-.l24-in:focus{outline:none;border-color:#ffd60a}
-.l24-box{margin-top:24px;padding:20px;border-radius:18px;background:#08090c;border:1px solid #232733}
-.l24-box .l24-t{font:700 24px/1.1 "Bricolage Grotesque",sans-serif;color:#fff}
-.l24-done{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
-.l24-done li{display:flex;gap:10px;align-items:flex-start}
-.l24-done li::before{content:"";flex:none;margin-top:2px;width:18px;height:18px;border-radius:50%;background:#25d366 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='m6 12 4 4 8-8'/></svg>") center/11px no-repeat}
-.l24-price{font:700 40px/1 "Bricolage Grotesque",sans-serif;color:#fff;margin-top:14px}
-.l24-price span{font:400 15px "Onest",sans-serif;color:#9aa1b1}
-.l24-pay{display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none;width:100%;min-height:56px;margin-top:14px;padding:12px 16px;border-radius:999px;border:0;background:#ffd60a;color:#000;font-weight:700!important;font-size:clamp(15px,4.6vw,17px)!important;line-height:1.2!important;letter-spacing:0!important;text-align:center;white-space:nowrap;animation:l24nudge 2.8s 1.4s ease-in-out infinite}.l24-pay i{font-style:normal;margin-left:8px}
-@keyframes l24nudge{0%,86%,100%{transform:none}90%{transform:scale(1.03)}95%{transform:scale(.99)}}
-.l24-g{color:#9aa1b1;font-size:13.5px;margin:10px 0 0}
-.l24-wa{display:inline-flex;align-items:center;min-height:44px;color:#eef0f5;text-underline-offset:3px;font-size:14px}
-.l24-sheet{position:fixed;z-index:1004;left:50%;bottom:0;width:min(520px,100vw);max-height:88vh;overflow-y:auto;transform:translate(-50%,105%);transition:transform .5s cubic-bezier(.2,.9,.2,1);background:#101218;color:#eef0f5;border:1px solid #232733;border-radius:24px 24px 0 0;padding:14px max(20px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
-.l24-sheet.open{transform:translate(-50%,0)}
-.l24-grab{width:44px;height:5px;border-radius:3px;background:#2c313d;margin:0 auto 16px}
-.l24-sheet .l24-x{top:14px}
-.l24-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:#161922;margin-top:10px}
-.l24-row>div:first-child{min-width:0}
-.l24-row b{display:block}
-.l24-row span{color:#9aa1b1;font-size:13.5px}
-.l24-row .l24-num{color:#fff;font-size:16px;font-variant-numeric:tabular-nums;user-select:all}
-.l24-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border-radius:999px;border:0;background:#ffd60a;color:#000!important;font-weight:700;text-decoration:none}
-.l24-btn.l24-gh{background:transparent;color:#eef0f5!important;box-shadow:inset 0 0 0 1.5px #2c313d}
-.l24-toast{position:fixed;z-index:1005;left:50%;top:calc(var(--l24-h) + 14px + env(safe-area-inset-top,0px));transform:translate(-50%,-14px);opacity:0;width:max-content;max-width:calc(100vw - 32px);text-align:center;background:#08090c;color:#fff;border:1px solid #232733;padding:11px 16px;border-radius:16px;font-size:14px;transition:opacity .3s,transform .3s;pointer-events:none}
-.l24-toast.show{opacity:1;transform:translate(-50%,0)}
-.l24-drawer,.l24-sheet{visibility:hidden}
-.l24-drawer.open,.l24-sheet.open{visibility:visible}
-@media (prefers-reduced-motion:reduce){.l24 *,.l24-pay{animation:none!important;transition:none!important}}
-</style>
-<div class="l24" id="l24"></div>
-<script>
-(function(){
-  var C=window.L24CFG||{}, root=document.getElementById('l24'), doc=document.documentElement;
-  var PAY='https://buy.stripe.com/5kQaEWfXA6hcaibfLUe7m0n?client_reference_id='+encodeURIComponent((C.name||'preview').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,''));
-  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  var X='<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  // bar goes first in <body>
-  var bar=document.createElement('div');bar.className='l24 l24-bar';
-  bar.innerHTML='<span class="l24-id"><span class="l24-logo">24</span><span><b>Preview made for '+esc(C.name)+'</b><span class="l24-sub"> by Launch24. Not live yet.</span></span></span><button class="l24-keep" type="button" data-l24-open>Make it yours</button>';
-  document.body.insertBefore(bar,document.body.firstChild);
-  var edits=[].slice.call(document.querySelectorAll('[data-l24-edit]'));
-  var sw=(C.swatches||[]);
-  root.innerHTML=
-   '<aside class="l24-note" id="l24-note" aria-label="Note from Launch24"><div class="l24-k">A note from Launch24</div><p>Hi! <b>'+esc(C.noteOpen)+'</b>, '+esc(C.noteRest)+'</p><p class="l24-s">It\'s built and ready. You\'re one click away from making it yours.</p><div class="l24-acts"><button class="l24-y" type="button" data-l24-open>Make it yours</button><button type="button" id="l24-look">Take a look</button></div></aside>'+
-   '<button class="l24-fab" type="button" data-l24-open><i aria-hidden="true"></i>Make it yours</button>'+
-   '<div class="l24-scrim" id="l24-scrim"></div>'+
-   '<aside class="l24-drawer" id="l24-drawer" aria-label="Make it yours" aria-hidden="true"><button class="l24-x" type="button" id="l24-dx" aria-label="Close">'+X+'</button>'+
-     '<span class="l24-lbl" style="margin-top:0;color:#ffd60a">Make it yours</span><h2 class="l24-h">Your website is ready.</h2>'+
-     '<p class="l24-p">We designed it, wrote it and added '+esc(C.added||'your hours, address and Google reviews')+'. Try a colour or change the words if you like. Then you\'re <b>one click away</b> from making it yours.</p>'+
-     (sw.length?'<span class="l24-lbl">Colour</span><div class="l24-sw" id="l24-sw">'+sw.map(function(s,i){return '<button type="button" aria-pressed="'+(i===0)+'" aria-label="'+esc(s.name)+'" data-i="'+i+'" style="background:'+esc(s.dot)+'"></button>'}).join('')+'</div>':'')+
-     edits.map(function(el,i){var id='l24e'+i;return '<label class="l24-lbl" for="'+id+'">'+esc(el.getAttribute('data-l24-edit'))+'</label><input class="l24-in" id="'+id+'" data-i="'+i+'" value="'+esc(el.textContent.trim())+'">'}).join('')+
-     '<div class="l24-box"><div class="l24-t">You\'re one click away.</div><p class="l24-g" style="margin-top:6px">Already done for you:</p><ul class="l24-done">'+(C.checklist||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
-     '<p class="l24-p" style="color:#eef0f5"><b>All that\'s left:</b> tap Pay. We add your real photos and details, and put it live on your own domain within 24 hours.</p>'+
-     '<div class="l24-price">$699 <span>+ HST, one-time</span></div><p class="l24-g" style="margin-top:8px;color:#eef0f5"><b>First year of domain, hosting and care included</b>, with 30 small updates (worth $360).</p><a class="l24-pay" id="l24-pay" target="_blank" rel="noopener" href="'+esc(PAY)+'">Pay $349.50 deposit <i aria-hidden="true">→</i></a><p class="l24-g" style="margin-top:8px">Half now to start, half before your site goes live. Plus 13% HST. Secure checkout by Stripe.</p>'+
-     '<p class="l24-g">Money-back guarantee: if we miss the 24 hours, your deposit is refunded in full.</p><a class="l24-wa" id="l24-wa" target="_blank" rel="noopener" href="#">Questions first? WhatsApp us</a></div></aside>'+
-   '<div class="l24-sheet" id="l24-sheet" role="dialog" aria-modal="true" aria-labelledby="l24-st" aria-hidden="true"><div class="l24-grab"></div><button class="l24-x" type="button" id="l24-sx" aria-label="Close">'+X+'</button><span class="l24-lbl" style="margin-top:0;color:#ffd60a" id="l24-se">Contact</span><h2 class="l24-h" id="l24-st" style="font-size:26px">How would you like to reach us?</h2>'+
-     (C.phone?'<div class="l24-row"><div><b>Call</b><span class="l24-num" id="l24-num">'+esc(C.phone)+'</span></div><div style="display:flex;gap:8px"><a class="l24-btn" href="tel:'+esc(C.tel)+'">Call</a><button class="l24-btn l24-gh" type="button" id="l24-copy">Copy</button></div></div>':'')+
-     (C.book?'<div class="l24-row"><div><b>Book online</b><span>Your existing '+esc(C.bookName||'booking')+' page</span></div><a class="l24-btn" href="'+esc(C.book)+'" target="_blank" rel="noopener">Open</a></div>':'')+
-     (C.instagram?'<div class="l24-row"><div><b>Instagram</b><span>Send a DM</span></div><a class="l24-btn l24-gh" href="'+esc(C.instagram)+'" target="_blank" rel="noopener">Open</a></div>':'')+
-     (C.address?'<div class="l24-row"><div><b>Visit</b><span>'+esc(C.address)+'</span></div><a class="l24-btn l24-gh" href="'+esc(C.maps)+'" target="_blank" rel="noopener">Directions</a></div>':'')+
-     '<p class="l24-g">On the live site these buttons call, book or open directions straight away.</p></div>'+
-   '<div class="l24-toast" id="l24-toast" role="status"></div>';
-  var $=function(id){return document.getElementById(id)};
-  var tt;function toast(m){var t=$('l24-toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},3400)}
-  var note=$('l24-note');setTimeout(function(){note.classList.add('in')},700);
-  $('l24-look').onclick=function(){note.hidden=true};
-  var dr=$('l24-drawer'),sh=$('l24-sheet'),sc=$('l24-scrim');
-  function openD(){closeS();dr.classList.add('open');sc.classList.add('open');dr.setAttribute('aria-hidden','false');note.hidden=true;setTimeout(function(){$('l24-dx').focus()},200)}
-  function closeD(){dr.classList.remove('open');dr.setAttribute('aria-hidden','true');if(!sh.classList.contains('open'))sc.classList.remove('open')}
-  function openS(t){closeD();$('l24-st').textContent=t?t:'How would you like to reach us?';sh.classList.add('open');sc.classList.add('open');sh.setAttribute('aria-hidden','false');setTimeout(function(){$('l24-sx').focus()},200)}
-  function closeS(){sh.classList.remove('open');sh.setAttribute('aria-hidden','true');if(!dr.classList.contains('open'))sc.classList.remove('open')}
-  document.addEventListener('click',function(e){var o=e.target.closest('[data-l24-open]');if(o){e.preventDefault();openD();return}var c=e.target.closest('[data-l24-contact]');if(c){e.preventDefault();openS(c.getAttribute('data-l24-contact'))}});
-  $('l24-dx').onclick=closeD;$('l24-sx').onclick=closeS;sc.onclick=function(){closeD();closeS()};
-  addEventListener('keydown',function(e){if(e.key==='Escape'){closeD();closeS()}});
-  var cp=$('l24-copy');if(cp)cp.onclick=function(){var n=$('l24-num').textContent;try{navigator.clipboard.writeText(n).then(function(){toast('Number copied')},sel)}catch(_){sel()}function sel(){var r=document.createRange();r.selectNodeContents($('l24-num'));var s=getSelection();s.removeAllRanges();s.addRange(r);toast('Number selected')}};
-  var choice=sw[0]?sw[0].name:'Original';
-  [].forEach.call(document.querySelectorAll('#l24-sw button'),function(b){b.onclick=function(){var s=sw[+b.dataset.i];[].forEach.call(document.querySelectorAll('#l24-sw button'),function(x){x.setAttribute('aria-pressed',x===b)});Object.keys(s.vars||{}).forEach(function(k){doc.style.setProperty(k,s.vars[k])});choice=s.name;wa();if(matchMedia('(max-width: 767px)').matches){setTimeout(function(){closeD();toast(s.name+' it is. Tap Make it yours to try another.')},180)}else{toast(s.name+' it is')}}});
-  [].forEach.call(document.querySelectorAll('.l24-in'),function(inp){inp.oninput=function(){edits[+inp.dataset.i].textContent=inp.value;wa()}});
-  function wa(){var m='Hi Launch24! I saw the website preview for '+C.name+" and I'd like to make it mine.\nColour: "+choice+edits.map(function(el){return '\n'+el.getAttribute('data-l24-edit')+': '+el.textContent.trim()}).join('');$('l24-wa').href='https://wa.me/14373652475?text='+encodeURIComponent(m)}
-  wa();
-  window.L24={toast:toast,contact:openS,open:openD};
-})();
-</script>
-<!-- ===== end Launch24 layer ===== -->
+<footer><div class="w"><img src="/p/n3vd8q-pinnacle-consultant/img/logo.svg" width="271" height="69" alt="Pinnacle Consultant" loading="lazy"><p><a href="tel:+16475500132">647-550-0132</a><br><a href="mailto:info@pinnacleconsultant.ca">info@pinnacleconsultant.ca</a></p><p>Serving businesses across Canada<br>On-site bookkeeping in Toronto</p><p class="pv">Website preview by Launch24. Not live yet.</p></div></footer>
+<div class="toast" id="toast" role="status"></div>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},Y=2027,M='January February March April May June July August September October November December'.split(' '),RM=matchMedia('(prefers-reduced-motion:reduce)');
@@ -364,6 +214,7 @@ function calc(s){var o=[];function add(d,t,n,raw){d=raw?d:biz(d);if(d.getUTCFull
  if(s.sub)add(dt(Y,6,30),'T5018 contract payments','For 2026, if you report by calendar year.');
  return o.sort(function(a,b){return a.d-b.d})}
 function fm(d){return M[d.getUTCMonth()].slice(0,3)+' '+d.getUTCDate()}
+var tt;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},3600)}
 function today(){return new Date().toLocaleDateString('en-CA',{timeZone:'America/Toronto'})}
 function iso(d){return d.toISOString().slice(0,10)}
 function mon(i){return items.filter(function(x){return x.d.getUTCMonth()===i})}
@@ -389,7 +240,7 @@ F.addEventListener('change',upd);$('all').onclick=function(){all=!all;sel=null;l
 $('chg').onclick=function(){var o=F.classList.toggle('open');this.setAttribute('aria-expanded',o);this.querySelector('u').textContent=o?'Done':'Change'};
 $('ics').onclick=function(){var z=function(d){return iso(d).replace(/-/g,'')},o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pinnacle Consultant//Tax dates//EN'];
  items.forEach(function(x,i){var e=new Date(x.d);e.setUTCDate(e.getUTCDate()+1);o.push('BEGIN:VEVENT','UID:'+z(x.d)+'-'+i+'@pinnacleconsultant.ca','DTSTAMP:'+Y+'0102T000000Z','DTSTART;VALUE=DATE:'+z(x.d),'DTEND;VALUE=DATE:'+z(e),'SUMMARY:Due: '+x.t,'DESCRIPTION:'+x.n.replace(/,/g,'\\,'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+x.t,'TRIGGER:-P7D','END:VALARM','END:VEVENT')});o.push('END:VCALENDAR','');
- var a=el('a');a.href=URL.createObjectURL(new Blob([o.join('\r\n')],{type:'text/calendar'}));a.download='tax-dates-'+Y+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},9e3);L24.toast('Calendar file saved. Open it to add '+items.length+' dates, each with a reminder a week before.')};
+ var a=el('a');a.href=URL.createObjectURL(new Blob([o.join('\r\n')],{type:'text/calendar'}));a.download='tax-dates-'+Y+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},9e3);toast('Calendar file saved. Open it to add '+items.length+' dates, each with a reminder a week before.')};
 /* engraved summit: fine stacked lines, like the security print on a cheque */
 function eng(){var W=innerWidth,H=$('eng').parentNode.clientHeight,m=W<860,c=m?.84:.77,N=m?26:44,o='',n=m?190:440,k,x;
  var P=m?[[c,.17,1],[c-.24,.13,.42],[c+.2,.12,.5]]:[[c,.1,1],[c-.135,.075,.56],[c-.25,.08,.27],[c+.115,.07,.66],[c+.225,.08,.4]];
@@ -443,13 +294,6 @@ $('f').onsubmit=function(e){e.preventDefault();var p=$('p').value.trim(),a=bad('
  var h=$('lead');put(h);var q=el('p'),nx=items.filter(function(x){return iso(x.d)>=today()})[0];if(nx){q.append(el('span','','Next due'),el('span','',fm(nx.d)+', '+nx.t));h.append(q)}var t=el('p','tot');t.append(el('span','','Tax dates attached'),el('span','dbl',items.length));h.append(t);
  $('f').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center',behavior:RM.matches?'auto':'smooth'})};
 $('again').onclick=function(){$('done').hidden=true;$('f').hidden=false;$('n').focus()};
-/* owner panel */
-var bar=document.querySelector('.l24-bar'),g=el('button','gain','What you gain'),o=$('own');g.type='button';bar.insertBefore(g,bar.querySelector('.l24-keep'));
-g.onclick=function(){o.showModal();o.scrollTop=0};o.querySelector('.x').onclick=function(){o.close()};o.onclick=function(e){if(e.target===o)o.close()};
-[1,2,3,5,10].forEach(function(n){$('k1').add(new Option(n,n,n===3,n===3))});[200,300,500,800,1200].forEach(function(n){$('k2').add(new Option('$'+n.toLocaleString('en-CA'),n,n===300,n===300))});
-function k(){$('k3').textContent='$'+($('k1').value*$('k2').value*12).toLocaleString('en-CA')}$('k1').onchange=$('k2').onchange=k;k();
-/* keep floating buttons away from the tool and form on phones */
-var vis={},io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});document.body.classList.toggle('busy',!!(vis.year||vis.book))},{rootMargin:'-20% 0px -20% 0px'});io.observe($('year'));io.observe($('book'));
 upd(true);
 })();
 </script>
